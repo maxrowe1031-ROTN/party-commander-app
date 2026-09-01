@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Party Commander</title>
+  <style>
+    :root {
+      --paper: #eef0f2;
+      --card: #ffffff;
+      --ink: #1e2126;
+      --ink-soft: #5a6069;
+      --line: #d4d8dd;
+      --go: #2e7d46;
+      --go-soft: #e2f0e7;
+      --warn: #b07c10;
+      --warn-soft: #f7edd8;
+      --stop: #b3362b;
+      --stop-soft: #f8e4e2;
+      --human: #2b5fb3;
+      --human-soft: #e3ebf8;
+      --mono: "SF Mono", ui-monospace, Menlo, monospace;
+      --display: "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      margin: 0;
+      padding: 1.5rem;
+    }
+    main { max-width: 64rem; margin: 0 auto; }
+    h1, h2, .deck-count {
+      font-family: var(--display);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    h1 { font-size: 1.6rem; margin: 0 0 0.2rem; }
+    h1 small { color: var(--ink-soft); font-size: 0.9rem; letter-spacing: 0.12em; }
+    h2 { font-size: 1.05rem; margin: 1.8rem 0 0.6rem; border-bottom: 2px solid var(--ink); padding-bottom: 0.2rem; }
+    section.panel { background: var(--card); border: 1px solid var(--line); padding: 1rem; margin-top: 0.8rem; }
+    textarea { width: 100%; height: 11rem; font-family: var(--mono); font-size: 0.8rem; border: 1px solid var(--line); padding: 0.5rem; background: #fff; color: var(--ink); }
+    input, select { font: inherit; border: 1px solid var(--line); padding: 0.25rem 0.4rem; background: #fff; color: var(--ink); }
+    input:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--human); outline-offset: 1px; }
+    button {
+      font-family: var(--display); text-transform: uppercase; letter-spacing: 0.08em;
+      font-size: 0.85rem; padding: 0.45rem 0.9rem; cursor: pointer;
+      background: var(--ink); color: #fff; border: none;
+    }
+    button.quiet { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
+    button:disabled { opacity: 0.45; cursor: default; }
+    label { font-size: 0.85rem; }
+    .row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 0.5rem 0; }
+    .note { color: var(--ink-soft); font-size: 0.85rem; }
+    .mono { font-family: var(--mono); font-size: 0.78rem; }
+
+    /* cue-light strip: every queue item is one LED */
+    #cue-strip { display: flex; flex-wrap: wrap; gap: 4px; margin: 0.6rem 0; }
+    .cue {
+      width: 14px; height: 14px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.25);
+      background: var(--line);
+    }
+    .cue.auto-accept { background: var(--go); }
+    .cue.review { background: var(--warn); }
+    .cue.hold { background: var(--stop); }
+    .cue.decided { background: var(--human); }
+    .cue.current { box-shadow: 0 0 0 3px var(--warn); }
+    @media (prefers-reduced-motion: no-preference) {
+      .cue.current { animation: cue-pulse 1.2s ease-in-out infinite alternate; }
+      @keyframes cue-pulse { from { box-shadow: 0 0 0 2px var(--warn); } to { box-shadow: 0 0 0 4px var(--warn); } }
+    }
+
+    /* the deck: one record under the light */
+    #deck-card { border-left: 8px solid var(--warn); padding: 0.8rem 1rem; background: var(--card); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    #deck-card.hold-route { border-left-color: var(--stop); }
+    .deck-count { font-size: 0.95rem; }
+    .record-type { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; color: var(--ink-soft); }
+    .record-title { font-size: 1.2rem; font-weight: 700; margin: 0.1rem 0 0.4rem; }
+    .reason { background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 0.4rem 0.6rem; font-size: 0.85rem; margin: 0.5rem 0; }
+    .source-text { font-family: var(--mono); font-size: 0.78rem; white-space: pre-wrap; background: var(--paper); border: 1px dashed var(--line); padding: 0.5rem; margin: 0.5rem 0; }
+    .fields-table { border-collapse: collapse; margin: 0.4rem 0; width: 100%; }
+    .fields-table td { border: 1px solid var(--line); padding: 0.3rem 0.5rem; font-size: 0.85rem; }
+    .fields-table td:first-child { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-soft); width: 8rem; }
+    .fields-table input { width: 100%; border: 1px solid var(--human); }
+    .decide { display: flex; gap: 0.6rem; margin-top: 0.7rem; }
+    .decide .approve { background: var(--go); }
+    .decide .hold { background: var(--stop); }
+    .decide .correct { background: var(--human); }
+    kbd { font-family: var(--mono); font-size: 0.7rem; background: rgba(255,255,255,0.25); padding: 0 0.3rem; border-radius: 2px; margin-left: 0.35rem; }
+
+    .badge { font-family: var(--mono); font-size: 0.72rem; padding: 0.12rem 0.45rem; border-radius: 2px; }
+    .badge.auto-accepted { background: var(--go-soft); color: var(--go); }
+    .badge.in-review { background: var(--warn-soft); color: var(--warn); }
+    .badge.held { background: var(--stop-soft); color: var(--stop); }
+    .badge.accepted, .badge.corrected { background: var(--human-soft); color: var(--human); }
+
+    .list-row { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.35rem 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+    .issue { border-left: 4px solid var(--stop); background: var(--stop-soft); color: var(--stop); padding: 0.4rem 0.6rem; margin: 0.4rem 0; font-size: 0.85rem; }
+    details summary { cursor: pointer; font-family: var(--display); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem; margin: 0.8rem 0 0.3rem; }
+    .thresholds-grid { display: grid; grid-template-columns: auto repeat(2, 6rem); gap: 0.3rem 0.8rem; align-items: center; font-size: 0.85rem; }
+    .thresholds-grid .head { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); }
+    @media (max-width: 640px) { .decide { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Party Commander <small>run of show → entity graph</small></h1>
+    <section class="panel" id="hero">
+      <p id="hero-lead">An AI crew reads an event's program guide and proposes the entities and
+      relationships that would run the event — <strong>nothing enters the graph
+      without your command.</strong></p>
+      <div class="row">
+        <button id="load-demo">Work the demo queue</button>
+        <span class="note">A real pipeline run, ready to review — no setup, no API key. Or run your own guide below.</span>
+      </div>
+      <p class="note">1&nbsp;· a guide goes in (paste, CSV, XLSX, or PDF) &nbsp; 2&nbsp;· contract-bound stage agents classify, extract, relate, and QC every chunk &nbsp; 3&nbsp;· confidence routes each record to auto-accept, review, or hold — and your approve/correct/hold decisions are the pipeline's commands.</p>
+    </section>
+
+    <section class="panel" id="run-panel">
+      <div class="row">
+        <label>Provider
+          <select id="provider">
+            <option value="ollama">Ollama (local)</option>
+            <option value="anthropic">Anthropic (paste key)</option>
+          </select>
+        </label>
+        <label id="base-url-label">Base URL <input id="base-url" value="http://localhost:11434" size="24"></label>
+        <label>Model <input id="model" value="llama3.2:3b" size="22"></label>
+        <label id="api-key-label" hidden>API key <input id="api-key" type="password" size="24" autocomplete="off"></label>
+      </div>
+      <p class="note" id="key-note" hidden>Your key stays in this browser's localStorage on this machine — it is never sent anywhere except to Anthropic, and never leaves with an exported run.</p>
+      <textarea id="guide-text" placeholder="Paste a program guide, or open a file…"></textarea>
+      <div class="row">
+        <button id="load-fixture" class="quiet">Load fixture guide</button>
+        <label class="note">or open a file <input id="guide-file" type="file" accept=".txt,.csv,.xlsx,.pdf"></label>
+        <span id="file-note" class="note"></span>
+      </div>
+      <div class="row">
+        <button id="run">Run pipeline</button>
+        <button id="save-run" class="quiet" disabled>Save run</button>
+        <button id="export-run" class="quiet" disabled>Export JSON</button>
+        <label class="note">import <input id="import-run" type="file" accept=".json"></label>
+        <select id="saved-runs"><option value="">Saved runs…</option></select>
+        <span id="run-status" class="note" role="status"></span>
+      </div>
+    </section>
+
+    <details id="thresholds-panel">
+      <summary>Routing thresholds</summary>
+      <section class="panel">
+        <div class="thresholds-grid" id="thresholds-grid"></div>
+        <div class="row">
+          <button id="apply-thresholds" class="quiet">Apply thresholds</button>
+          <span class="note">Blank fields inherit the default row. Undecided records re-route; your decisions stay.</span>
+        </div>
+      </section>
+    </details>
+
+    <div id="results-root" hidden>
+      <h2>Review queue</h2>
+      <div class="row">
+        <span class="deck-count" id="deck-count"></span>
+        <span class="note" id="deck-hint">Approve <kbd>A</kbd> · Correct <kbd>C</kbd> · Hold <kbd>H</kbd> · Skip <kbd>S</kbd></span>
+      </div>
+      <div id="cue-strip" aria-label="queue progress"></div>
+      <div id="deck"></div>
+
+      <div id="issues-block"></div>
+
+      <details open>
+        <summary>Auto-accepted by the crew</summary>
+        <div id="auto-list"></div>
+      </details>
+      <details>
+        <summary>Decided by you</summary>
+        <div id="decided-list"></div>
+      </details>
+      <details>
+        <summary>Relationships</summary>
+        <div id="rel-list"></div>
+      </details>
+    </div>
+  </main>
+
+  <script type="module" src="./src/view/app.js"></script>
+</body>
+</html>

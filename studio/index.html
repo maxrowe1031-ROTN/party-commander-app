@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party Commander Studio</title>
+<style>
+  :root {
+    --paper: #eef0f2; --card: #fff; --ink: #1e2126; --ink-soft: #5a6069;
+    --line: #d4d8dd; --go: #2e7d46; --warn: #b07c10; --stop: #b3362b; --human: #2b5fb3;
+    --mono: "SF Mono", ui-monospace, Menlo, monospace;
+    --display: "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; background: var(--paper); color: var(--ink); margin: 0; padding: 1.5rem; }
+  main { max-width: 64rem; margin: 0 auto; }
+  h1, h2 { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.06em; }
+  h1 { font-size: 1.4rem; margin: 0; }
+  h1 small { color: var(--ink-soft); font-size: 0.85rem; }
+  h2 { font-size: 1rem; margin: 1.6rem 0 0.5rem; border-bottom: 2px solid var(--ink); padding-bottom: 0.2rem; }
+  .panel { background: var(--card); border: 1px solid var(--line); padding: 1rem; margin-top: 0.6rem; }
+  .row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 0.4rem 0; }
+  .note { color: var(--ink-soft); font-size: 0.85rem; }
+  .mono { font-family: var(--mono); font-size: 0.75rem; }
+  button { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; padding: 0.4rem 0.8rem; cursor: pointer; background: var(--ink); color: #fff; border: none; }
+  button.quiet { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
+  input, select { font: inherit; border: 1px solid var(--line); padding: 0.2rem 0.4rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+  th, td { border: 1px solid var(--line); padding: 0.3rem 0.5rem; text-align: left; }
+  th { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); background: var(--paper); }
+  .bar-row { display: grid; grid-template-columns: 7rem 1fr 2.5rem; gap: 0.5rem; align-items: center; font-size: 0.8rem; margin: 2px 0; }
+  .bar { height: 12px; background: var(--line); position: relative; }
+  .bar > span { position: absolute; inset: 0 auto 0 0; background: var(--human); }
+  details { margin: 0.3rem 0; }
+  summary { cursor: pointer; font-size: 0.85rem; }
+  pre { background: var(--paper); border: 1px dashed var(--line); padding: 0.5rem; overflow: auto; font-size: 0.72rem; }
+  .thresholds-grid { display: grid; grid-template-columns: auto repeat(2, 6rem); gap: 0.3rem 0.8rem; align-items: center; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Party Commander <small>Studio — pipeline inspector</small></h1>
+  <p class="note">Reads core state through public queries; changes it only through commands. No domain rules live here.</p>
+
+  <section class="panel">
+    <div class="row">
+      <select id="saved-runs"><option value="">Saved runs…</option></select>
+      <label class="note">import run <input id="import-run" type="file" accept=".json"></label>
+      <span id="status" class="note" role="status"></span>
+    </div>
+    <div class="row">
+      <label>Provider <input id="base-url" value="http://localhost:11434" size="22"></label>
+      <label>Model <input id="model" value="llama3.2:3b" size="12"></label>
+      <button id="replay" disabled>Re-run this guide through the pipeline</button>
+    </div>
+  </section>
+
+  <div id="root" hidden>
+    <h2>Run overview</h2>
+    <section class="panel" id="overview"></section>
+
+    <h2>Queue routing</h2>
+    <section class="panel"><table id="routing-table"></table></section>
+
+    <h2>Confidence distributions</h2>
+    <section class="panel" id="distributions"></section>
+
+    <h2>Thresholds</h2>
+    <section class="panel">
+      <div class="thresholds-grid" id="thresholds-grid"></div>
+      <div class="row"><button id="apply-thresholds" class="quiet">Apply thresholds</button>
+      <span class="note">Undecided records re-route.</span></div>
+    </section>
+
+    <h2>Chunk traces</h2>
+    <section class="panel" id="traces"></section>
+
+    <h2>Corrections captured</h2>
+    <section class="panel"><table id="corrections-table"></table></section>
+  </div>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

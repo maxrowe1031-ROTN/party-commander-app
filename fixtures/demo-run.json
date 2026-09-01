@@ -1,0 +1,724 @@
+{
+  "version": 1,
+  "savedAt": "2026-09-01T20:35:55.432Z",
+  "source": {
+    "sourceId": "src-5967b2a7",
+    "text": "Riverside Tech Summit 2026 — Program Guide\n\nSaturday, October 10\n\n9:00 AM - Opening Keynote: The Next Decade of Event Technology\nMain Hall\nSpeaker: Dr. Alicia Fontaine (Brightline Labs)\n\n10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes\n\n12:00 PM - Lunch Break\nAtrium Cafe\n\n1:30 PM - Workshop: Volunteer Coordination at Scale\nRoom 118\nLed by: Sofia Almeida (Riverside Volunteer Corps)\n\n3:00 PM - Closing Remarks and Awards\nMain Hall\nHost: Marcus Webb (Stagecraft Co)"
+  },
+  "chunks": [
+    {
+      "id": "src-5967b2a7-c1",
+      "sourceId": "src-5967b2a7",
+      "text": "Riverside Tech Summit 2026 — Program Guide",
+      "classification": "header",
+      "stageTrace": [
+        {
+          "stage": "classify",
+          "promptVersion": "classify-v1",
+          "attempts": 1,
+          "raw": "{\"classification\": \"header\", \"confidence\": 1}"
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c2",
+      "sourceId": "src-5967b2a7",
+      "text": "Saturday, October 10",
+      "classification": "header",
+      "stageTrace": [
+        {
+          "stage": "classify",
+          "promptVersion": "classify-v1",
+          "attempts": 1,
+          "raw": "{\"classification\": \"header\", \"confidence\": 1}"
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c3",
+      "sourceId": "src-5967b2a7",
+      "text": "9:00 AM - Opening Keynote: The Next Decade of Event Technology\nMain Hall\nSpeaker: Dr. Alicia Fontaine (Brightline Labs)",
+      "classification": "schedule-item",
+      "stageTrace": [
+        {
+          "stage": "classify",
+          "promptVersion": "classify-v1",
+          "attempts": 1,
+          "raw": "{\"classification\": \"schedule-item\", \"confidence\": 1}"
+        },
+        {
+          "stage": "extract",
+          "promptVersion": "extract-v1",
+          "attempts": 1,
+          "raw": "{\"entities\": [\n  {\"type\": \"TimeSlot\", \"fields\": {\"start\": \"9:00 AM\"}, \"confidence\": 0.9},\n  {\"type\": \"Session\", \"fields\": {\"title\": \"Opening Keynote\", \"time\": \"9:00 AM\", \"location\": \"Main Hall\"}, \"confidence\": 0.9},\n  {\"type\": \"Person\", \"fields\": {\"name\": \"Dr. Alicia Fontaine\", \"affiliation\": \"Brightline Labs\"}, \"confidence\": 0.85},\n  {\"type\": \"Location\", \"fields\": {\"name\": \"Main Hall\"}, \"confidence\": 0.9}\n]}"
+        },
+        {
+          "stage": "relate",
+          "promptVersion": "relate-v1",
+          "attempts": 2,
+          "raw": "{\"relationships\": [\n  {\"kind\": \"speaks-at\", \"from\": \"src-5967b2a7-c3-e3\", \"to\": \"src-5967b2a7-c3-e2\", \"confidence\": 1.0}\n]}"
+        },
+        {
+          "stage": "qc",
+          "promptVersion": "qc-v1",
+          "attempts": 1,
+          "raw": "{\"verdicts\": [\n  {\"entityId\": \"src-5967b2a7-c3-e1\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c3-e2\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c3-e3\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c3-e4\", \"verdict\": \"confirmed\", \"reason\": null}\n]}"
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c4",
+      "sourceId": "src-5967b2a7",
+      "text": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes",
+      "classification": "schedule-item",
+      "stageTrace": [
+        {
+          "stage": "classify",
+          "promptVersion": "classify-v1",
+          "attempts": 1,
+          "raw": "{\"classification\": \"schedule-item\", \"confidence\": 1}"
+        },
+        {
+          "stage": "extract",
+          "promptVersion": "extract-v1",
+          "attempts": 2,
+          "raw": "{\"entities\": [\n  {\"type\": \"TimeSlot\", \"fields\": {\"start\": \"10:30 AM\"}, \"confidence\": 0.9},\n  {\"type\": \"Session\", \"fields\": {\"title\": \"Running Hybrid Events Without Losing the Room\", \"time\": \"10:30 AM\", \"location\": \"Room 204\"}, \"confidence\": 0.9},\n  {\"type\": \"Location\", \"fields\": {\"name\": \"Room 204\"}, \"confidence\": 0.9},\n  {\"type\": \"Person\", \"fields\": {\"name\": \"Marcus Webb\", \"affiliation\": \"Stagecraft Co\"}, \"confidence\": 0.85},\n  {\"type\": \"Person\", \"fields\": {\"name\": \"Priya Nair\", \"affiliation\": \"Confluent Events\"}, \"confidence\": 0.85},\n  {\"type\": \"Person\", \"fields\": {\"name\": \"Jonah Reyes\", \"affiliation\": \"null\"}, \"confidence\": 0.8}\n]}"
+        },
+        {
+          "stage": "relate",
+          "promptVersion": "relate-v1",
+          "attempts": 1,
+          "raw": "{\"relationships\": [\n  {\"kind\": \"speaks-at\", \"from\": \"src-5967b2a7-c4-e4\", \"to\": \"src-5967b2a7-c4-e2\", \"confidence\": 1.0},\n  {\"kind\": \"speaks-at\", \"from\": \"src-5967b2a7-c4-e5\", \"to\": \"src-5967b2a7-c4-e2\", \"confidence\": 1.0},\n  {\"kind\": \"speaks-at\", \"from\": \"src-5967b2a7-c4-e6\", \"to\": \"src-5967b2a7-c4-e2\", \"confidence\": 1.0},\n  {\"kind\": \"located-in\", \"from\": \"src-5967b2a7-c4-e2\", \"to\": \"src-5967b2a7-c4-e3\", \"confidence\": 1.0},\n  {\"kind\": \"scheduled-at\", \"from\": \"src-5967b2a7-c4-e2\", \"to\": \"src-5967b2a7-c4-e1\", \"confidence\": 1.0}\n]}"
+        },
+        {
+          "stage": "qc",
+          "promptVersion": "qc-v1",
+          "attempts": 2,
+          "raw": "{\"verdicts\": [\n  {\"entityId\": \"src-5967b2a7-c4-e1\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c4-e2\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c4-e3\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c4-e4\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c4-e5\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c4-e6\", \"verdict\": \"suspect\", \"reason\": \"No invention: affiliation is 'null'\"}\n]}"
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c5",
+      "sourceId": "src-5967b2a7",
+      "text": "12:00 PM - Lunch Break\nAtrium Cafe",
+      "classification": "break",
+      "stageTrace": [
+        {
+          "stage": "classify",
+          "promptVersion": "classify-v1",
+          "attempts": 1,
+          "raw": "{\"classification\": \"break\", \"confidence\": 1}"
+        },
+        {
+          "stage": "extract",
+          "promptVersion": "extract-v1",
+          "attempts": 1,
+          "raw": "{\"entities\": [\n  {\"type\": \"TimeSlot\", \"fields\": {\"start\": \"12:00 PM\"}, \"confidence\": 0.9},\n  {\"type\": \"Location\", \"fields\": {\"name\": \"Atrium Cafe\"}, \"confidence\": 0.9}\n]}"
+        },
+        {
+          "stage": "relate",
+          "promptVersion": "relate-v1",
+          "attempts": 2,
+          "raw": "{\"relationships\": []}"
+        },
+        {
+          "stage": "qc",
+          "promptVersion": "qc-v1",
+          "attempts": 1,
+          "raw": "{\"verdicts\": [\n  {\"entityId\": \"src-5967b2a7-c5-e1\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c5-e2\", \"verdict\": \"confirmed\", \"reason\": null}\n]}"
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c6",
+      "sourceId": "src-5967b2a7",
+      "text": "1:30 PM - Workshop: Volunteer Coordination at Scale\nRoom 118\nLed by: Sofia Almeida (Riverside Volunteer Corps)",
+      "classification": "schedule-item",
+      "stageTrace": [
+        {
+          "stage": "classify",
+          "promptVersion": "classify-v1",
+          "attempts": 1,
+          "raw": "{\"classification\": \"schedule-item\", \"confidence\": 1}"
+        },
+        {
+          "stage": "extract",
+          "promptVersion": "extract-v1",
+          "attempts": 1,
+          "raw": "{\"entities\": [\n  {\"type\": \"TimeSlot\", \"fields\": {\"start\": \"1:30 PM\"}, \"confidence\": 0.9},\n  {\"type\": \"Session\", \"fields\": {\"title\": \"Workshop: Volunteer Coordination at Scale\", \"time\": \"1:30 PM\", \"location\": \"Room 118\"}, \"confidence\": 0.9},\n  {\"type\": \"Person\", \"fields\": {\"name\": \"Sofia Almeida\", \"affiliation\": \"Riverside Volunteer Corps\"}, \"confidence\": 0.85}\n]}"
+        },
+        {
+          "stage": "relate",
+          "promptVersion": "relate-v1",
+          "attempts": 1,
+          "raw": "{\"relationships\": [\n  {\"kind\": \"speaks-at\", \"from\": \"src-5967b2a7-c6-e3\", \"to\": \"src-5967b2a7-c6-e2\", \"confidence\": 1.0},\n  {\"kind\": \"scheduled-at\", \"from\": \"src-5967b2a7-c6-e2\", \"to\": \"src-5967b2a7-c6-e1\", \"confidence\": 1.0}\n]}"
+        },
+        {
+          "stage": "qc",
+          "promptVersion": "qc-v1",
+          "attempts": 1,
+          "raw": "{\"verdicts\": [\n  {\"entityId\": \"src-5967b2a7-c6-e1\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c6-e2\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c6-e3\", \"verdict\": \"confirmed\", \"reason\": null}\n]}"
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c7",
+      "sourceId": "src-5967b2a7",
+      "text": "3:00 PM - Closing Remarks and Awards\nMain Hall\nHost: Marcus Webb (Stagecraft Co)",
+      "classification": "schedule-item",
+      "stageTrace": [
+        {
+          "stage": "classify",
+          "promptVersion": "classify-v1",
+          "attempts": 1,
+          "raw": "{\"classification\": \"schedule-item\", \"confidence\": 1}"
+        },
+        {
+          "stage": "extract",
+          "promptVersion": "extract-v1",
+          "attempts": 1,
+          "raw": "{\"entities\": [\n  {\"type\": \"TimeSlot\", \"fields\": {\"start\": \"3:00 PM\"}, \"confidence\": 0.9},\n  {\"type\": \"Session\", \"fields\": {\"title\": \"Closing Remarks and Awards\", \"time\": \"3:00 PM\", \"location\": \"Main Hall\"}, \"confidence\": 0.9},\n  {\"type\": \"Location\", \"fields\": {\"name\": \"Main Hall\"}, \"confidence\": 0.9},\n  {\"type\": \"Person\", \"fields\": {\"name\": \"Marcus Webb\", \"affiliation\": \"Stagecraft Co\"}, \"confidence\": 0.85},\n  {\"type\": \"Organization\", \"fields\": {\"name\": \"Stagecraft Co\"}, \"confidence\": 0.8}\n]}"
+        },
+        {
+          "stage": "relate",
+          "promptVersion": "relate-v1",
+          "attempts": 2,
+          "raw": "{\"relationships\": [\n  {\"kind\": \"speaks-at\", \"from\": \"src-5967b2a7-c7-e4\", \"to\": \"src-5967b2a7-c7-e2\", \"confidence\": 1.0},\n  {\"kind\": \"located-in\", \"from\": \"src-5967b2a7-c7-e2\", \"to\": \"src-5967b2a7-c7-e3\", \"confidence\": 1.0}\n]}"
+        },
+        {
+          "stage": "qc",
+          "promptVersion": "qc-v1",
+          "attempts": 1,
+          "raw": "{\"verdicts\": [\n  {\"entityId\": \"src-5967b2a7-c7-e2\", \"verdict\": \"confirmed\", \"reason\": \"null\"},\n  {\"entityId\": \"src-5967b2a7-c7-e3\", \"verdict\": \"confirmed\", \"reason\": \"null\"},\n  {\"entityId\": \"src-5967b2a7-c7-e4\", \"verdict\": \"confirmed\", \"reason\": \"null\"},\n  {\"entityId\": \"src-5967b2a7-c7-e5\", \"verdict\": \"suspect\", \"reason\": \"invention: affiliation\"},\n  {\"entityId\": \"src-5967b2a7-c7-e1\", \"verdict\": \"confirmed\", \"reason\": \"null\"}\n]}"
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "src-5967b2a7-c3-e1",
+      "type": "TimeSlot",
+      "fields": {
+        "start": "9:00 AM"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c3",
+        "originalSourceText": "9:00 AM - Opening Keynote: The Next Decade of Event Technology\nMain Hall\nSpeaker: Dr. Alicia Fontaine (Brightline Labs)"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c3-e2",
+      "type": "Session",
+      "fields": {
+        "title": "Opening Keynote",
+        "time": "9:00 AM",
+        "location": "Main Hall"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c3",
+        "originalSourceText": "9:00 AM - Opening Keynote: The Next Decade of Event Technology\nMain Hall\nSpeaker: Dr. Alicia Fontaine (Brightline Labs)"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c3-e3",
+      "type": "Person",
+      "fields": {
+        "name": "Dr. Alicia Fontaine",
+        "affiliation": "Brightline Labs"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c3",
+        "originalSourceText": "9:00 AM - Opening Keynote: The Next Decade of Event Technology\nMain Hall\nSpeaker: Dr. Alicia Fontaine (Brightline Labs)"
+      },
+      "confidence": 0.85,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.85 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c3-e4",
+      "type": "Location",
+      "fields": {
+        "name": "Main Hall"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c3",
+        "originalSourceText": "9:00 AM - Opening Keynote: The Next Decade of Event Technology\nMain Hall\nSpeaker: Dr. Alicia Fontaine (Brightline Labs)"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "in-review",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "mergedFrom": [
+        "src-5967b2a7-c7-e3"
+      ],
+      "routeReason": "merged duplicate (2 records)"
+    },
+    {
+      "id": "src-5967b2a7-c4-e1",
+      "type": "TimeSlot",
+      "fields": {
+        "start": "10:30 AM"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c4-e2",
+      "type": "Session",
+      "fields": {
+        "title": "Running Hybrid Events Without Losing the Room",
+        "time": "10:30 AM",
+        "location": "Room 204"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c4-e3",
+      "type": "Location",
+      "fields": {
+        "name": "Room 204"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c4-e4",
+      "type": "Person",
+      "fields": {
+        "name": "Marcus Webb",
+        "affiliation": "Stagecraft Co"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "confidence": 0.85,
+      "promptVersion": "extract-v1",
+      "status": "in-review",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "mergedFrom": [
+        "src-5967b2a7-c7-e4"
+      ],
+      "routeReason": "merged duplicate (2 records)"
+    },
+    {
+      "id": "src-5967b2a7-c4-e5",
+      "type": "Person",
+      "fields": {
+        "name": "Priya Nair",
+        "affiliation": "Confluent Events"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "confidence": 0.85,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.85 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c4-e6",
+      "type": "Person",
+      "fields": {
+        "name": "Jonah Reyes"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "confidence": 0.8,
+      "promptVersion": "extract-v1",
+      "status": "in-review",
+      "qc": {
+        "verdict": "suspect",
+        "reason": "No invention: affiliation is 'null'"
+      },
+      "routeReason": "QC suspect: No invention: affiliation is 'null'"
+    },
+    {
+      "id": "src-5967b2a7-c5-e1",
+      "type": "TimeSlot",
+      "fields": {
+        "start": "12:00 PM"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c5",
+        "originalSourceText": "12:00 PM - Lunch Break\nAtrium Cafe"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c5-e2",
+      "type": "Location",
+      "fields": {
+        "name": "Atrium Cafe"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c5",
+        "originalSourceText": "12:00 PM - Lunch Break\nAtrium Cafe"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c6-e1",
+      "type": "TimeSlot",
+      "fields": {
+        "start": "1:30 PM"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c6",
+        "originalSourceText": "1:30 PM - Workshop: Volunteer Coordination at Scale\nRoom 118\nLed by: Sofia Almeida (Riverside Volunteer Corps)"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c6-e2",
+      "type": "Session",
+      "fields": {
+        "title": "Workshop: Volunteer Coordination at Scale",
+        "time": "1:30 PM",
+        "location": "Room 118"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c6",
+        "originalSourceText": "1:30 PM - Workshop: Volunteer Coordination at Scale\nRoom 118\nLed by: Sofia Almeida (Riverside Volunteer Corps)"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c6-e3",
+      "type": "Person",
+      "fields": {
+        "name": "Sofia Almeida",
+        "affiliation": "Riverside Volunteer Corps"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c6",
+        "originalSourceText": "1:30 PM - Workshop: Volunteer Coordination at Scale\nRoom 118\nLed by: Sofia Almeida (Riverside Volunteer Corps)"
+      },
+      "confidence": 0.85,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.85 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c7-e1",
+      "type": "TimeSlot",
+      "fields": {
+        "start": "3:00 PM"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c7",
+        "originalSourceText": "3:00 PM - Closing Remarks and Awards\nMain Hall\nHost: Marcus Webb (Stagecraft Co)"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c7-e2",
+      "type": "Session",
+      "fields": {
+        "title": "Closing Remarks and Awards",
+        "time": "3:00 PM",
+        "location": "Main Hall"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c7",
+        "originalSourceText": "3:00 PM - Closing Remarks and Awards\nMain Hall\nHost: Marcus Webb (Stagecraft Co)"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c7-e5",
+      "type": "Organization",
+      "fields": {
+        "name": "Stagecraft Co"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c7",
+        "originalSourceText": "3:00 PM - Closing Remarks and Awards\nMain Hall\nHost: Marcus Webb (Stagecraft Co)"
+      },
+      "confidence": 0.8,
+      "promptVersion": "extract-v1",
+      "status": "in-review",
+      "qc": {
+        "verdict": "suspect",
+        "reason": "invention: affiliation"
+      },
+      "routeReason": "QC suspect: invention: affiliation"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "src-5967b2a7-c3-r1",
+      "kind": "speaks-at",
+      "from": "src-5967b2a7-c3-e3",
+      "to": "src-5967b2a7-c3-e2",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c3",
+        "originalSourceText": "9:00 AM - Opening Keynote: The Next Decade of Event Technology\nMain Hall\nSpeaker: Dr. Alicia Fontaine (Brightline Labs)"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c4-r1",
+      "kind": "speaks-at",
+      "from": "src-5967b2a7-c4-e4",
+      "to": "src-5967b2a7-c4-e2",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c4-r2",
+      "kind": "speaks-at",
+      "from": "src-5967b2a7-c4-e5",
+      "to": "src-5967b2a7-c4-e2",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c4-r3",
+      "kind": "speaks-at",
+      "from": "src-5967b2a7-c4-e6",
+      "to": "src-5967b2a7-c4-e2",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c4-r4",
+      "kind": "located-in",
+      "from": "src-5967b2a7-c4-e2",
+      "to": "src-5967b2a7-c4-e3",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c4-r5",
+      "kind": "scheduled-at",
+      "from": "src-5967b2a7-c4-e2",
+      "to": "src-5967b2a7-c4-e1",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c6-r1",
+      "kind": "speaks-at",
+      "from": "src-5967b2a7-c6-e3",
+      "to": "src-5967b2a7-c6-e2",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c6",
+        "originalSourceText": "1:30 PM - Workshop: Volunteer Coordination at Scale\nRoom 118\nLed by: Sofia Almeida (Riverside Volunteer Corps)"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c6-r2",
+      "kind": "scheduled-at",
+      "from": "src-5967b2a7-c6-e2",
+      "to": "src-5967b2a7-c6-e1",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c6",
+        "originalSourceText": "1:30 PM - Workshop: Volunteer Coordination at Scale\nRoom 118\nLed by: Sofia Almeida (Riverside Volunteer Corps)"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c7-r1",
+      "kind": "speaks-at",
+      "from": "src-5967b2a7-c4-e4",
+      "to": "src-5967b2a7-c7-e2",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c7",
+        "originalSourceText": "3:00 PM - Closing Remarks and Awards\nMain Hall\nHost: Marcus Webb (Stagecraft Co)"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8"
+    },
+    {
+      "id": "src-5967b2a7-c7-r2",
+      "kind": "located-in",
+      "from": "src-5967b2a7-c7-e2",
+      "to": "src-5967b2a7-c3-e4",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c7",
+        "originalSourceText": "3:00 PM - Closing Remarks and Awards\nMain Hall\nHost: Marcus Webb (Stagecraft Co)"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8"
+    }
+  ],
+  "issues": [],
+  "corrections": [],
+  "config": {
+    "thresholds": {
+      "default": {
+        "autoAccept": 0.8,
+        "hold": 0.4
+      }
+    }
+  }
+}
