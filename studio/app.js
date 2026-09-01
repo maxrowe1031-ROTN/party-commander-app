@@ -20,6 +20,17 @@ function refreshRunList() {
   for (const run of listRuns()) select.append(new Option(run.label, run.key));
 }
 
+el('load-demo').addEventListener('click', async () => {
+  try {
+    const response = await fetch('../fixtures/demo-run.json');
+    const result = controller.importRun(await response.json());
+    setStatus(result.ok ? 'Demo run loaded.' : result.error);
+    renderAll();
+  } catch (err) {
+    setStatus(`Could not load the demo run: ${err.message}`);
+  }
+});
+
 el('saved-runs').addEventListener('change', () => {
   const key = el('saved-runs').value;
   if (!key) return;

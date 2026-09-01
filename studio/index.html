@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Party Commander Studio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2212%22 fill=%22%231e2126%22/><rect x=%2216%22 y=%2258%22 width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%232e7d46%22/><rect x=%2242%22 y=%2258%22 width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%23b07c10%22/><rect x=%2268%22 y=%2258%22 width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%23b3362b%22/><rect x=%2242%22 y=%2226%22 width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%23fff%22/></svg>">
 <style>
   :root {
     --paper: #eef0f2; --card: #fff; --ink: #1e2126; --ink-soft: #5a6069;
@@ -44,6 +45,7 @@
 
   <section class="panel">
     <div class="row">
+      <button id="load-demo" class="quiet">Inspect the demo run</button>
       <select id="saved-runs"><option value="">Saved runs…</option></select>
       <label class="note">import run <input id="import-run" type="file" accept=".json"></label>
       <span id="status" class="note" role="status"></span>
