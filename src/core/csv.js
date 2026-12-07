@@ -27,7 +27,11 @@ export function parseCSVRows(text) {
       continue;
     }
 
-    if (ch === '"') {
+    if (ch === '"' && cell.trim() === '') {
+      // a quote opens a quoted cell only at the start of the cell (spaces
+      // before it are dropped); inside an unquoted cell (6" riser) it is
+      // just a character
+      cell = '';
       inQuotes = true;
     } else if (ch === ',') {
       row.push(cell);

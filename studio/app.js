@@ -100,6 +100,15 @@ function renderOverview(s) {
     `${s.corrections.length} corrections`,
   ];
   el('overview').textContent = counts.join(' · ');
+  // graph standing, from the same query the app reads (controller.getGraph)
+  const { entities: e, relationships: r } = controller.getGraph().counts;
+  const standing = document.createElement('div');
+  standing.className = 'note';
+  standing.textContent =
+    `graph standing — entities: ${e.byAI} in by auto-accept · ${e.byYou} in by human · ${e.waiting} waiting · ${e.out} out` +
+    ` — relationships: ${r.in} in · ${r.waiting} waiting on an end · ${r.out} out` +
+    (s.config.reviewEverything ? ' — review-everything is ON' : '');
+  el('overview').append(standing);
   // silent-failure signal (Brain: make failure loud): a run with zero
   // held/review records deserves suspicion, not celebration.
   const flagged = s.queue.filter((q) => q.route !== 'auto-accept').length;

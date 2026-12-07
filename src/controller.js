@@ -16,22 +16,33 @@ import { parseCSVRows, rowsToGuideText } from './core/csv.js';
 import { routeRecord, DEFAULT_THRESHOLDS } from './core/route.js';
 import { buildQueue } from './core/queue.js';
 import { validateEntity } from './core/schema.js';
+import { groundEntity, markPassages, sourcePassages, locate } from './core/ground.js';
+import { graphView } from './core/graph.js';
+import { buildRunOfShow, runOfShowToCSV } from './core/run-of-show.js';
+import { buildCoverage } from './core/coverage.js';
+import { readEvent, validEvent, isCalendarDate } from './core/event-date.js';
+import { readManifest, decideArrival, validArrivals, arrivalsView, rematchArrivals } from './core/manifest.js';
+import { readInventory, decideInventory, validInventory, inventoryView } from './core/inventory.js';
 
 function emptyState() {
   return {
     source: null,
+    event: { date: null, setBy: null },
+    arrivals: null, // {fileName, rows} once a flight manifest is added
+    inventory: null, // {fileName, rows} once an inventory list is added
     chunks: [],
     entities: [],
     relationships: [],
     issues: [],
     corrections: [],
     queue: [],
-    config: { thresholds: { default: { ...DEFAULT_THRESHOLDS } } },
+    config: { thresholds: { default: { ...DEFAULT_THRESHOLDS } }, reviewEverything: false },
   };
 }
 
 export function createController({ now = () => new Date().toISOString() } = {}) {
   let state = emptyState();
+  const yearNow = () => Number(String(now()).slice(0, 4));
 
   function findRecord(recordId) {
     return (
@@ -42,12 +53,33 @@ export function createController({ now = () => new Date().toISOString() } = {}) 
 
   // Routing pass: recompute status + reason for every record a human has
   // not yet decided. Human decisions are never overridden by thresholds.
+  // Entities are grounded first (deterministic): a value that cannot be
+  // found in the record's source passages demotes it to review.
+  // The guide's people a traveler can be matched to: anyone a person has
+  // not held back.
+  const guidePeople = () =>
+    state.entities
+      .filter((e) => e.type === 'Person' && !(e.status === 'held' && e.decision))
+      .map((e) => ({ id: e.id, name: e.fields.name }));
+
+  // The guide's people changed, so arrivals nobody has ruled on are matched
+  // again: a traveler is never left linked to, or cut off from, a person
+  // because of the order things were done in.
+  function rematch() {
+    state.arrivals = rematchArrivals(state.arrivals, guidePeople());
+  }
+
   function routeAll() {
+    const options = { reviewEverything: state.config.reviewEverything === true, requireCheck: true };
+    for (const entity of state.entities) {
+      if (!entity.decision) entity.grounding = groundEntity(entity, state.chunks);
+    }
     for (const record of [...state.entities, ...state.relationships]) {
       if (record.decision) continue;
-      const { status, reason } = routeRecord(record, state.config.thresholds);
+      const { status, reason, flags } = routeRecord(record, state.config.thresholds, options);
       record.status = status;
       record.routeReason = reason;
+      record.routeFlags = flags;
     }
     state.queue = buildQueue(state);
   }
@@ -114,6 +146,7 @@ export function createController({ now = () => new Date().toISOString() } = {}) 
       const { relationships } = dedupeRelationships(allRelationships, idMap);
 
       state = { ...emptyState(), config: state.config, source, chunks, entities, relationships, issues };
+      state.event = readEvent(state, yearNow());
       routeAll();
       return { ok: true };
     },
@@ -160,6 +193,7 @@ export function createController({ now = () => new Date().toISOString() } = {}) 
       record.status = 'corrected';
       record.decision = { decision: 'corrected', decidedAt: now() };
       state.queue = buildQueue(state);
+      rematch();
       return { ok: true };
     },
 
@@ -170,6 +204,72 @@ export function createController({ now = () => new Date().toISOString() } = {}) 
       record.status = 'held';
       record.decision = { decision: 'held', decidedAt: now() };
       state.queue = buildQueue(state);
+      rematch();
+      return { ok: true };
+    },
+
+    // Command: add a record the crew missed. It is drafted by a person, so
+    // it enters as their decision ('added'), tied to the guide passage it
+    // belongs to. Validated against the same schema as any drafted record.
+    addRecord({ type, fields, chunkId } = {}) {
+      const chunk = state.chunks.find((c) => c.id === chunkId);
+      if (!chunk) return { ok: false, error: `no passage ${chunkId}` };
+      const clean = {};
+      for (const [key, value] of Object.entries(fields ?? {})) {
+        if (typeof value === 'string' && value.trim().length > 0) clean[key] = value.trim();
+      }
+      let n = 1;
+      while (findRecord(`${chunkId}-h${n}`)) n++;
+      const record = {
+        id: `${chunkId}-h${n}`,
+        type,
+        fields: clean,
+        provenance: { sourceId: chunk.sourceId, chunkId, originalSourceText: chunk.text },
+        confidence: 1,
+        promptVersion: 'human',
+        status: 'accepted',
+        decision: { decision: 'added', decidedAt: now() },
+      };
+      const result = validateEntity(record);
+      if (!result.ok) return { ok: false, errors: result.errors };
+      state.entities.push(record);
+      state.queue = buildQueue(state);
+      rematch();
+      return { ok: true, recordId: record.id };
+    },
+
+    // Command: take back a decision. The record returns to how the crew
+    // drafted it (a correction is undone, and its CorrectionExamples with
+    // it) and is routed again — so a slip of the hand is never permanent.
+    reopenRecord(recordId) {
+      const record = findRecord(recordId);
+      if (!record) return { ok: false, error: `no record ${recordId}` };
+      if (!record.decision) return { ok: false, error: `record ${recordId} has no decision to take back` };
+      if (record.promptVersion === 'human') {
+        // taking back an addition removes the record a person added
+        state.entities = state.entities.filter((e) => e.id !== recordId);
+        state.corrections = state.corrections.filter((c) => c.recordId !== recordId);
+        state.queue = buildQueue(state);
+        rematch();
+        return { ok: true };
+      }
+      if (record.originalFields) {
+        record.fields = record.originalFields;
+        delete record.originalFields;
+        state.corrections = state.corrections.filter((c) => c.recordId !== recordId);
+      }
+      delete record.decision;
+      routeAll();
+      rematch();
+      return { ok: true };
+    },
+
+    // Command: choose whether the crew may accept anything on its own. With
+    // review-everything on, every undecided record waits for a person.
+    setReviewEverything(on) {
+      if (typeof on !== 'boolean') return { ok: false, error: 'reviewEverything must be true or false' };
+      state.config.reviewEverything = on;
+      routeAll();
       return { ok: true };
     },
 
@@ -178,9 +278,98 @@ export function createController({ now = () => new Date().toISOString() } = {}) 
       if (typeof thresholds !== 'object' || thresholds === null) {
         return { ok: false, error: 'thresholds must be an object' };
       }
-      state.config.thresholds = structuredClone(thresholds);
+      state.config = { ...state.config, thresholds: structuredClone(thresholds) };
       routeAll();
       return { ok: true };
+    },
+
+    // Command: a person sets the event's day ('YYYY-MM-DD'), or clears it
+    // with an empty value. Their word replaces what was read from the guide.
+    setEventDate(date) {
+      if (state.source === null) return { ok: false, error: 'no guide is loaded' };
+      if (date === '' || date === null || date === undefined) {
+        state.event = { date: null, setBy: 'person' };
+        return { ok: true };
+      }
+      if (!isCalendarDate(date)) return { ok: false, error: 'that is not a calendar date' };
+      state.event = { date, setBy: 'person' };
+      return { ok: true };
+    },
+
+    // Command: add a flight manifest (CSV text) to the loaded guide. Read by
+    // rule, not by AI. Travelers are matched to the guide's people, leaving
+    // out anyone a person held back. Adding another replaces the first.
+    addManifest({ text, fileName } = {}) {
+      if (state.source === null) return { ok: false, error: 'no guide is loaded' };
+      const people = guidePeople();
+      const eventYear = Number(String(state.event.date ?? '').slice(0, 4)) || yearNow();
+      const result = readManifest(text, { people, eventYear, fileName });
+      if (!result.ok) return result;
+      state.arrivals = result.arrivals;
+      return { ok: true, count: result.arrivals.rows.length };
+    },
+
+    // Command: a person rules on one arrival. action: approve | same |
+    // different | fix (with patch) | hold | reopen.
+    decideArrival(arrivalId, action, patch) {
+      const index = state.arrivals?.rows.findIndex((row) => row.id === arrivalId) ?? -1;
+      if (index < 0) return { ok: false, error: `no arrival ${arrivalId}` };
+      const next = decideArrival(state.arrivals.rows[index], action, { patch, now: now() });
+      if (next.error) return { ok: false, error: next.error };
+      state.arrivals.rows[index] = next;
+      // a decision taken back is matched against the guide as it is now,
+      // not as it was when the manifest was added
+      rematch();
+      return { ok: true };
+    },
+
+    // Command: take the manifest off the guide.
+    removeManifest() {
+      state.arrivals = null;
+      return { ok: true };
+    },
+
+    // Query: the arrivals in day and time order, each with its standing and
+    // the guide person it is linked to. {fileName, rows, counts}.
+    getArrivals() {
+      // a person you held back is not on the phone, so the link shows as broken
+      const people = new Map(guidePeople().map((person) => [person.id, { name: person.name }]));
+      return arrivalsView(state.arrivals, people);
+    },
+
+    // Command: add an inventory list (CSV text) to the loaded guide: what
+    // is being delivered, how many, and what happens to it afterwards. Read
+    // by rule, not by AI. Adding another replaces the first.
+    addInventory({ text, fileName } = {}) {
+      if (state.source === null) return { ok: false, error: 'no guide is loaded' };
+      const eventYear = Number(String(state.event.date ?? '').slice(0, 4)) || yearNow();
+      const result = readInventory(text, { eventYear, fileName });
+      if (!result.ok) return result;
+      state.inventory = result.inventory;
+      return { ok: true, count: result.inventory.rows.length };
+    },
+
+    // Command: a person rules on one inventory line. action: approve | fix
+    // (with patch) | hold | reopen.
+    decideInventory(lineId, action, patch) {
+      const index = state.inventory?.rows.findIndex((row) => row.id === lineId) ?? -1;
+      if (index < 0) return { ok: false, error: `no inventory line ${lineId}` };
+      const next = decideInventory(state.inventory.rows[index], action, { patch, now: now() });
+      if (next.error) return { ok: false, error: next.error };
+      state.inventory.rows[index] = next;
+      return { ok: true };
+    },
+
+    // Command: take the inventory list off the guide.
+    removeInventory() {
+      state.inventory = null;
+      return { ok: true };
+    },
+
+    // Query: the inventory lines in delivery order, each with its standing.
+    // {fileName, rows, counts}.
+    getInventory() {
+      return inventoryView(state.inventory);
     },
 
     // Command: load a previously exported run.
@@ -203,9 +392,18 @@ export function createController({ now = () => new Date().toISOString() } = {}) 
         relationships: data.relationships,
         issues: data.issues ?? [],
         corrections: data.corrections ?? [],
-        config: data.config ?? emptyState().config,
+        config: { ...emptyState().config, ...(data.config ?? {}) },
       };
-      state.queue = buildQueue(state);
+      // A run saved before the event date existed has none: read it from the
+      // guide, as a fresh run would. The year falls back to when it was saved.
+      const savedYear = Number(String(data.savedAt ?? '').slice(0, 4)) || yearNow();
+      state.event = validEvent(data.event) ?? readEvent(state, savedYear);
+      state.arrivals = validArrivals(data.arrivals);
+      state.inventory = validInventory(data.inventory);
+      // Routes are derived, never trusted from the file: undecided records
+      // are routed again under today's rules; human decisions are kept.
+      routeAll();
+      rematch();
       return { ok: true };
     },
 
@@ -213,6 +411,44 @@ export function createController({ now = () => new Date().toISOString() } = {}) 
     exportRun() {
       const { queue, ...rest } = structuredClone(state);
       return { version: 1, savedAt: now(), ...rest };
+    },
+
+    // Query: which records are in the graph, waiting on a person, or out —
+    // and who put them there. {standing: {[id]: {...}}, counts}.
+    getGraph() {
+      return graphView(state);
+    },
+
+    // Query: the graph read back as a schedule. {rows, others}.
+    getRunOfShow() {
+      return buildRunOfShow(state);
+    },
+
+    // Query: the run of show as CSV text.
+    getRunOfShowCSV() {
+      return runOfShowToCSV(buildRunOfShow(state));
+    },
+
+    // Query: the guide passage by passage, with the records drafted from each.
+    getCoverage() {
+      return buildCoverage(state);
+    },
+
+    // Query: the guide passages a record came from, with the spans where its
+    // values (or, for a relationship, its two ends) appear.
+    getRecordSources(recordId) {
+      const record = findRecord(recordId);
+      if (!record) return [];
+      if (!record.kind) return markPassages(record, state.chunks);
+      return sourcePassages(record, state.chunks).map((passage) => {
+        const marks = [];
+        for (const [field, endId] of [['from', record.from], ['to', record.to]]) {
+          const end = state.entities.find((e) => e.id === endId);
+          const span = end && locate(Object.values(end.fields)[0], passage.text);
+          if (span) marks.push({ field, ...span });
+        }
+        return { ...passage, marks };
+      });
     },
 
     // Query: snapshot of current state. Deep-copied so views cannot reach

@@ -16,6 +16,7 @@ function toItem(record, recordKind) {
     recordKind,
     route: ROUTE_BY_STATUS[record.status],
     reason: record.routeReason ?? '',
+    flags: record.routeFlags ?? [],
     decision: record.decision?.decision ?? null,
     decidedAt: record.decision?.decidedAt ?? null,
   };

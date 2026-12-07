@@ -29,6 +29,13 @@ function mergeGroup(group) {
     fields: { ...survivor.fields },
     confidence: Math.max(...group.map((e) => e.confidence)),
     mergedFrom: rest.map((e) => e.id),
+    // where each merged duplicate came from, so the reviewer can see every
+    // passage that produced this record, not just the survivor's
+    mergedSources: rest.map((e) => ({
+      id: e.id,
+      chunkId: e.provenance?.chunkId,
+      originalSourceText: e.provenance?.originalSourceText,
+    })),
     status: 'in-review',
   };
 

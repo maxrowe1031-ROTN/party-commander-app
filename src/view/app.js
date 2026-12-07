@@ -9,14 +9,32 @@ import { createAnthropicProvider } from '../provider/anthropic.js';
 import { rowsToGuideText } from '../core/csv.js';
 import { ENTITY_TYPES } from '../core/schema.js';
 import { listRuns, saveRun, loadRun } from './storage.js';
+import { createWorkspace, downloadRun } from './workspace.js';
+import { typeWord } from './words.js';
 
 const controller = createController();
 let format = 'text';
-let deckIndex = 0;
-let correcting = false;
+let sample = false; // the loaded run is the shipped sample
 
 const el = (id) => document.getElementById(id);
 const state = () => controller.getState();
+
+const workspace = createWorkspace({
+  controller,
+  isSample: () => sample,
+  onStartOver: () => loadSample(),
+  onRulesChanged: () => renderThresholds(),
+});
+
+// A run was loaded or produced: show the workspace from its first record.
+function showRun({ isSample = false } = {}) {
+  sample = isSample;
+  workspace.reset();
+  renderThresholds();
+  el('save-run').disabled = false;
+  el('export-run').disabled = false;
+  window.scrollTo({ top: 0 });
+}
 
 // ---------- input plumbing ----------
 
@@ -26,23 +44,23 @@ function setGuide(text, newFormat, note = '') {
   el('file-note').textContent = note;
 }
 
-el('load-demo').addEventListener('click', async () => {
+async function loadSample() {
+  const button = el('load-demo');
   try {
     const response = await fetch('./fixtures/demo-run.json');
+    if (!response.ok) throw new Error(`the sample file answered ${response.status}`);
     const result = controller.importRun(await response.json());
-    if (!result.ok) {
-      el('run-status').textContent = result.error;
-      return;
-    }
-    deckIndex = 0;
-    correcting = false;
-    renderAll();
-    el('run-status').textContent = 'Demo run loaded — the queue below is yours.';
-    document.getElementById('results-root').scrollIntoView({ behavior: 'smooth' });
+    if (!result.ok) throw new Error(result.error);
+    showRun({ isSample: true });
   } catch (err) {
-    el('run-status').textContent = `Could not load the demo run: ${err.message}`;
+    button.insertAdjacentElement('afterend', Object.assign(document.createElement('p'), {
+      className: 'form-error',
+      textContent: `The sample could not be loaded: ${err.message}. Reload the page to try again.`,
+    }));
   }
-});
+}
+
+el('load-demo').addEventListener('click', loadSample);
 
 el('load-fixture').addEventListener('click', async () => {
   const response = await fetch('./fixtures/sample-guide.txt');
@@ -144,7 +162,7 @@ el('run').addEventListener('click', async () => {
     return;
   }
   const provider = built.provider;
-  el('run-status').textContent = 'Crew working…';
+  el('run-status').textContent = 'The AI is reading…';
   el('run').disabled = true;
   try {
     const result = await controller.runPipeline({
@@ -152,19 +170,17 @@ el('run').addEventListener('click', async () => {
       format,
       provider,
       onProgress: ({ chunkIndex, chunkCount }) => {
-        el('run-status').textContent = `Crew working… chunk ${chunkIndex} of ${chunkCount}`;
+        el('run-status').textContent = `The AI is reading… entry ${chunkIndex} of ${chunkCount}`;
       },
     });
     if (!result.ok) {
-      el('run-status').textContent = `Run failed: ${result.error}`;
+      el('run-status').textContent = `The guide could not be read: ${result.error}`;
       return;
     }
-    deckIndex = 0;
-    correcting = false;
-    renderAll();
-    el('run-status').textContent = 'Run complete.';
+    showRun();
+    el('run-status').textContent = 'Done. The results are at the top of the page.';
   } catch (err) {
-    el('run-status').textContent = `Unexpected error: ${err.message}`;
+    el('run-status').textContent = `Something went wrong while reading: ${err.message}`;
   } finally {
     el('run').disabled = false;
   }
@@ -180,18 +196,12 @@ function refreshRunList() {
 
 el('save-run').addEventListener('click', () => {
   const result = saveRun(controller.exportRun());
-  el('run-status').textContent = result.ok ? 'Run saved on this machine.' : result.error;
+  el('run-status').textContent = result.ok ? 'Saved in this browser on this computer.' : result.error;
   refreshRunList();
 });
 
 el('export-run').addEventListener('click', () => {
-  const exported = controller.exportRun();
-  const blob = new Blob([JSON.stringify(exported, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `party-commander-run-${exported.source.sourceId}.json`;
-  a.click();
-  URL.revokeObjectURL(a.href);
+  downloadRun(controller.exportRun());
 });
 
 el('import-run').addEventListener('change', async () => {
@@ -199,13 +209,10 @@ el('import-run').addEventListener('change', async () => {
   if (!file) return;
   try {
     const result = controller.importRun(JSON.parse(await file.text()));
-    el('run-status').textContent = result.ok ? `Imported ${file.name}.` : result.error;
-    if (result.ok) {
-      deckIndex = 0;
-      renderAll();
-    }
+    el('run-status').textContent = result.ok ? `Opened ${file.name}.` : `That file is ${result.error}.`;
+    if (result.ok) showRun();
   } catch (err) {
-    el('run-status').textContent = `Import failed: ${err.message}`;
+    el('run-status').textContent = `That file could not be opened: ${err.message}`;
   }
 });
 
@@ -218,11 +225,8 @@ el('saved-runs').addEventListener('change', () => {
     return;
   }
   const result = controller.importRun(stored.data);
-  el('run-status').textContent = result.ok ? 'Run loaded.' : result.error;
-  if (result.ok) {
-    deckIndex = 0;
-    renderAll();
-  }
+  el('run-status').textContent = result.ok ? 'Saved run opened.' : result.error;
+  if (result.ok) showRun();
 });
 
 // ---------- thresholds ----------
@@ -231,9 +235,9 @@ function renderThresholds() {
   const grid = el('thresholds-grid');
   const config = state().config.thresholds;
   grid.replaceChildren();
-  grid.append(cell(''), cellHead('auto-accept ≥'), cellHead('hold <'));
+  grid.append(cell(''), cellHead('May file on its own at or above'), cellHead('Set aside for you below'));
   for (const type of ['default', ...ENTITY_TYPES]) {
-    grid.append(cell(type));
+    grid.append(cell(type === 'default' ? 'All kinds' : typeWord(type)));
     for (const key of ['autoAccept', 'hold']) {
       const input = document.createElement('input');
       input.type = 'number';
@@ -242,6 +246,7 @@ function renderThresholds() {
       input.step = '0.05';
       input.dataset.type = type;
       input.dataset.key = key;
+      input.setAttribute('aria-label', `${type === 'default' ? 'All kinds' : typeWord(type)}: ${key === 'autoAccept' ? 'may file on its own at or above' : 'set aside below'}`);
       input.value = config[type]?.[key] ?? '';
       input.placeholder = type === 'default' ? '' : String(config.default[key]);
       grid.append(input);
@@ -259,265 +264,11 @@ el('apply-thresholds').addEventListener('click', () => {
     config[input.dataset.type][input.dataset.key] = Number(input.value);
   }
   config.default = { autoAccept: 0.8, hold: 0.4, ...config.default };
-  const result = controller.setThresholds(config);
-  el('run-status').textContent = result.ok ? 'Thresholds applied; queue re-routed.' : result.error;
-  renderAll();
-});
-
-// ---------- the deck ----------
-
-function undecidedItems(s) {
-  const order = { review: 0, hold: 1 };
-  return s.queue
-    .filter((q) => q.decision === null && (q.route === 'review' || q.route === 'hold'))
-    .sort((a, b) => order[a.route] - order[b.route]);
-}
-
-function recordOf(s, item) {
-  const pool = item.recordKind === 'entity' ? s.entities : s.relationships;
-  return pool.find((r) => r.id === item.recordId);
-}
-
-function recordTitle(record) {
-  if (record.kind) return `${record.kind}: ${record.from} → ${record.to}`;
-  return `${record.type}: ${Object.values(record.fields)[0] ?? ''}`;
-}
-
-function decide(action) {
-  const s = state();
-  const items = undecidedItems(s);
-  if (items.length === 0) return;
-  const item = items[Math.min(deckIndex, items.length - 1)];
-
-  if (action === 'skip') {
-    deckIndex = (deckIndex + 1) % items.length;
-    correcting = false;
-    renderAll();
-    return;
-  }
-  if (action === 'correct') {
-    if (recordOf(s, item).kind) return; // relationships have no fields to correct
-    correcting = true;
-    renderAll();
-    return;
-  }
-  const result =
-    action === 'approve' ? controller.approveRecord(item.recordId) : controller.holdRecord(item.recordId);
-  if (!result.ok) el('run-status').textContent = result.error;
-  correcting = false;
-  renderAll();
-}
-
-document.addEventListener('keydown', (event) => {
-  if (event.target.matches('input, textarea, select') || el('results-root').hidden) return;
-  const actions = { a: 'approve', c: 'correct', h: 'hold', s: 'skip' };
-  const action = actions[event.key.toLowerCase()];
-  if (action) {
-    event.preventDefault();
-    decide(action);
-  }
-});
-
-function renderDeck(s) {
-  const items = undecidedItems(s);
-  const deck = el('deck');
-  deck.replaceChildren();
-
-  if (items.length === 0) {
-    el('deck-count').textContent = 'Queue clear';
-    const done = document.createElement('div');
-    done.className = 'note';
-    done.textContent = 'Nothing needs you. The graph below is what you commanded.';
-    deck.append(done);
-    return;
-  }
-
-  deckIndex = Math.min(deckIndex, items.length - 1);
-  const item = items[deckIndex];
-  const record = recordOf(s, item);
-  el('deck-count').textContent = `${items.length} need${items.length === 1 ? 's' : ''} a decision · ${deckIndex + 1} of ${items.length} under the light`;
-
-  const card = document.createElement('div');
-  card.id = 'deck-card';
-  if (item.route === 'hold') card.classList.add('hold-route');
-
-  const type = document.createElement('div');
-  type.className = 'record-type';
-  type.textContent = record.kind
-    ? `relationship · ${record.kind}`
-    : `${record.type} · ${record.id}`;
-  card.append(type);
-
-  const title = document.createElement('div');
-  title.className = 'record-title';
-  title.textContent = record.kind
-    ? `${labelFor(s, record.from)} → ${labelFor(s, record.to)}`
-    : Object.values(record.fields)[0] ?? '(no value)';
-  card.append(title);
-
-  const reason = document.createElement('div');
-  reason.className = 'reason';
-  reason.textContent = `Why it's here: ${item.reason} · confidence ${record.confidence}`;
-  card.append(reason);
-
-  if (!record.kind) {
-    card.append(fieldsTable(record));
-    if (record.conflicts) {
-      const conflict = document.createElement('div');
-      conflict.className = 'issue';
-      conflict.textContent =
-        'Kept conflicting values: ' +
-        Object.entries(record.conflicts)
-          .map(([k, values]) => `${k}: ${values.join(' | ')}`)
-          .join(' · ');
-      card.append(conflict);
-    }
-  }
-
-  const source = document.createElement('div');
-  source.className = 'source-text';
-  source.textContent = record.provenance.originalSourceText;
-  card.append(source);
-
-  const decideRow = document.createElement('div');
-  decideRow.className = 'decide';
-  if (correcting) {
-    decideRow.append(
-      consoleButton('Save correction', 'correct', () => {
-        const patch = {};
-        for (const input of card.querySelectorAll('.fields-table input')) {
-          patch[input.dataset.field] = input.value;
-        }
-        const result = controller.correctRecord(record.id, patch);
-        if (!result.ok) {
-          el('run-status').textContent = result.errors
-            ? result.errors.map((e) => `${e.path}: ${e.message}`).join('; ')
-            : result.error;
-          return;
-        }
-        correcting = false;
-        renderAll();
-      }),
-      consoleButton('Cancel', 'quiet', () => {
-        correcting = false;
-        renderAll();
-      }),
-    );
-  } else {
-    decideRow.append(
-      consoleButton('Approve', 'approve', () => decide('approve'), 'A'),
-      ...(record.kind ? [] : [consoleButton('Correct', 'correct', () => decide('correct'), 'C')]),
-      consoleButton('Hold', 'hold', () => decide('hold'), 'H'),
-      consoleButton('Skip', 'quiet', () => decide('skip'), 'S'),
-    );
-  }
-  card.append(decideRow);
-  deck.append(card);
-
-  function fieldsTable(entity) {
-    const table = document.createElement('table');
-    table.className = 'fields-table';
-    for (const [key, value] of Object.entries(entity.fields)) {
-      const tr = table.insertRow();
-      tr.insertCell().textContent = key;
-      const valueCell = tr.insertCell();
-      if (correcting) {
-        const input = document.createElement('input');
-        input.value = value;
-        input.dataset.field = key;
-        valueCell.append(input);
-      } else {
-        valueCell.textContent = value;
-      }
-    }
-    return table;
-  }
-}
-
-function consoleButton(text, className, onClick, key) {
-  const button = document.createElement('button');
-  button.className = className;
-  button.textContent = text;
-  if (key) {
-    const kbd = document.createElement('kbd');
-    kbd.textContent = key;
-    button.append(kbd);
-  }
-  button.addEventListener('click', onClick);
-  return button;
-}
-
-// ---------- lists ----------
-
-function labelFor(s, recordId) {
-  const record = s.entities.find((e) => e.id === recordId);
-  return record ? `${record.type} “${Object.values(record.fields)[0] ?? ''}”` : recordId;
-}
-
-function listRow(s, record, extra = '') {
-  const row = document.createElement('div');
-  row.className = 'list-row';
-  const badge = document.createElement('span');
-  badge.className = `badge ${record.status}`;
-  badge.textContent = record.status;
-  const label = document.createElement('span');
-  label.textContent = record.kind
-    ? `${labelFor(s, record.from)} —${record.kind}→ ${labelFor(s, record.to)}`
-    : recordTitle(record);
-  const meta = document.createElement('span');
-  meta.className = 'mono';
-  meta.textContent = `conf ${record.confidence}${extra}`;
-  row.append(badge, label, meta);
-  return row;
-}
-
-function renderCueStrip(s) {
-  const strip = el('cue-strip');
-  strip.replaceChildren();
-  const items = undecidedItems(s);
-  const currentId = items[Math.min(deckIndex, items.length - 1)]?.recordId;
-  for (const item of s.queue) {
-    const cue = document.createElement('span');
-    cue.className = `cue ${item.decision ? 'decided' : item.route}`;
-    if (item.recordId === currentId) cue.classList.add('current');
-    cue.title = `${item.recordId} · ${item.decision ?? item.route}`;
-    strip.append(cue);
-  }
-}
-
-function renderAll() {
-  const s = state();
-  el('results-root').hidden = s.source === null;
-  el('save-run').disabled = s.source === null;
-  el('export-run').disabled = s.source === null;
-  if (s.source === null) return;
-
-  renderCueStrip(s);
-  renderDeck(s);
+  controller.setThresholds(config);
+  workspace.render();
   renderThresholds();
-
-  const issues = el('issues-block');
-  issues.replaceChildren();
-  for (const issue of s.issues) {
-    const div = document.createElement('div');
-    div.className = 'issue';
-    div.textContent = `Crew issue [${issue.stage}] chunk ${issue.chunkId}: ${issue.reason}`;
-    issues.append(div);
-  }
-
-  const auto = el('auto-list');
-  auto.replaceChildren(...s.entities.filter((e) => e.status === 'auto-accepted').map((e) => listRow(s, e)));
-
-  const decided = el('decided-list');
-  decided.replaceChildren(
-    ...s.entities
-      .filter((e) => e.decision)
-      .map((e) => listRow(s, e, ` · ${e.decision.decision} ${e.decision.decidedAt.slice(11, 16)}`)),
-  );
-
-  const rels = el('rel-list');
-  rels.replaceChildren(...s.relationships.map((r) => listRow(s, r)));
-}
+});
 
 refreshRunList();
 renderThresholds();
+workspace.render();

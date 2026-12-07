@@ -1,0 +1,1530 @@
+{
+  "version": 1,
+  "savedAt": "2026-09-01T20:35:55.432Z",
+  "source": {
+    "sourceId": "src-5967b2a7",
+    "text": "Riverside Tech Summit 2026 — Program Guide\n\nSaturday, October 10\n\n9:00 AM - Opening Keynote: The Next Decade of Event Technology\nMain Hall\nSpeaker: Dr. Alicia Fontaine (Brightline Labs)\n\n10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes\n\n12:00 PM - Lunch Break\nAtrium Cafe\n\n1:30 PM - Workshop: Volunteer Coordination at Scale\nRoom 118\nLed by: Sofia Almeida (Riverside Volunteer Corps)\n\n3:00 PM - Closing Remarks and Awards\nMain Hall\nHost: Marcus Webb (Stagecraft Co)"
+  },
+  "event": {
+    "date": "2026-10-10",
+    "setBy": "guide"
+  },
+  "arrivals": {
+    "fileName": "sample-manifest.csv",
+    "rows": [
+      {
+        "id": "arr-1",
+        "line": 2,
+        "sourceText": "Fontaine, Alicia | (555) 555-0101 | United | UA 482 | SFO | ONT | 10/9/2026 | 3:45 PM | Car service - Dana | Keynote speaker. Needs a quiet room by 8:15 AM Saturday.",
+        "fields": {
+          "traveler": "Alicia Fontaine",
+          "phone": "(555) 555-0101",
+          "airline": "United",
+          "flight": "UA 482",
+          "from": "SFO",
+          "to": "ONT",
+          "date": "2026-10-09",
+          "time": "3:45 PM",
+          "pickup": "Car service - Dana",
+          "notes": "Keynote speaker. Needs a quiet room by 8:15 AM Saturday."
+        },
+        "match": {
+          "kind": "exact",
+          "candidateId": "src-5967b2a7-c3-e3",
+          "candidateName": "Dr. Alicia Fontaine",
+          "candidates": [
+            {
+              "id": "src-5967b2a7-c3-e3",
+              "name": "Dr. Alicia Fontaine"
+            }
+          ]
+        },
+        "problems": [],
+        "personId": "src-5967b2a7-c3-e3",
+        "status": "auto-accepted"
+      },
+      {
+        "id": "arr-2",
+        "line": 3,
+        "sourceText": "M. Webb | (555) 555-0102 | Delta | dl 2291 | ATL | ONT | 10/9/2026 | 17:20 | Shuttle B | ",
+        "fields": {
+          "traveler": "M. Webb",
+          "phone": "(555) 555-0102",
+          "airline": "Delta",
+          "flight": "DL 2291",
+          "from": "ATL",
+          "to": "ONT",
+          "date": "2026-10-09",
+          "time": "5:20 PM",
+          "pickup": "Shuttle B",
+          "notes": null
+        },
+        "match": {
+          "kind": "close",
+          "candidateId": "src-5967b2a7-c4-e4",
+          "candidateName": "Marcus Webb",
+          "candidates": [
+            {
+              "id": "src-5967b2a7-c4-e4",
+              "name": "Marcus Webb"
+            }
+          ]
+        },
+        "problems": [],
+        "personId": null,
+        "status": "in-review"
+      },
+      {
+        "id": "arr-3",
+        "line": 4,
+        "sourceText": "Priya Nair | (555) 555-0103 | Alaska | AS 1184 | SEA | ONT | 10/9/2026 | 1:05 PM | Shuttle A | Vegetarian",
+        "fields": {
+          "traveler": "Priya Nair",
+          "phone": "(555) 555-0103",
+          "airline": "Alaska",
+          "flight": "AS 1184",
+          "from": "SEA",
+          "to": "ONT",
+          "date": "2026-10-09",
+          "time": "1:05 PM",
+          "pickup": "Shuttle A",
+          "notes": "Vegetarian"
+        },
+        "match": {
+          "kind": "exact",
+          "candidateId": "src-5967b2a7-c4-e5",
+          "candidateName": "Priya Nair",
+          "candidates": [
+            {
+              "id": "src-5967b2a7-c4-e5",
+              "name": "Priya Nair"
+            }
+          ]
+        },
+        "problems": [],
+        "personId": "src-5967b2a7-c4-e5",
+        "status": "auto-accepted"
+      },
+      {
+        "id": "arr-4",
+        "line": 5,
+        "sourceText": "Jonah Reyes |  | American | AA 607 | DFW | ONT | 10/9/2026 | TBD | Shuttle B | Flight being rebooked",
+        "fields": {
+          "traveler": "Jonah Reyes",
+          "phone": null,
+          "airline": "American",
+          "flight": "AA 607",
+          "from": "DFW",
+          "to": "ONT",
+          "date": "2026-10-09",
+          "time": null,
+          "pickup": "Shuttle B",
+          "notes": "Flight being rebooked"
+        },
+        "match": {
+          "kind": "exact",
+          "candidateId": "src-5967b2a7-c4-e6",
+          "candidateName": "Jonah Reyes",
+          "candidates": [
+            {
+              "id": "src-5967b2a7-c4-e6",
+              "name": "Jonah Reyes"
+            }
+          ]
+        },
+        "problems": [
+          "no-time"
+        ],
+        "personId": "src-5967b2a7-c4-e6",
+        "status": "in-review"
+      },
+      {
+        "id": "arr-5",
+        "line": 6,
+        "sourceText": "Sofia Almeida | (555) 555-0104 |  |  |  |  | 10/9/2026 |  | None | Driving in, arrives about 6 PM",
+        "fields": {
+          "traveler": "Sofia Almeida",
+          "phone": "(555) 555-0104",
+          "airline": null,
+          "flight": null,
+          "from": null,
+          "to": null,
+          "date": "2026-10-09",
+          "time": null,
+          "pickup": null,
+          "notes": "Driving in, arrives about 6 PM"
+        },
+        "match": {
+          "kind": "exact",
+          "candidateId": "src-5967b2a7-c6-e3",
+          "candidateName": "Sofia Almeida",
+          "candidates": [
+            {
+              "id": "src-5967b2a7-c6-e3",
+              "name": "Sofia Almeida"
+            }
+          ]
+        },
+        "problems": [
+          "no-time",
+          "no-flight"
+        ],
+        "personId": "src-5967b2a7-c6-e3",
+        "status": "in-review"
+      },
+      {
+        "id": "arr-6",
+        "line": 7,
+        "sourceText": "Dana Okafor | (555) 555-0105 | Southwest | WN 1733 | OAK | ONT | 10/8/2026 | 9:40 PM | Rental car | Stage manager",
+        "fields": {
+          "traveler": "Dana Okafor",
+          "phone": "(555) 555-0105",
+          "airline": "Southwest",
+          "flight": "WN 1733",
+          "from": "OAK",
+          "to": "ONT",
+          "date": "2026-10-08",
+          "time": "9:40 PM",
+          "pickup": "Rental car",
+          "notes": "Stage manager"
+        },
+        "match": {
+          "kind": "none",
+          "candidateId": null,
+          "candidateName": null,
+          "candidates": []
+        },
+        "problems": [],
+        "personId": null,
+        "status": "auto-accepted"
+      },
+      {
+        "id": "arr-7",
+        "line": 8,
+        "sourceText": "Tomas Lindqvist | (555) 555-0106 | United | UA 482 | SFO | ONT | 10/9/2026 | 3:45 PM | Car service - Dana | Sponsor guest (Brightline Labs)",
+        "fields": {
+          "traveler": "Tomas Lindqvist",
+          "phone": "(555) 555-0106",
+          "airline": "United",
+          "flight": "UA 482",
+          "from": "SFO",
+          "to": "ONT",
+          "date": "2026-10-09",
+          "time": "3:45 PM",
+          "pickup": "Car service - Dana",
+          "notes": "Sponsor guest (Brightline Labs)"
+        },
+        "match": {
+          "kind": "none",
+          "candidateId": null,
+          "candidateName": null,
+          "candidates": []
+        },
+        "problems": [],
+        "personId": null,
+        "status": "auto-accepted"
+      }
+    ]
+  },
+  "inventory": {
+    "fileName": "sample-inventory.csv",
+    "rows": [
+      {
+        "id": "inv-1",
+        "line": 2,
+        "sourceText": "Stagecraft Co | Rental | Wireless handheld microphone | 4 | 10/9/2026 | 2:00 PM | Main Hall | Return | SC-20931 | Lena Park | (555) 555-0131 | Fresh batteries are in the case lid",
+        "fields": {
+          "source": "Stagecraft Co",
+          "kind": "rental",
+          "item": "Wireless handheld microphone",
+          "quantity": 4,
+          "date": "2026-10-09",
+          "time": "2:00 PM",
+          "deliverTo": "Main Hall",
+          "after": "return",
+          "tracking": "SC-20931",
+          "contact": "Lena Park",
+          "phone": "(555) 555-0131",
+          "notes": "Fresh batteries are in the case lid"
+        },
+        "problems": [],
+        "status": "auto-accepted"
+      },
+      {
+        "id": "inv-2",
+        "line": 3,
+        "sourceText": "Stagecraft Co | Rental | Lectern with gooseneck mic | 1 | 10/9/2026 | 2:00 PM | Main Hall | Return | SC-20931 | Lena Park | (555) 555-0131 | ",
+        "fields": {
+          "source": "Stagecraft Co",
+          "kind": "rental",
+          "item": "Lectern with gooseneck mic",
+          "quantity": 1,
+          "date": "2026-10-09",
+          "time": "2:00 PM",
+          "deliverTo": "Main Hall",
+          "after": "return",
+          "tracking": "SC-20931",
+          "contact": "Lena Park",
+          "phone": "(555) 555-0131",
+          "notes": null
+        },
+        "problems": [],
+        "status": "auto-accepted"
+      },
+      {
+        "id": "inv-3",
+        "line": 4,
+        "sourceText": "Stagecraft Co | Rental | LED uplight | 12 | 10/9/2026 | 2:00 PM | Main Hall |  | SC-20931 | Lena Park | (555) 555-0131 | Count the power cables too",
+        "fields": {
+          "source": "Stagecraft Co",
+          "kind": "rental",
+          "item": "LED uplight",
+          "quantity": 12,
+          "date": "2026-10-09",
+          "time": "2:00 PM",
+          "deliverTo": "Main Hall",
+          "after": "return",
+          "tracking": "SC-20931",
+          "contact": "Lena Park",
+          "phone": "(555) 555-0131",
+          "notes": "Count the power cables too"
+        },
+        "problems": [],
+        "status": "auto-accepted"
+      },
+      {
+        "id": "inv-4",
+        "line": 5,
+        "sourceText": "Sunrise Party Rentals | Rental | Folding chair | 150 | 10/9/2026 | 10:00 AM | Loading dock | Return |  | Omar Haddad | (555) 555-0132 | Stacked on 6 carts",
+        "fields": {
+          "source": "Sunrise Party Rentals",
+          "kind": "rental",
+          "item": "Folding chair",
+          "quantity": 150,
+          "date": "2026-10-09",
+          "time": "10:00 AM",
+          "deliverTo": "Loading dock",
+          "after": "return",
+          "tracking": null,
+          "contact": "Omar Haddad",
+          "phone": "(555) 555-0132",
+          "notes": "Stacked on 6 carts"
+        },
+        "problems": [],
+        "listedTwice": true,
+        "status": "in-review"
+      },
+      {
+        "id": "inv-5",
+        "line": 6,
+        "sourceText": "Sunrise Party Rentals | Rental | 8 ft table | 20 | 10/9/2026 | 10:00 AM | Loading dock | Return |  | Omar Haddad | (555) 555-0132 | ",
+        "fields": {
+          "source": "Sunrise Party Rentals",
+          "kind": "rental",
+          "item": "8 ft table",
+          "quantity": 20,
+          "date": "2026-10-09",
+          "time": "10:00 AM",
+          "deliverTo": "Loading dock",
+          "after": "return",
+          "tracking": null,
+          "contact": "Omar Haddad",
+          "phone": "(555) 555-0132",
+          "notes": null
+        },
+        "problems": [],
+        "status": "auto-accepted"
+      },
+      {
+        "id": "inv-6",
+        "line": 7,
+        "sourceText": "Sunrise Party Rentals | Rental | Black table linen | 2 cases | 10/9/2026 | 10:00 AM | Loading dock | Return |  | Omar Haddad | (555) 555-0132 | Bag the used ones separately",
+        "fields": {
+          "source": "Sunrise Party Rentals",
+          "kind": "rental",
+          "item": "Black table linen",
+          "quantity": null,
+          "date": "2026-10-09",
+          "time": "10:00 AM",
+          "deliverTo": "Loading dock",
+          "after": "return",
+          "tracking": null,
+          "contact": "Omar Haddad",
+          "phone": "(555) 555-0132",
+          "notes": "Bag the used ones separately"
+        },
+        "unread": {
+          "quantity": "2 cases"
+        },
+        "problems": [
+          "odd-quantity"
+        ],
+        "status": "in-review"
+      },
+      {
+        "id": "inv-7",
+        "line": 8,
+        "sourceText": "Quickprint | Package | Name badge | 300 | 10/8/2026 |  | Registration desk | Keep | 1Z555A0190000012 |  |  | Extras go back to the office",
+        "fields": {
+          "source": "Quickprint",
+          "kind": "package",
+          "item": "Name badge",
+          "quantity": 300,
+          "date": "2026-10-08",
+          "time": null,
+          "deliverTo": "Registration desk",
+          "after": "keep",
+          "tracking": "1Z555A0190000012",
+          "contact": null,
+          "phone": null,
+          "notes": "Extras go back to the office"
+        },
+        "problems": [],
+        "status": "auto-accepted"
+      },
+      {
+        "id": "inv-8",
+        "line": 9,
+        "sourceText": "Quickprint | Package | Printed program | 250 | 10/8/2026 |  | Registration desk | Recycle | 1Z555A0190000012 |  |  | ",
+        "fields": {
+          "source": "Quickprint",
+          "kind": "package",
+          "item": "Printed program",
+          "quantity": 250,
+          "date": "2026-10-08",
+          "time": null,
+          "deliverTo": "Registration desk",
+          "after": "discard",
+          "tracking": "1Z555A0190000012",
+          "contact": null,
+          "phone": null,
+          "notes": null
+        },
+        "problems": [],
+        "status": "auto-accepted"
+      },
+      {
+        "id": "inv-9",
+        "line": 10,
+        "sourceText": "Quickprint | Package | Lanyard | 300 | 10/8/2026 |  | Registration desk | Keep | 1Z555A0190000012 |  |  | ",
+        "fields": {
+          "source": "Quickprint",
+          "kind": "package",
+          "item": "Lanyard",
+          "quantity": 300,
+          "date": "2026-10-08",
+          "time": null,
+          "deliverTo": "Registration desk",
+          "after": "keep",
+          "tracking": "1Z555A0190000012",
+          "contact": null,
+          "phone": null,
+          "notes": null
+        },
+        "problems": [],
+        "status": "auto-accepted"
+      },
+      {
+        "id": "inv-10",
+        "line": 11,
+        "sourceText": "Brightline Labs | Package | Sponsor banner stand | 2 | 10/9/2026 | by noon | Main Hall lobby | Ask Dana | 7712 5550 0143 | Tomas Lindqvist | (555) 555-0106 | Sponsor may want them shipped back",
+        "fields": {
+          "source": "Brightline Labs",
+          "kind": "package",
+          "item": "Sponsor banner stand",
+          "quantity": 2,
+          "date": "2026-10-09",
+          "time": null,
+          "deliverTo": "Main Hall lobby",
+          "after": null,
+          "tracking": "7712 5550 0143",
+          "contact": "Tomas Lindqvist",
+          "phone": "(555) 555-0106",
+          "notes": "Sponsor may want them shipped back"
+        },
+        "unread": {
+          "after": "Ask Dana",
+          "time": "by noon"
+        },
+        "problems": [
+          "odd-after",
+          "odd-time"
+        ],
+        "status": "in-review"
+      },
+      {
+        "id": "inv-11",
+        "line": 12,
+        "sourceText": "Petal & Stem |  | Stage floral arrangement | 3 | 10/10/2026 | 7:00 AM | Main Hall | Throw away |  |  | (555) 555-0133 | Vases are ours. Keep the vases",
+        "fields": {
+          "source": "Petal & Stem",
+          "kind": null,
+          "item": "Stage floral arrangement",
+          "quantity": 3,
+          "date": "2026-10-10",
+          "time": "7:00 AM",
+          "deliverTo": "Main Hall",
+          "after": "discard",
+          "tracking": null,
+          "contact": null,
+          "phone": "(555) 555-0133",
+          "notes": "Vases are ours. Keep the vases"
+        },
+        "problems": [],
+        "status": "auto-accepted"
+      },
+      {
+        "id": "inv-12",
+        "line": 13,
+        "sourceText": " | Owned | Extension cord (25 ft) | 10 |  |  | Main Hall | Clean |  |  |  | From the office kit",
+        "fields": {
+          "source": null,
+          "kind": "owned",
+          "item": "Extension cord (25 ft)",
+          "quantity": 10,
+          "date": null,
+          "time": null,
+          "deliverTo": "Main Hall",
+          "after": "clean",
+          "tracking": null,
+          "contact": null,
+          "phone": null,
+          "notes": "From the office kit"
+        },
+        "problems": [],
+        "status": "auto-accepted"
+      },
+      {
+        "id": "inv-13",
+        "line": 14,
+        "sourceText": " | Owned | Gaffer tape roll |  |  |  | Main Hall | Keep |  |  |  | ",
+        "fields": {
+          "source": null,
+          "kind": "owned",
+          "item": "Gaffer tape roll",
+          "quantity": null,
+          "date": null,
+          "time": null,
+          "deliverTo": "Main Hall",
+          "after": "keep",
+          "tracking": null,
+          "contact": null,
+          "phone": null,
+          "notes": null
+        },
+        "problems": [
+          "no-quantity"
+        ],
+        "status": "in-review"
+      },
+      {
+        "id": "inv-14",
+        "line": 15,
+        "sourceText": "Sunrise Party Rentals | Rental | Folding chair | 25 | 10/9/2026 | 10:00 AM | Loading dock | Return |  | Omar Haddad | (555) 555-0132 | Added to the order on Oct 2",
+        "fields": {
+          "source": "Sunrise Party Rentals",
+          "kind": "rental",
+          "item": "Folding chair",
+          "quantity": 25,
+          "date": "2026-10-09",
+          "time": "10:00 AM",
+          "deliverTo": "Loading dock",
+          "after": "return",
+          "tracking": null,
+          "contact": "Omar Haddad",
+          "phone": "(555) 555-0132",
+          "notes": "Added to the order on Oct 2"
+        },
+        "problems": [],
+        "listedTwice": true,
+        "status": "in-review"
+      }
+    ]
+  },
+  "chunks": [
+    {
+      "id": "src-5967b2a7-c1",
+      "sourceId": "src-5967b2a7",
+      "text": "Riverside Tech Summit 2026 — Program Guide",
+      "classification": "header",
+      "stageTrace": [
+        {
+          "stage": "classify",
+          "promptVersion": "classify-v1",
+          "attempts": 1,
+          "raw": "{\"classification\": \"header\", \"confidence\": 1}"
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c2",
+      "sourceId": "src-5967b2a7",
+      "text": "Saturday, October 10",
+      "classification": "header",
+      "stageTrace": [
+        {
+          "stage": "classify",
+          "promptVersion": "classify-v1",
+          "attempts": 1,
+          "raw": "{\"classification\": \"header\", \"confidence\": 1}"
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c3",
+      "sourceId": "src-5967b2a7",
+      "text": "9:00 AM - Opening Keynote: The Next Decade of Event Technology\nMain Hall\nSpeaker: Dr. Alicia Fontaine (Brightline Labs)",
+      "classification": "schedule-item",
+      "stageTrace": [
+        {
+          "stage": "classify",
+          "promptVersion": "classify-v1",
+          "attempts": 1,
+          "raw": "{\"classification\": \"schedule-item\", \"confidence\": 1}"
+        },
+        {
+          "stage": "extract",
+          "promptVersion": "extract-v1",
+          "attempts": 1,
+          "raw": "{\"entities\": [\n  {\"type\": \"TimeSlot\", \"fields\": {\"start\": \"9:00 AM\"}, \"confidence\": 0.9},\n  {\"type\": \"Session\", \"fields\": {\"title\": \"Opening Keynote\", \"time\": \"9:00 AM\", \"location\": \"Main Hall\"}, \"confidence\": 0.9},\n  {\"type\": \"Person\", \"fields\": {\"name\": \"Dr. Alicia Fontaine\", \"affiliation\": \"Brightline Labs\"}, \"confidence\": 0.85},\n  {\"type\": \"Location\", \"fields\": {\"name\": \"Main Hall\"}, \"confidence\": 0.9}\n]}"
+        },
+        {
+          "stage": "relate",
+          "promptVersion": "relate-v1",
+          "attempts": 2,
+          "raw": "{\"relationships\": [\n  {\"kind\": \"speaks-at\", \"from\": \"src-5967b2a7-c3-e3\", \"to\": \"src-5967b2a7-c3-e2\", \"confidence\": 1.0}\n]}"
+        },
+        {
+          "stage": "qc",
+          "promptVersion": "qc-v1",
+          "attempts": 1,
+          "raw": "{\"verdicts\": [\n  {\"entityId\": \"src-5967b2a7-c3-e1\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c3-e2\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c3-e3\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c3-e4\", \"verdict\": \"confirmed\", \"reason\": null}\n]}"
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c4",
+      "sourceId": "src-5967b2a7",
+      "text": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes",
+      "classification": "schedule-item",
+      "stageTrace": [
+        {
+          "stage": "classify",
+          "promptVersion": "classify-v1",
+          "attempts": 1,
+          "raw": "{\"classification\": \"schedule-item\", \"confidence\": 1}"
+        },
+        {
+          "stage": "extract",
+          "promptVersion": "extract-v1",
+          "attempts": 2,
+          "raw": "{\"entities\": [\n  {\"type\": \"TimeSlot\", \"fields\": {\"start\": \"10:30 AM\"}, \"confidence\": 0.9},\n  {\"type\": \"Session\", \"fields\": {\"title\": \"Running Hybrid Events Without Losing the Room\", \"time\": \"10:30 AM\", \"location\": \"Room 204\"}, \"confidence\": 0.9},\n  {\"type\": \"Location\", \"fields\": {\"name\": \"Room 204\"}, \"confidence\": 0.9},\n  {\"type\": \"Person\", \"fields\": {\"name\": \"Marcus Webb\", \"affiliation\": \"Stagecraft Co\"}, \"confidence\": 0.85},\n  {\"type\": \"Person\", \"fields\": {\"name\": \"Priya Nair\", \"affiliation\": \"Confluent Events\"}, \"confidence\": 0.85},\n  {\"type\": \"Person\", \"fields\": {\"name\": \"Jonah Reyes\", \"affiliation\": \"null\"}, \"confidence\": 0.8}\n]}"
+        },
+        {
+          "stage": "relate",
+          "promptVersion": "relate-v1",
+          "attempts": 1,
+          "raw": "{\"relationships\": [\n  {\"kind\": \"speaks-at\", \"from\": \"src-5967b2a7-c4-e4\", \"to\": \"src-5967b2a7-c4-e2\", \"confidence\": 1.0},\n  {\"kind\": \"speaks-at\", \"from\": \"src-5967b2a7-c4-e5\", \"to\": \"src-5967b2a7-c4-e2\", \"confidence\": 1.0},\n  {\"kind\": \"speaks-at\", \"from\": \"src-5967b2a7-c4-e6\", \"to\": \"src-5967b2a7-c4-e2\", \"confidence\": 1.0},\n  {\"kind\": \"located-in\", \"from\": \"src-5967b2a7-c4-e2\", \"to\": \"src-5967b2a7-c4-e3\", \"confidence\": 1.0},\n  {\"kind\": \"scheduled-at\", \"from\": \"src-5967b2a7-c4-e2\", \"to\": \"src-5967b2a7-c4-e1\", \"confidence\": 1.0}\n]}"
+        },
+        {
+          "stage": "qc",
+          "promptVersion": "qc-v1",
+          "attempts": 2,
+          "raw": "{\"verdicts\": [\n  {\"entityId\": \"src-5967b2a7-c4-e1\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c4-e2\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c4-e3\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c4-e4\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c4-e5\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c4-e6\", \"verdict\": \"suspect\", \"reason\": \"No invention: affiliation is 'null'\"}\n]}"
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c5",
+      "sourceId": "src-5967b2a7",
+      "text": "12:00 PM - Lunch Break\nAtrium Cafe",
+      "classification": "break",
+      "stageTrace": [
+        {
+          "stage": "classify",
+          "promptVersion": "classify-v1",
+          "attempts": 1,
+          "raw": "{\"classification\": \"break\", \"confidence\": 1}"
+        },
+        {
+          "stage": "extract",
+          "promptVersion": "extract-v1",
+          "attempts": 1,
+          "raw": "{\"entities\": [\n  {\"type\": \"TimeSlot\", \"fields\": {\"start\": \"12:00 PM\"}, \"confidence\": 0.9},\n  {\"type\": \"Location\", \"fields\": {\"name\": \"Atrium Cafe\"}, \"confidence\": 0.9}\n]}"
+        },
+        {
+          "stage": "relate",
+          "promptVersion": "relate-v1",
+          "attempts": 2,
+          "raw": "{\"relationships\": []}"
+        },
+        {
+          "stage": "qc",
+          "promptVersion": "qc-v1",
+          "attempts": 1,
+          "raw": "{\"verdicts\": [\n  {\"entityId\": \"src-5967b2a7-c5-e1\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c5-e2\", \"verdict\": \"confirmed\", \"reason\": null}\n]}"
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c6",
+      "sourceId": "src-5967b2a7",
+      "text": "1:30 PM - Workshop: Volunteer Coordination at Scale\nRoom 118\nLed by: Sofia Almeida (Riverside Volunteer Corps)",
+      "classification": "schedule-item",
+      "stageTrace": [
+        {
+          "stage": "classify",
+          "promptVersion": "classify-v1",
+          "attempts": 1,
+          "raw": "{\"classification\": \"schedule-item\", \"confidence\": 1}"
+        },
+        {
+          "stage": "extract",
+          "promptVersion": "extract-v1",
+          "attempts": 1,
+          "raw": "{\"entities\": [\n  {\"type\": \"TimeSlot\", \"fields\": {\"start\": \"1:30 PM\"}, \"confidence\": 0.9},\n  {\"type\": \"Session\", \"fields\": {\"title\": \"Workshop: Volunteer Coordination at Scale\", \"time\": \"1:30 PM\", \"location\": \"Room 118\"}, \"confidence\": 0.9},\n  {\"type\": \"Person\", \"fields\": {\"name\": \"Sofia Almeida\", \"affiliation\": \"Riverside Volunteer Corps\"}, \"confidence\": 0.85}\n]}"
+        },
+        {
+          "stage": "relate",
+          "promptVersion": "relate-v1",
+          "attempts": 1,
+          "raw": "{\"relationships\": [\n  {\"kind\": \"speaks-at\", \"from\": \"src-5967b2a7-c6-e3\", \"to\": \"src-5967b2a7-c6-e2\", \"confidence\": 1.0},\n  {\"kind\": \"scheduled-at\", \"from\": \"src-5967b2a7-c6-e2\", \"to\": \"src-5967b2a7-c6-e1\", \"confidence\": 1.0}\n]}"
+        },
+        {
+          "stage": "qc",
+          "promptVersion": "qc-v1",
+          "attempts": 1,
+          "raw": "{\"verdicts\": [\n  {\"entityId\": \"src-5967b2a7-c6-e1\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c6-e2\", \"verdict\": \"confirmed\", \"reason\": null},\n  {\"entityId\": \"src-5967b2a7-c6-e3\", \"verdict\": \"confirmed\", \"reason\": null}\n]}"
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c7",
+      "sourceId": "src-5967b2a7",
+      "text": "3:00 PM - Closing Remarks and Awards\nMain Hall\nHost: Marcus Webb (Stagecraft Co)",
+      "classification": "schedule-item",
+      "stageTrace": [
+        {
+          "stage": "classify",
+          "promptVersion": "classify-v1",
+          "attempts": 1,
+          "raw": "{\"classification\": \"schedule-item\", \"confidence\": 1}"
+        },
+        {
+          "stage": "extract",
+          "promptVersion": "extract-v1",
+          "attempts": 1,
+          "raw": "{\"entities\": [\n  {\"type\": \"TimeSlot\", \"fields\": {\"start\": \"3:00 PM\"}, \"confidence\": 0.9},\n  {\"type\": \"Session\", \"fields\": {\"title\": \"Closing Remarks and Awards\", \"time\": \"3:00 PM\", \"location\": \"Main Hall\"}, \"confidence\": 0.9},\n  {\"type\": \"Location\", \"fields\": {\"name\": \"Main Hall\"}, \"confidence\": 0.9},\n  {\"type\": \"Person\", \"fields\": {\"name\": \"Marcus Webb\", \"affiliation\": \"Stagecraft Co\"}, \"confidence\": 0.85},\n  {\"type\": \"Organization\", \"fields\": {\"name\": \"Stagecraft Co\"}, \"confidence\": 0.8}\n]}"
+        },
+        {
+          "stage": "relate",
+          "promptVersion": "relate-v1",
+          "attempts": 2,
+          "raw": "{\"relationships\": [\n  {\"kind\": \"speaks-at\", \"from\": \"src-5967b2a7-c7-e4\", \"to\": \"src-5967b2a7-c7-e2\", \"confidence\": 1.0},\n  {\"kind\": \"located-in\", \"from\": \"src-5967b2a7-c7-e2\", \"to\": \"src-5967b2a7-c7-e3\", \"confidence\": 1.0}\n]}"
+        },
+        {
+          "stage": "qc",
+          "promptVersion": "qc-v1",
+          "attempts": 1,
+          "raw": "{\"verdicts\": [\n  {\"entityId\": \"src-5967b2a7-c7-e2\", \"verdict\": \"confirmed\", \"reason\": \"null\"},\n  {\"entityId\": \"src-5967b2a7-c7-e3\", \"verdict\": \"confirmed\", \"reason\": \"null\"},\n  {\"entityId\": \"src-5967b2a7-c7-e4\", \"verdict\": \"confirmed\", \"reason\": \"null\"},\n  {\"entityId\": \"src-5967b2a7-c7-e5\", \"verdict\": \"suspect\", \"reason\": \"invention: affiliation\"},\n  {\"entityId\": \"src-5967b2a7-c7-e1\", \"verdict\": \"confirmed\", \"reason\": \"null\"}\n]}"
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "src-5967b2a7-c3-e1",
+      "type": "TimeSlot",
+      "fields": {
+        "start": "9:00 AM"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c3",
+        "originalSourceText": "9:00 AM - Opening Keynote: The Next Decade of Event Technology\nMain Hall\nSpeaker: Dr. Alicia Fontaine (Brightline Labs)"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 0.9,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c3-e2",
+      "type": "Session",
+      "fields": {
+        "title": "Opening Keynote",
+        "time": "9:00 AM",
+        "location": "Main Hall"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c3",
+        "originalSourceText": "9:00 AM - Opening Keynote: The Next Decade of Event Technology\nMain Hall\nSpeaker: Dr. Alicia Fontaine (Brightline Labs)"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "in-review",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "title may be cut short: the source line continues",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": {
+          "field": "title",
+          "rest": ": The Next Decade of Event Technology",
+          "suggestion": "Opening Keynote: The Next Decade of Event Technology"
+        }
+      },
+      "routeFlags": [
+        {
+          "code": "cut-short",
+          "field": "title",
+          "rest": ": The Next Decade of Event Technology",
+          "suggestion": "Opening Keynote: The Next Decade of Event Technology"
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c3-e3",
+      "type": "Person",
+      "fields": {
+        "name": "Dr. Alicia Fontaine",
+        "affiliation": "Brightline Labs"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c3",
+        "originalSourceText": "9:00 AM - Opening Keynote: The Next Decade of Event Technology\nMain Hall\nSpeaker: Dr. Alicia Fontaine (Brightline Labs)"
+      },
+      "confidence": 0.85,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.85 ≥ auto-accept threshold 0.8",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 0.85,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c3-e4",
+      "type": "Location",
+      "fields": {
+        "name": "Main Hall"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c3",
+        "originalSourceText": "9:00 AM - Opening Keynote: The Next Decade of Event Technology\nMain Hall\nSpeaker: Dr. Alicia Fontaine (Brightline Labs)"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "in-review",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "mergedFrom": [
+        "src-5967b2a7-c7-e3"
+      ],
+      "routeReason": "merged duplicate (2 records)",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "merged",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c4-e1",
+      "type": "TimeSlot",
+      "fields": {
+        "start": "10:30 AM"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 0.9,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c4-e2",
+      "type": "Session",
+      "fields": {
+        "title": "Running Hybrid Events Without Losing the Room",
+        "time": "10:30 AM",
+        "location": "Room 204"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 0.9,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c4-e3",
+      "type": "Location",
+      "fields": {
+        "name": "Room 204"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 0.9,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c4-e4",
+      "type": "Person",
+      "fields": {
+        "name": "Marcus Webb",
+        "affiliation": "Stagecraft Co"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "confidence": 0.85,
+      "promptVersion": "extract-v1",
+      "status": "in-review",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "mergedFrom": [
+        "src-5967b2a7-c7-e4"
+      ],
+      "routeReason": "merged duplicate (2 records)",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "merged",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c4-e5",
+      "type": "Person",
+      "fields": {
+        "name": "Priya Nair",
+        "affiliation": "Confluent Events"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "confidence": 0.85,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.85 ≥ auto-accept threshold 0.8",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 0.85,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c4-e6",
+      "type": "Person",
+      "fields": {
+        "name": "Jonah Reyes"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "confidence": 0.8,
+      "promptVersion": "extract-v1",
+      "status": "in-review",
+      "qc": {
+        "verdict": "suspect",
+        "reason": "No invention: affiliation is 'null'"
+      },
+      "routeReason": "QC suspect: No invention: affiliation is 'null'",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "qc-suspect",
+          "note": "No invention: affiliation is 'null'"
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c5-e1",
+      "type": "TimeSlot",
+      "fields": {
+        "start": "12:00 PM"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c5",
+        "originalSourceText": "12:00 PM - Lunch Break\nAtrium Cafe"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 0.9,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c5-e2",
+      "type": "Location",
+      "fields": {
+        "name": "Atrium Cafe"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c5",
+        "originalSourceText": "12:00 PM - Lunch Break\nAtrium Cafe"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 0.9,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c6-e1",
+      "type": "TimeSlot",
+      "fields": {
+        "start": "1:30 PM"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c6",
+        "originalSourceText": "1:30 PM - Workshop: Volunteer Coordination at Scale\nRoom 118\nLed by: Sofia Almeida (Riverside Volunteer Corps)"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 0.9,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c6-e2",
+      "type": "Session",
+      "fields": {
+        "title": "Workshop: Volunteer Coordination at Scale",
+        "time": "1:30 PM",
+        "location": "Room 118"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c6",
+        "originalSourceText": "1:30 PM - Workshop: Volunteer Coordination at Scale\nRoom 118\nLed by: Sofia Almeida (Riverside Volunteer Corps)"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 0.9,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c6-e3",
+      "type": "Person",
+      "fields": {
+        "name": "Sofia Almeida",
+        "affiliation": "Riverside Volunteer Corps"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c6",
+        "originalSourceText": "1:30 PM - Workshop: Volunteer Coordination at Scale\nRoom 118\nLed by: Sofia Almeida (Riverside Volunteer Corps)"
+      },
+      "confidence": 0.85,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.85 ≥ auto-accept threshold 0.8",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 0.85,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c7-e1",
+      "type": "TimeSlot",
+      "fields": {
+        "start": "3:00 PM"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c7",
+        "originalSourceText": "3:00 PM - Closing Remarks and Awards\nMain Hall\nHost: Marcus Webb (Stagecraft Co)"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 0.9,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c7-e2",
+      "type": "Session",
+      "fields": {
+        "title": "Closing Remarks and Awards",
+        "time": "3:00 PM",
+        "location": "Main Hall"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c7",
+        "originalSourceText": "3:00 PM - Closing Remarks and Awards\nMain Hall\nHost: Marcus Webb (Stagecraft Co)"
+      },
+      "confidence": 0.9,
+      "promptVersion": "extract-v1",
+      "status": "auto-accepted",
+      "qc": {
+        "verdict": "confirmed"
+      },
+      "routeReason": "confidence 0.9 ≥ auto-accept threshold 0.8",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 0.9,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c7-e5",
+      "type": "Organization",
+      "fields": {
+        "name": "Stagecraft Co"
+      },
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c7",
+        "originalSourceText": "3:00 PM - Closing Remarks and Awards\nMain Hall\nHost: Marcus Webb (Stagecraft Co)"
+      },
+      "confidence": 0.8,
+      "promptVersion": "extract-v1",
+      "status": "in-review",
+      "qc": {
+        "verdict": "suspect",
+        "reason": "invention: affiliation"
+      },
+      "routeReason": "QC suspect: invention: affiliation",
+      "grounding": {
+        "ungrounded": [],
+        "cutShort": null
+      },
+      "routeFlags": [
+        {
+          "code": "qc-suspect",
+          "note": "invention: affiliation"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "src-5967b2a7-c3-r1",
+      "kind": "speaks-at",
+      "from": "src-5967b2a7-c3-e3",
+      "to": "src-5967b2a7-c3-e2",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c3",
+        "originalSourceText": "9:00 AM - Opening Keynote: The Next Decade of Event Technology\nMain Hall\nSpeaker: Dr. Alicia Fontaine (Brightline Labs)"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8",
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 1,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c4-r1",
+      "kind": "speaks-at",
+      "from": "src-5967b2a7-c4-e4",
+      "to": "src-5967b2a7-c4-e2",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8",
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 1,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c4-r2",
+      "kind": "speaks-at",
+      "from": "src-5967b2a7-c4-e5",
+      "to": "src-5967b2a7-c4-e2",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8",
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 1,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c4-r3",
+      "kind": "speaks-at",
+      "from": "src-5967b2a7-c4-e6",
+      "to": "src-5967b2a7-c4-e2",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8",
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 1,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c4-r4",
+      "kind": "located-in",
+      "from": "src-5967b2a7-c4-e2",
+      "to": "src-5967b2a7-c4-e3",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8",
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 1,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c4-r5",
+      "kind": "scheduled-at",
+      "from": "src-5967b2a7-c4-e2",
+      "to": "src-5967b2a7-c4-e1",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c4",
+        "originalSourceText": "10:30 AM - Panel: Running Hybrid Events Without Losing the Room\nRoom 204\nPanelists: Marcus Webb (Stagecraft Co), Priya Nair (Confluent Events), Jonah Reyes"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8",
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 1,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c6-r1",
+      "kind": "speaks-at",
+      "from": "src-5967b2a7-c6-e3",
+      "to": "src-5967b2a7-c6-e2",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c6",
+        "originalSourceText": "1:30 PM - Workshop: Volunteer Coordination at Scale\nRoom 118\nLed by: Sofia Almeida (Riverside Volunteer Corps)"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8",
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 1,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c6-r2",
+      "kind": "scheduled-at",
+      "from": "src-5967b2a7-c6-e2",
+      "to": "src-5967b2a7-c6-e1",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c6",
+        "originalSourceText": "1:30 PM - Workshop: Volunteer Coordination at Scale\nRoom 118\nLed by: Sofia Almeida (Riverside Volunteer Corps)"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8",
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 1,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c7-r1",
+      "kind": "speaks-at",
+      "from": "src-5967b2a7-c4-e4",
+      "to": "src-5967b2a7-c7-e2",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c7",
+        "originalSourceText": "3:00 PM - Closing Remarks and Awards\nMain Hall\nHost: Marcus Webb (Stagecraft Co)"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8",
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 1,
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "src-5967b2a7-c7-r2",
+      "kind": "located-in",
+      "from": "src-5967b2a7-c7-e2",
+      "to": "src-5967b2a7-c3-e4",
+      "confidence": 1,
+      "provenance": {
+        "sourceId": "src-5967b2a7",
+        "chunkId": "src-5967b2a7-c7",
+        "originalSourceText": "3:00 PM - Closing Remarks and Awards\nMain Hall\nHost: Marcus Webb (Stagecraft Co)"
+      },
+      "promptVersion": "relate-v1",
+      "status": "auto-accepted",
+      "routeReason": "confidence 1 ≥ auto-accept threshold 0.8",
+      "routeFlags": [
+        {
+          "code": "confident",
+          "confidence": 1,
+          "threshold": 0.8
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "corrections": [],
+  "config": {
+    "thresholds": {
+      "default": {
+        "autoAccept": 0.8,
+        "hold": 0.4
+      }
+    },
+    "reviewEverything": false
+  }
+}
