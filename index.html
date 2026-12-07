@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    // Dark unless this browser chose light before (the header button).
+    try { document.documentElement.dataset.theme = localStorage.getItem("pc-theme") === "light" ? "light" : "dark"; }
+    catch (e) { document.documentElement.dataset.theme = "dark"; }
+  </script>
   <meta name="description" content="An AI reads an event's program guide and drafts the run of show. You decide what it may file on its own, and you can check, fix or overrule every record.">
   <title>Party Commander</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2212%22 fill=%22%2317181c%22/><rect x=%2216%22 y=%2258%22 width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%233ddc97%22/><rect x=%2242%22 y=%2258%22 width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%23f0b323%22/><rect x=%2268%22 y=%2258%22 width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%23a78bfa%22/><rect x=%2242%22 y=%2226%22 width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%23fff%22/></svg>">
@@ -34,9 +39,48 @@
       --out-tint: #f8e5e2;
       --out-light: #e0564a;
       --highlighter: #ffe680;
+      --on-ink: #ffffff;
+      --field: #ffffff;
+      --field-rule: #8b8d96;
+      --passage-bg: #faf9fc;
+      --gap-row: #fbf8ef;
+      --out-row: #faf3f2;
+      --wait-row: #fffaf0;
       --display: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
       --body: "Avenir Next", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
       --typed: "American Typewriter", "Courier New", Courier, monospace;
+    }
+    /* Dark is the default; the header button switches. Same Backstage
+       values as the phone app's dark mode. */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --desk: #0e0f12;
+      --desk-soft: #a3a5ad;
+      --paper: #17181c;
+      --sheet: #222429;
+      --ink: #ececef;
+      --ink-soft: #a3a5ad;
+      --rule: #3a3c44;
+      --ai: #3ddc97;
+      --ai-tint: #17382b;
+      --ai-light: #3ddc97;
+      --wait: #f5b942;
+      --wait-tint: #3a2e12;
+      --wait-light: #f0b323;
+      --you: #a78bfa;
+      --you-tint: #2a2347;
+      --you-light: #a78bfa;
+      --out: #ff6b5e;
+      --out-tint: #3d2120;
+      --out-light: #e0564a;
+      --highlighter: #6b5600;
+      --on-ink: #17181c;
+      --field: #1b1c21;
+      --field-rule: #6d6f78;
+      --passage-bg: #1c1d22;
+      --gap-row: #2a2618;
+      --out-row: #2c1f1e;
+      --wait-row: #2a2618;
     }
     * { box-sizing: border-box; }
     html { background: var(--paper); }
@@ -62,7 +106,7 @@
       border: 1px solid var(--ink);
       border-radius: 3px;
       background: var(--ink);
-      color: #fff;
+      color: var(--on-ink);
       cursor: pointer;
     }
     button.quiet { background: var(--sheet); color: var(--ink); }
@@ -72,8 +116,8 @@
       outline: 3px solid var(--you); outline-offset: 2px;
     }
     input, select, textarea {
-      font: inherit; color: var(--ink); background: #fff;
-      border: 1px solid #8b8d96; border-radius: 3px; padding: 0.35rem 0.5rem;
+      font: inherit; color: var(--ink); background: var(--field);
+      border: 1px solid var(--field-rule); border-radius: 3px; padding: 0.35rem 0.5rem;
     }
     kbd {
       font: 600 0.72rem var(--body); border: 1px solid currentColor; border-radius: 3px;
@@ -86,6 +130,41 @@
     .desk .wrap { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding-top: 0.9rem; padding-bottom: 0.9rem; }
     .brand { font: 700 1.35rem var(--display); letter-spacing: 0.04em; color: #fff; text-decoration: none; }
     .brand-line { color: var(--desk-soft); font-size: 0.95rem; }
+    /* Paper is white: print the light page whatever is on screen. */
+    @media print {
+      :root[data-theme="dark"] {
+        color-scheme: light;
+        --desk: #17181c;
+        --desk-soft: #a3a5ad;
+        --paper: #f4f3f7;
+        --sheet: #ffffff;
+        --ink: #1d1e23;
+        --ink-soft: #5d5f66;
+        --rule: #d9d8df;
+        --ai: #0f7a50;
+        --ai-tint: #e3f4ec;
+        --ai-light: #3ddc97;
+        --wait: #8a5c00;
+        --wait-tint: #fdf0cc;
+        --wait-light: #f0b323;
+        --you: #5b3cc4;
+        --you-tint: #eeeafb;
+        --you-light: #a78bfa;
+        --out: #a8342a;
+        --out-tint: #f8e5e2;
+        --out-light: #e0564a;
+        --highlighter: #ffe680;
+        --on-ink: #ffffff;
+        --field: #ffffff;
+        --field-rule: #8b8d96;
+        --passage-bg: #faf9fc;
+        --gap-row: #fbf8ef;
+        --out-row: #faf3f2;
+        --wait-row: #fffaf0;
+      }
+    }
+    .desk :focus-visible { outline-color: var(--you-light); }
+    .theme-toggle { margin-left: auto; align-self: center; background: none; border: 1px solid var(--desk-soft); color: #fff; font-size: 0.85rem; padding: 0.3rem 0.7rem; }
 
     #tally { position: sticky; top: 0; z-index: 5; background: var(--desk); color: #fff; border-top: 1px solid #2b2d33; }
     #tally .wrap { display: flex; align-items: center; gap: 0.5rem 1.25rem; flex-wrap: wrap; padding-top: 0.6rem; padding-bottom: 0.6rem; }
@@ -130,7 +209,7 @@
 
     .passage {
       font-family: var(--typed); font-size: 0.9rem; line-height: 1.55; white-space: pre-wrap;
-      background: #faf9fc; border: 1px solid var(--rule); border-left: 3px solid var(--ink); padding: 0.6rem 0.8rem; margin: 0;
+      background: var(--passage-bg); border: 1px solid var(--rule); border-left: 3px solid var(--ink); padding: 0.6rem 0.8rem; margin: 0;
     }
     .passage mark { background: var(--highlighter); color: inherit; padding: 0.05em 0; border-radius: 2px; }
 
@@ -194,8 +273,8 @@
     .ros td { padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
     .ros tr:last-child td { border-bottom: 0; }
     .ros td.time { font: 700 1.15rem var(--display); white-space: nowrap; }
-    .ros tr.gap td { background: #fbf8ef; }
-    .ros tr.rowout td { background: #faf3f2; }
+    .ros tr.gap td { background: var(--gap-row); }
+    .ros tr.rowout td { background: var(--out-row); }
     .cellbtn {
       font: inherit; text-align: left; color: var(--ink); background: none; border: 0; border-radius: 3px;
       padding: 0.1rem 0.3rem; margin: 0 -0.3rem; cursor: pointer; display: inline-block;
@@ -214,7 +293,7 @@
     .fields .use-guide { display: block; margin-top: 0.35rem; text-align: left; font-size: 0.9rem; }
     .ros .session-title { font-weight: 600; }
     .ros-foot { display: flex; gap: 0.6rem 1rem; flex-wrap: wrap; align-items: center; margin-top: 0.9rem; }
-    .arrivals tr.rowwait td { background: #fffaf0; }
+    .arrivals tr.rowwait td { background: var(--wait-row); }
     .arrivals .who { font-weight: 600; }
     .arrivals .ask { background: var(--wait-tint); border-radius: 3px; padding: 0.5rem 0.7rem; margin-top: 0.45rem; max-width: 34rem; }
     .arrivals .ask p + p { margin-top: 0.3rem; }
@@ -284,6 +363,7 @@
     <div class="wrap">
       <a class="brand" href="./">Party Commander</a>
       <p class="brand-line">AI drafts the run of show. You stay in charge of it.</p>
+      <button type="button" class="theme-toggle" id="theme-toggle">Light mode</button>
     </div>
   </header>
 
@@ -508,5 +588,20 @@ Host: <mark>Marcus Webb</mark> (<mark>Stagecraft Co</mark>)</p>
   <div id="toast" role="status" hidden><span id="toast-text"></span><button id="toast-undo" hidden>Undo</button></div>
 
   <script type="module" src="./src/view/app.js"></script>
+  <script>
+    (function () {
+      const button = document.getElementById("theme-toggle");
+      const show = (theme) => {
+        document.documentElement.dataset.theme = theme;
+        button.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+      };
+      show(document.documentElement.dataset.theme);
+      button.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        show(next);
+        try { localStorage.setItem("pc-theme", next); } catch (e) { /* private window: the choice lasts this visit */ }
+      });
+    })();
+  </script>
 </body>
 </html>
