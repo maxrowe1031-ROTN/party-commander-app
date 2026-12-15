@@ -29,6 +29,9 @@ export function createOllamaProvider({
         throw new Error(`ollama request failed (${response.status}): ${detail}`);
       }
       const data = await response.json();
+      if (data.choices?.[0]?.finish_reason === 'length') {
+        throw new Error(`the answer was cut off at the length limit (${maxTokens} tokens)`);
+      }
       return data.choices?.[0]?.message?.content ?? '';
     },
   };

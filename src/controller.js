@@ -4,6 +4,7 @@
 // in src/core. Review-queue decisions are commands: the click IS the event
 // the pipeline acts on.
 
+import { looksLikeHeading } from './core/heading.js';
 import { parseGuide } from './core/parse.js';
 import { chunkSource } from './core/chunk.js';
 import { classifyChunk } from './core/classify.js';
@@ -161,7 +162,7 @@ export function createController({ now = () => new Date().toISOString() } = {}) 
         issues.push(...classified.issues);
         chunk.classification = classified.classification?.label ?? null;
         if (aiDown(index)) break;
-        if (chunk.classification === 'header') continue;
+        if (chunk.classification === 'header' && looksLikeHeading(chunk.text)) continue;
 
         const extracted = await extractFromChunk(chunk, { provider });
         chunk.stageTrace.push(extracted.trace);

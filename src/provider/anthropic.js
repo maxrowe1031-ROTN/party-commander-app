@@ -7,7 +7,9 @@ export function createAnthropicProvider({
   apiKey,
   model,
   baseUrl = 'https://api.anthropic.com',
-  maxTokens = 2048,
+  // An entry with many sessions and people can need a long answer; a
+  // 2048 cap cut one off in a real run. Only tokens used are billed.
+  maxTokens = 8192,
   fetchImpl = globalThis.fetch,
 } = {}) {
   const root = baseUrl.replace(/\/+$/, '');
@@ -42,6 +44,9 @@ export function createAnthropicProvider({
         throw new Error(`anthropic request failed (${response.status}): ${detail}`);
       }
       const data = await response.json();
+      if (data.stop_reason === 'max_tokens') {
+        throw new Error(`the answer was cut off at the length limit (${maxTokens} tokens)`);
+      }
       return (data.content ?? [])
         .filter((block) => block.type === 'text')
         .map((block) => block.text)
