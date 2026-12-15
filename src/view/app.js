@@ -93,6 +93,7 @@ el('guide-file').addEventListener('change', async () => {
           str: item.str,
           x: item.transform[4],
           y: item.transform[5],
+          width: item.width,
         })),
       );
     }
@@ -173,12 +174,18 @@ el('run').addEventListener('click', async () => {
         el('run-status').textContent = `The AI is reading… entry ${chunkIndex} of ${chunkCount}`;
       },
     });
+    const hint = providerKind() === 'ollama'
+      ? ' Is Ollama running on this computer?'
+      : ' Check your key and your internet connection.';
     if (!result.ok) {
-      el('run-status').textContent = `The guide could not be read: ${result.error}`;
+      const notAnswering = result.error.startsWith('the AI is not answering');
+      el('run-status').textContent = `The guide could not be read: ${result.error}.${notAnswering ? hint : ''}`;
       return;
     }
     showRun();
-    el('run-status').textContent = 'Done. The results are at the top of the page.';
+    el('run-status').textContent = result.stopped
+      ? `Stopped after entry ${result.stopped.read} of ${result.stopped.of}: the AI stopped answering (${result.stopped.reason}).${hint} What it read is at the top of the page.`
+      : 'Done. The results are at the top of the page.';
   } catch (err) {
     el('run-status').textContent = `Something went wrong while reading: ${err.message}`;
   } finally {

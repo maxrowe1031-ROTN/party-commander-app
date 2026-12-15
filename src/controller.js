@@ -24,6 +24,40 @@ import { readEvent, validEvent, isCalendarDate } from './core/event-date.js';
 import { readManifest, decideArrival, validArrivals, arrivalsView, rematchArrivals } from './core/manifest.js';
 import { readInventory, decideInventory, validInventory, inventoryView } from './core/inventory.js';
 
+// A run stops when the AI fails this many calls in a row. By then it is
+// not answering (not running, wrong key, no connection), and every later
+// entry would only add another failure. One stray failure does not count.
+const MAX_FAILED_CALLS_IN_A_ROW = 3;
+
+// Wraps a provider to count answers and failures in a row.
+function watchProvider(provider) {
+  const watch = { failedInARow: 0, answered: 0, lastError: '' };
+  const watched = {
+    ...provider,
+    async chat(messages) {
+      try {
+        const answer = await provider.chat(messages);
+        watch.failedInARow = 0;
+        watch.answered++;
+        return answer;
+      } catch (err) {
+        watch.failedInARow++;
+        watch.lastError = err.message;
+        throw err;
+      }
+    },
+  };
+  return { watched, watch };
+}
+
+// A saved run that stopped partway keeps saying so when it is opened.
+function validStopped(value) {
+  if (!value || typeof value !== 'object') return null;
+  const { read, of, reason } = value;
+  if (!Number.isInteger(read) || !Number.isInteger(of) || read < 1 || read >= of) return null;
+  return { read, of, reason: typeof reason === 'string' ? reason : '' };
+}
+
 function emptyState() {
   return {
     source: null,
@@ -31,6 +65,7 @@ function emptyState() {
     arrivals: null, // {fileName, rows} once a flight manifest is added
     inventory: null, // {fileName, rows} once an inventory list is added
     chunks: [],
+    stopped: null, // {read, of, reason} when the AI stopped answering partway
     entities: [],
     relationships: [],
     issues: [],
@@ -87,7 +122,10 @@ export function createController({ now = () => new Date().toISOString() } = {}) 
   return {
     // Command: run the pipeline on a pasted guide. format: 'text' (default)
     // or 'csv'. XLSX is converted to rows at the view boundary.
-    async runPipeline({ text, format = 'text', provider, onProgress }) {
+    // Returns {ok: true}, or {ok: true, stopped: {read, of, reason}} when
+    // the AI stopped answering partway (what was read is kept), or
+    // {ok: false, error} when the guide is empty or the AI never answered.
+    async runPipeline({ text, format = 'text', provider: given, onProgress }) {
       const guideText = format === 'csv' ? rowsToGuideText(parseCSVRows(text)) : text;
 
       let source;
@@ -97,36 +135,50 @@ export function createController({ now = () => new Date().toISOString() } = {}) 
         return { ok: false, error: err.message };
       }
 
-      const chunks = chunkSource(source);
+      const allChunks = chunkSource(source);
+      const { watched: provider, watch } = watchProvider(given);
+      let streakFrom = null; // index of the entry where the failures in a row began
+      let unreadFrom = null; // index of the first entry not kept
+      // After each step: note where a run of failures began, and whether it
+      // is long enough to stop. The entry where it began is not kept.
+      const aiDown = (index) => {
+        if (watch.failedInARow === 0) streakFrom = null;
+        else streakFrom ??= index;
+        if (watch.failedInARow < MAX_FAILED_CALLS_IN_A_ROW) return false;
+        unreadFrom = streakFrom;
+        return true;
+      };
       const allEntities = [];
       const allRelationships = [];
       const issues = [];
 
-      let chunkIndex = 0;
-      for (const chunk of chunks) {
-        chunkIndex++;
-        onProgress?.({ chunkIndex, chunkCount: chunks.length });
+      for (const [index, chunk] of allChunks.entries()) {
+        onProgress?.({ chunkIndex: index + 1, chunkCount: allChunks.length });
         // classify — a failed classification never discards content: the
         // chunk is treated as extractable and the failure is an issue.
         const classified = await classifyChunk(chunk, { provider });
         chunk.stageTrace.push(classified.trace);
         issues.push(...classified.issues);
         chunk.classification = classified.classification?.label ?? null;
+        if (aiDown(index)) break;
         if (chunk.classification === 'header') continue;
 
         const extracted = await extractFromChunk(chunk, { provider });
         chunk.stageTrace.push(extracted.trace);
         issues.push(...extracted.issues);
+        if (aiDown(index)) break;
         const entities = extracted.entities;
         if (entities.length === 0) continue;
 
         const related = await relateChunk(chunk, entities, { provider });
         chunk.stageTrace.push(related.trace);
         issues.push(...related.issues);
+        if (aiDown(index)) break;
 
         const checked = await qcChunk(chunk, entities, { provider });
         chunk.stageTrace.push(checked.trace);
         issues.push(...checked.issues);
+        if (aiDown(index)) break;
         for (const verdict of checked.verdicts) {
           const entity = entities.find((e) => e.id === verdict.entityId);
           if (!entity) continue;
@@ -140,15 +192,33 @@ export function createController({ now = () => new Date().toISOString() } = {}) 
         allRelationships.push(...related.relationships);
       }
 
-      // deterministic tail: normalize → dedupe → route
-      const normalized = allEntities.map(normalizeEntity);
-      const { entities, idMap } = dedupeEntities(normalized);
-      const { relationships } = dedupeRelationships(allRelationships, idMap);
+      // The AI never answered, or stopped before finishing one entry:
+      // nothing is worth keeping, and what was there before stays.
+      if ((watch.answered === 0 && watch.failedInARow > 0) || unreadFrom === 0) {
+        return { ok: false, error: `the AI is not answering (${watch.lastError})` };
+      }
+      // It stopped partway: keep the entries it finished, say where it stopped.
+      const stopped = unreadFrom === null
+        ? null
+        : { read: unreadFrom, of: allChunks.length, reason: watch.lastError };
+      const chunks = stopped ? allChunks.slice(0, unreadFrom) : allChunks;
+      const kept = new Set(chunks.map((c) => c.id));
+      const keptEntities = allEntities.filter((e) => kept.has(e.provenance.chunkId));
+      const keptIds = new Set(keptEntities.map((e) => e.id));
+      const keptRelationships = allRelationships.filter((r) => keptIds.has(r.from) && keptIds.has(r.to));
 
-      state = { ...emptyState(), config: state.config, source, chunks, entities, relationships, issues };
+      // deterministic tail: normalize → dedupe → route
+      const normalized = keptEntities.map(normalizeEntity);
+      const { entities, idMap } = dedupeEntities(normalized);
+      const { relationships } = dedupeRelationships(keptRelationships, idMap);
+
+      state = {
+        ...emptyState(), config: state.config, source, chunks, entities, relationships, stopped,
+        issues: issues.filter((issue) => kept.has(issue.chunkId)),
+      };
       state.event = readEvent(state, yearNow());
       routeAll();
-      return { ok: true };
+      return stopped ? { ok: true, stopped } : { ok: true };
     },
 
     // Command: accept a record as-is.
@@ -392,6 +462,7 @@ export function createController({ now = () => new Date().toISOString() } = {}) 
         relationships: data.relationships,
         issues: data.issues ?? [],
         corrections: data.corrections ?? [],
+        stopped: validStopped(data.stopped),
         config: { ...emptyState().config, ...(data.config ?? {}) },
       };
       // A run saved before the event date existed has none: read it from the
@@ -409,8 +480,10 @@ export function createController({ now = () => new Date().toISOString() } = {}) 
 
     // Query: a serializable snapshot of the whole run for storage.
     exportRun() {
-      const { queue, ...rest } = structuredClone(state);
-      return { version: 1, savedAt: now(), ...rest };
+      // A complete run is saved exactly as before; only a run that stopped
+      // partway carries the "stopped" note.
+      const { queue, stopped, ...rest } = structuredClone(state);
+      return { version: 1, savedAt: now(), ...rest, ...(stopped ? { stopped } : {}) };
     },
 
     // Query: which records are in the graph, waiting on a person, or out —

@@ -1238,7 +1238,11 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
 
     $('guide-name').textContent = snap.state.source.text.split('\n')[0].slice(0, 90);
     const e = snap.graph.counts.entities;
-    $('guide-note').textContent = `${isSample() ? 'Sample guide. ' : ''}The AI read ${plural(snap.state.chunks.length, 'entry', 'entries')} and drafted ${plural(e.total, 'record')} and ${plural(snap.graph.counts.relationships.total, 'link')} between them.`;
+    const stopped = snap.state.stopped;
+    const read = stopped
+      ? `The AI read ${stopped.read} of ${stopped.of} entries, then stopped answering${stopped.reason ? ` (${stopped.reason})` : ''}. It`
+      : `The AI read ${plural(snap.state.chunks.length, 'entry', 'entries')} and`;
+    $('guide-note').textContent = `${isSample() ? 'Sample guide. ' : ''}${read} drafted ${plural(e.total, 'record')} and ${plural(snap.graph.counts.relationships.total, 'link')} between them.`;
     $('start-over').hidden = !isSample();
 
     const issues = $('issues-block');

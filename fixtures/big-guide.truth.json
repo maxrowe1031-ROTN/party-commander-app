@@ -1,0 +1,4073 @@
+{
+  "about": "Answer key for fixtures/big-guide.txt / .pdf. Every session as it really runs, after the \"Changes since printing\" page. Times are 24-hour local; an end past midnight is written as the next day's time with endsNextDay true. Made up: every name, company, venue and number is invented.",
+  "event": {
+    "name": "Harborlight Live 2027",
+    "venue": "Calder Point Convention Center",
+    "address": "1400 Wharfside Drive, Port Ellery",
+    "firstDay": "2027-03-10",
+    "lastDay": "2027-03-13"
+  },
+  "counts": {
+    "sessions": 103,
+    "cancelled": 1,
+    "people": 150,
+    "rooms": 10,
+    "changesSincePrinting": 8
+  },
+  "rooms": [
+    {
+      "name": "Ballroom A",
+      "level": "Level 2",
+      "seats": "1,200",
+      "writtenAs": [
+        "Ballroom A",
+        "Ballroom A (Level 2)",
+        "BALLROOM A",
+        "Ballrm A"
+      ]
+    },
+    {
+      "name": "Ballroom B",
+      "level": "Level 2",
+      "seats": "600",
+      "writtenAs": [
+        "Ballroom B",
+        "Ballroom B (Level 2)",
+        "BALLROOM B"
+      ]
+    },
+    {
+      "name": "Room 204",
+      "level": "Level 2",
+      "seats": "180",
+      "writtenAs": [
+        "Room 204",
+        "Rm 204",
+        "204"
+      ]
+    },
+    {
+      "name": "Room 210",
+      "level": "Level 2",
+      "seats": "180",
+      "writtenAs": [
+        "Room 210",
+        "Rm. 210",
+        "Room 210 (Level 2)"
+      ]
+    },
+    {
+      "name": "Harbor Room 1",
+      "level": "Level 1",
+      "seats": "90",
+      "writtenAs": [
+        "Harbor Room 1",
+        "Harbor 1",
+        "Harbor Rm 1 (Level 1)"
+      ]
+    },
+    {
+      "name": "Room 106",
+      "level": "Level 1",
+      "seats": "120",
+      "writtenAs": [
+        "Room 106",
+        "Rm 106",
+        "106 (Level 1)"
+      ]
+    },
+    {
+      "name": "Room 108",
+      "level": "Level 1",
+      "seats": "120",
+      "writtenAs": [
+        "Room 108",
+        "Rm. 108",
+        "Room 108 (Level 1)"
+      ]
+    },
+    {
+      "name": "Harbor Room 3",
+      "level": "Level 1",
+      "seats": "40",
+      "writtenAs": [
+        "Harbor Room 3",
+        "Harbor 3",
+        "Harbor Room 3 — Level 1"
+      ]
+    },
+    {
+      "name": "Lighthouse Terrace",
+      "level": "Level 4",
+      "seats": "250",
+      "writtenAs": [
+        "Lighthouse Terrace",
+        "The Terrace (Level 4)",
+        "Lighthouse Terrace, rooftop"
+      ]
+    },
+    {
+      "name": "Expo Hall C",
+      "level": "Level 1",
+      "seats": "2,000",
+      "writtenAs": [
+        "Expo Hall C",
+        "Hall C",
+        "Exhibit Hall C"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "id": "s050",
+      "date": "2027-03-12",
+      "start": "07:30",
+      "end": "08:45",
+      "title": "Breakfast & Exhibits",
+      "room": "Expo Hall C",
+      "status": "scheduled",
+      "people": []
+    },
+    {
+      "id": "s051",
+      "date": "2027-03-12",
+      "start": "09:00",
+      "end": "10:00",
+      "title": "Morning Keynote: How Small Teams Run Big Shows",
+      "room": "Ballroom A",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Nadia Blackwood",
+          "role": "Keynote Speaker",
+          "org": "Velvet Rope Collective"
+        },
+        {
+          "name": "Quinn Engel",
+          "role": "Introduced by",
+          "org": "Thistle Accessibility Partners"
+        }
+      ]
+    },
+    {
+      "id": "s009",
+      "date": "2027-03-12",
+      "start": "10:00",
+      "end": "12:00",
+      "title": "Workshop: Running Workshops With a Hard Limit of Thirty (repeat)",
+      "room": "Harbor Room 3",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Amara Sjoberg",
+          "role": "Lead",
+          "org": "Grayfeather Agency"
+        },
+        {
+          "name": "Gideon Rinaldi",
+          "role": "Lead",
+          "org": "Stagecraft Co"
+        }
+      ],
+      "repeatOf": "s002"
+    },
+    {
+      "id": "s052",
+      "date": "2027-03-12",
+      "start": "10:30",
+      "end": "11:15",
+      "title": "Panel: The Fifteen-Minute Changeover",
+      "room": "Ballroom A",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Vikram Horvat",
+          "role": "Moderator",
+          "org": "Riverside Volunteer Corps"
+        },
+        {
+          "name": "Ulla Calloway",
+          "role": "Panelist",
+          "org": "Brightline Labs"
+        },
+        {
+          "name": "Keiko Hartmann",
+          "role": "Panelist",
+          "org": "Quillmark Studios"
+        },
+        {
+          "name": "Mireille Abernathy",
+          "role": "Panelist",
+          "org": "Saltmarsh Hospitality Group"
+        },
+        {
+          "name": "Jarrah Ferguson",
+          "role": "Panelist",
+          "org": "Marrow Street Media"
+        }
+      ],
+      "changedAfterPrinting": [
+        "room changed after printing"
+      ]
+    },
+    {
+      "id": "s057",
+      "date": "2027-03-12",
+      "start": "10:30",
+      "end": "11:15",
+      "title": "Panel: Load-In Day: A Minute-by-Minute Case Study",
+      "room": "Harbor Room 1",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Odette Ferguson",
+          "role": "Moderator",
+          "org": "Driftwood Sound"
+        },
+        {
+          "name": "Teodor Saraiva",
+          "role": "Panelist",
+          "org": "Fieldnote Research"
+        },
+        {
+          "name": "Rosalind Haddad",
+          "role": "Panelist",
+          "org": "Brightline Labs"
+        },
+        {
+          "name": "Bram Okafor",
+          "role": "Panelist",
+          "org": "Port Ellery Tourism Board"
+        },
+        {
+          "name": "Keiko Delacroix",
+          "role": "Panelist",
+          "org": "Copperleaf Hotels"
+        }
+      ]
+    },
+    {
+      "id": "s055",
+      "date": "2027-03-12",
+      "start": "10:30",
+      "end": "11:15",
+      "title": "Panel: Ground Transport for 3,000 People",
+      "room": "Room 106",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Owen Bello",
+          "role": "Moderator",
+          "org": "Northwick Productions"
+        },
+        {
+          "name": "Callum Osei",
+          "role": "Panelist",
+          "org": "Saltmarsh Hospitality Group"
+        },
+        {
+          "name": "Yusra Volkov",
+          "role": "Panelist",
+          "org": "Glasswing Interactive"
+        },
+        {
+          "name": "Amara Castellanos",
+          "role": "Panelist",
+          "org": "Fernhill Foundation"
+        }
+      ]
+    },
+    {
+      "id": "s056",
+      "date": "2027-03-12",
+      "start": "10:30",
+      "end": "11:15",
+      "title": "Talk: Designing for Neurodivergent Attendees",
+      "room": "Room 108",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Gideon Horvat",
+          "role": "Speaker",
+          "org": "Fieldnote Research"
+        },
+        {
+          "name": "Nadia Webb",
+          "role": "Speaker",
+          "org": "Calder Point Convention Center"
+        }
+      ]
+    },
+    {
+      "id": "s053",
+      "date": "2027-03-12",
+      "start": "10:30",
+      "end": "11:15",
+      "title": "Panel: Running Show Without Radios (and Why Not To)",
+      "room": "Room 204",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Anouk Almeida",
+          "role": "Moderator",
+          "org": "Oakhollow Venues"
+        },
+        {
+          "name": "Ingrid Haddad",
+          "role": "Panelist",
+          "org": "Fernhill Foundation"
+        },
+        {
+          "name": "Esperanza Calloway",
+          "role": "Panelist",
+          "org": "Ironbark Power Hire"
+        },
+        {
+          "name": "Linnea Almeida",
+          "role": "Panelist",
+          "org": "Quillmark Studios"
+        }
+      ]
+    },
+    {
+      "id": "s054",
+      "date": "2027-03-12",
+      "start": "10:30",
+      "end": "11:15",
+      "title": "Fireside Chat: Writing Session Descriptions People Read",
+      "room": "Room 210",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Jonah Laurent",
+          "role": "Host",
+          "org": "Stagecraft Co"
+        },
+        {
+          "name": "Aiyana Duval",
+          "role": "Guest",
+          "org": "Ironbark Power Hire"
+        }
+      ]
+    },
+    {
+      "id": "s058",
+      "date": "2027-03-12",
+      "start": "11:30",
+      "end": "12:15",
+      "title": "Case Study: Getting Exhibitors to Read the Manual",
+      "room": "Ballroom B",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Quinn Almeida",
+          "role": "Speaker",
+          "org": "Port Ellery Tourism Board"
+        }
+      ]
+    },
+    {
+      "id": "s063",
+      "date": "2027-03-12",
+      "start": "11:30",
+      "end": "12:15",
+      "title": "Talk: Merch Tables That Do Not Become Bottlenecks",
+      "room": "Harbor Room 1",
+      "status": "scheduled",
+      "people": []
+    },
+    {
+      "id": "s061",
+      "date": "2027-03-12",
+      "start": "11:30",
+      "end": "12:15",
+      "title": "Talk: Accessible by Default: Wayfinding for Everyone",
+      "room": "Room 106",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Anouk Blackwood",
+          "role": "Speaker",
+          "org": "Sunder Logistics"
+        }
+      ]
+    },
+    {
+      "id": "s062",
+      "date": "2027-03-12",
+      "start": "11:30",
+      "end": "12:15",
+      "title": "Panel: Weathering a Cancelled Headliner",
+      "room": "Room 108",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Vikram MacInnes",
+          "role": "Moderator",
+          "org": "Calder Point Convention Center"
+        },
+        {
+          "name": "Leandro Karimi",
+          "role": "Panelist",
+          "org": "Riverside Volunteer Corps"
+        },
+        {
+          "name": "Clementine Strand",
+          "role": "Panelist",
+          "org": "Sunder Logistics"
+        },
+        {
+          "name": "Alicia Matsuda",
+          "role": "Panelist",
+          "org": "Fernhill Foundation"
+        }
+      ]
+    },
+    {
+      "id": "s059",
+      "date": "2027-03-12",
+      "start": "11:30",
+      "end": "12:15",
+      "title": "Panel: Bringing AI Into Event Operations Carefully",
+      "room": "Room 204",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Yusra Karimi",
+          "role": "Moderator",
+          "org": "Saffron Table Events"
+        },
+        {
+          "name": "Owen Iturbe",
+          "role": "Panelist",
+          "org": "Kestrel Staging"
+        },
+        {
+          "name": "Isadora Novak",
+          "role": "Panelist",
+          "org": "Ironbark Power Hire"
+        }
+      ]
+    },
+    {
+      "id": "s060",
+      "date": "2027-03-12",
+      "start": "11:30",
+      "end": "12:15",
+      "title": "Panel: Child-Friendly Conferences That Actually Work",
+      "room": "Room 210",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Rafael Mensah",
+          "role": "Moderator",
+          "org": "Saltmarsh Hospitality Group"
+        },
+        {
+          "name": "Dmitri MacInnes",
+          "role": "Panelist",
+          "org": "Nightjar Lighting"
+        },
+        {
+          "name": "Hamish Petrov",
+          "role": "Panelist",
+          "org": "Cobalt Rope & Truss"
+        }
+      ]
+    },
+    {
+      "id": "s064",
+      "date": "2027-03-12",
+      "start": "12:15",
+      "end": "13:30",
+      "title": "Lunch & Lightning Talks",
+      "room": "Expo Hall C",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Mateo Echeverria",
+          "role": "Lightning Speaker",
+          "org": "Nightjar Lighting"
+        },
+        {
+          "name": "Leandro Rahimi",
+          "role": "Lightning Speaker",
+          "org": "Thistle Accessibility Partners"
+        },
+        {
+          "name": "Maren Laurent",
+          "role": "Lightning Speaker",
+          "org": "Confluent Events"
+        },
+        {
+          "name": "Benedikt Redcloud",
+          "role": "Lightning Speaker",
+          "org": "Grayfeather Agency"
+        }
+      ]
+    },
+    {
+      "id": "s065",
+      "date": "2027-03-12",
+      "start": "13:45",
+      "end": "14:45",
+      "title": "Talk: Water Stations and Heat Plans",
+      "room": "Ballroom B",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Soraya Pryce",
+          "role": "Speaker",
+          "org": "Saltmarsh Hospitality Group"
+        }
+      ]
+    },
+    {
+      "id": "s070",
+      "date": "2027-03-12",
+      "start": "13:45",
+      "end": "14:45",
+      "title": "Talk: Crowd Flow Modelling for Mid-Size Venues",
+      "room": "Harbor Room 1",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Mateo Brandt",
+          "role": "Speaker",
+          "org": "Grayfeather Agency"
+        }
+      ]
+    },
+    {
+      "id": "s071",
+      "date": "2027-03-12",
+      "start": "13:45",
+      "end": "14:45",
+      "title": "Case Study: Building Rooms for Conversation, Not Presentation",
+      "room": "Harbor Room 3",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Tariq Kessler",
+          "role": "Speaker",
+          "org": "Fernhill Foundation"
+        },
+        {
+          "name": "Jonah Dlamini",
+          "role": "Speaker",
+          "org": "Ironbark Power Hire"
+        }
+      ]
+    },
+    {
+      "id": "s068",
+      "date": "2027-03-12",
+      "start": "13:45",
+      "end": "14:45",
+      "title": "Panel: Designing Quiet Rooms That Get Used",
+      "room": "Room 106",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Bram Redcloud",
+          "role": "Moderator",
+          "org": "Saffron Table Events"
+        },
+        {
+          "name": "Priya Achterberg",
+          "role": "Panelist",
+          "org": "Halyard Catering"
+        },
+        {
+          "name": "Mateo Saraiva",
+          "role": "Panelist",
+          "org": "Fernhill Foundation"
+        },
+        {
+          "name": "Marcus Aziz",
+          "role": "Panelist",
+          "org": "Oakhollow Venues"
+        }
+      ]
+    },
+    {
+      "id": "s069",
+      "date": "2027-03-12",
+      "start": "13:45",
+      "end": "14:45",
+      "title": "Talk: Food Waste at Scale: Catering With Less Left Over",
+      "room": "Room 108",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Tariq Duval",
+          "role": "Speaker",
+          "org": "Saltmarsh Hospitality Group"
+        }
+      ]
+    },
+    {
+      "id": "s066",
+      "date": "2027-03-12",
+      "start": "13:45",
+      "end": "14:45",
+      "title": "Fireside Chat: Front-of-House Hospitality Standards",
+      "room": "Room 204",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Benedikt Paredes",
+          "role": "Host",
+          "org": "Bluecoat Security Services"
+        },
+        {
+          "name": "Eshe Hartmann",
+          "role": "Guest",
+          "org": "Wavecrest Festivals"
+        }
+      ]
+    },
+    {
+      "id": "s067",
+      "date": "2027-03-12",
+      "start": "13:45",
+      "end": "14:45",
+      "title": "Talk: Reading a Program Guide Like a Producer",
+      "room": "Room 210",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Owen Blackwood",
+          "role": "Speaker",
+          "org": "Nightjar Lighting"
+        }
+      ]
+    },
+    {
+      "id": "s072",
+      "date": "2027-03-12",
+      "start": "15:00",
+      "end": "15:45",
+      "title": "Roundtable: Insurance for People Who Hate Insurance",
+      "room": "Ballroom B",
+      "status": "scheduled",
+      "people": []
+    },
+    {
+      "id": "s077",
+      "date": "2027-03-12",
+      "start": "15:00",
+      "end": "15:45",
+      "title": "Panel: Local Partnerships That Outlast the Event",
+      "room": "Harbor Room 1",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Dmitri Petrov",
+          "role": "Moderator",
+          "org": "Thistle Accessibility Partners"
+        },
+        {
+          "name": "Jonah Karimi",
+          "role": "Panelist",
+          "org": "Stagecraft Co"
+        },
+        {
+          "name": "Odette Engel",
+          "role": "Panelist",
+          "org": "Marrow Street Media"
+        },
+        {
+          "name": "Odette Mensah",
+          "role": "Panelist",
+          "org": "Grayfeather Agency"
+        }
+      ]
+    },
+    {
+      "id": "s078",
+      "date": "2027-03-12",
+      "start": "15:00",
+      "end": "15:45",
+      "title": "Roundtable: The Producer’s Checklist for Day Zero",
+      "room": "Harbor Room 3",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Vikram Eze",
+          "role": "Facilitator",
+          "org": "Copperleaf Hotels"
+        }
+      ]
+    },
+    {
+      "id": "s075",
+      "date": "2027-03-12",
+      "start": "15:00",
+      "end": "15:45",
+      "title": "Case Study: Ticketing Fraud and How to Spot It Early",
+      "room": "Room 106",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Isadora Webb",
+          "role": "Speaker",
+          "org": "Copperleaf Hotels"
+        },
+        {
+          "name": "Odette Raman",
+          "role": "Speaker",
+          "org": "Larkspur Travel"
+        }
+      ]
+    },
+    {
+      "id": "s076",
+      "date": "2027-03-12",
+      "start": "15:00",
+      "end": "15:45",
+      "title": "Fireside Chat: Recruiting Next Year’s Speakers This Year",
+      "room": "Room 108",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Linnea Okafor",
+          "role": "Host",
+          "org": "Harrowgate Insurance"
+        },
+        {
+          "name": "Elodie Lindqvist",
+          "role": "Guest",
+          "org": "Meridian Badge Systems"
+        }
+      ]
+    },
+    {
+      "id": "s073",
+      "date": "2027-03-12",
+      "start": "15:00",
+      "end": "15:45",
+      "title": "Talk: Pop-Up Venues and Temporary Structures",
+      "room": "Room 204",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Owen Van Der Berg",
+          "role": "Speaker",
+          "org": "Lumen & Rigg"
+        },
+        {
+          "name": "Aiyana Quintero",
+          "role": "Speaker",
+          "org": "Glasswing Interactive"
+        }
+      ]
+    },
+    {
+      "id": "s074",
+      "date": "2027-03-12",
+      "start": "15:00",
+      "end": "15:45",
+      "title": "Talk: Designing Inclusive Networking",
+      "room": "Room 210",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Farid Fontaine",
+          "role": "Speaker",
+          "org": "Stagecraft Co"
+        }
+      ]
+    },
+    {
+      "id": "s079",
+      "date": "2027-03-12",
+      "start": "15:45",
+      "end": "16:15",
+      "title": "Coffee Break, sponsored by Tidewater AV",
+      "room": "Expo Hall C",
+      "status": "scheduled",
+      "people": []
+    },
+    {
+      "id": "s080",
+      "date": "2027-03-12",
+      "start": "16:15",
+      "end": "17:00",
+      "title": "Case Study: Pre-Event Emails People Open",
+      "room": "Ballroom B",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Esperanza Bello",
+          "role": "Speaker",
+          "org": "Fernhill Foundation"
+        }
+      ]
+    },
+    {
+      "id": "s085",
+      "date": "2027-03-12",
+      "start": "16:15",
+      "end": "17:00",
+      "title": "Roundtable: Content Capture: Who Owns the Footage",
+      "room": "Harbor Room 1",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Odette Raman",
+          "role": "Facilitator",
+          "org": "Larkspur Travel"
+        }
+      ]
+    },
+    {
+      "id": "s086",
+      "date": "2027-03-12",
+      "start": "16:15",
+      "end": "17:00",
+      "title": "Case Study: Weather Calls: Who Decides and When",
+      "room": "Harbor Room 3",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Hamish Petrov",
+          "role": "Speaker",
+          "org": "Cobalt Rope & Truss"
+        }
+      ]
+    },
+    {
+      "id": "s083",
+      "date": "2027-03-12",
+      "start": "16:15",
+      "end": "17:00",
+      "title": "Fireside Chat: Fire Code, Capacity and the Overflow Room",
+      "room": "Room 106",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Jarrah Ferguson",
+          "role": "Host",
+          "org": "Marrow Street Media"
+        },
+        {
+          "name": "Isadora Ni Bhriain",
+          "role": "Guest",
+          "org": "Halyard Catering"
+        }
+      ]
+    },
+    {
+      "id": "s084",
+      "date": "2027-03-12",
+      "start": "16:15",
+      "end": "17:00",
+      "title": "Fireside Chat: Award Shows: Envelopes, Cues and Walk-Ups",
+      "room": "Room 108",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Quinn Drummond",
+          "role": "Host",
+          "org": "Confluent Events"
+        },
+        {
+          "name": "Eshe Fontaine",
+          "role": "Guest",
+          "org": "Fernhill Foundation"
+        }
+      ]
+    },
+    {
+      "id": "s081",
+      "date": "2027-03-12",
+      "start": "16:15",
+      "end": "17:00",
+      "title": "Panel: The Ethics of Attendee Tracking",
+      "room": "Room 204",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Greta Lundgren",
+          "role": "Moderator",
+          "org": "Thistle Accessibility Partners"
+        },
+        {
+          "name": "Keiko Echeverria",
+          "role": "Panelist",
+          "org": "Ashgrove University"
+        },
+        {
+          "name": "Sofia Oliveira",
+          "role": "Panelist",
+          "org": "Bluecoat Security Services"
+        },
+        {
+          "name": "Teodor Siddiqui",
+          "role": "Panelist",
+          "org": "Fieldnote Research"
+        }
+      ]
+    },
+    {
+      "id": "s082",
+      "date": "2027-03-12",
+      "start": "16:15",
+      "end": "17:00",
+      "title": "Panel: Livestream Rights and Music Licensing",
+      "room": "Room 210",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Vikram Brandt",
+          "role": "Moderator",
+          "org": "Saltmarsh Hospitality Group"
+        },
+        {
+          "name": "Alicia Okafor",
+          "role": "Panelist",
+          "org": "Stagecraft Co"
+        },
+        {
+          "name": "Bram Bello",
+          "role": "Panelist",
+          "org": "Wavecrest Festivals"
+        },
+        {
+          "name": "Benedikt Redcloud",
+          "role": "Panelist",
+          "org": "Grayfeather Agency"
+        },
+        {
+          "name": "Owen Bello",
+          "role": "Panelist",
+          "org": "Northwick Productions"
+        }
+      ]
+    },
+    {
+      "id": "s087",
+      "date": "2027-03-12",
+      "start": "17:15",
+      "end": "18:00",
+      "title": "Plenary: Supervising Automation on Show Day",
+      "room": "Ballroom A",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Ulla Webb",
+          "role": "Moderator",
+          "org": "Orbitline Ticketing"
+        },
+        {
+          "name": "Dmitri Petrov",
+          "role": "Panelist",
+          "org": "Thistle Accessibility Partners"
+        },
+        {
+          "name": "Amara Sjoberg",
+          "role": "Panelist",
+          "org": "Grayfeather Agency"
+        }
+      ]
+    },
+    {
+      "id": "s089",
+      "date": "2027-03-12",
+      "start": "19:00",
+      "end": "22:00",
+      "title": "Harborlight Awards Gala Dinner",
+      "room": "Ballroom A",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Quinn Almeida",
+          "role": "Host",
+          "org": "Port Ellery Tourism Board"
+        },
+        {
+          "name": "Desmond Okafor",
+          "role": "Host",
+          "org": "Kestrel Staging"
+        }
+      ]
+    },
+    {
+      "id": "s090",
+      "date": "2027-03-13",
+      "start": "08:00",
+      "end": "09:00",
+      "title": "Coffee & Pastries",
+      "room": "Expo Hall C",
+      "status": "scheduled",
+      "people": []
+    },
+    {
+      "id": "s091",
+      "date": "2027-03-13",
+      "start": "09:00",
+      "end": "09:50",
+      "title": "Fireside Chat: Translating Sessions Live: Captions, Interpreters, AI",
+      "room": "Ballroom B",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Linnea Almeida",
+          "role": "Host",
+          "org": "Quillmark Studios"
+        },
+        {
+          "name": "Nadia Haddad",
+          "role": "Guest",
+          "org": "Fieldnote Research"
+        }
+      ]
+    },
+    {
+      "id": "s096",
+      "date": "2027-03-13",
+      "start": "09:00",
+      "end": "09:50",
+      "title": "Case Study: Event Wi-Fi That Holds Up at Peak",
+      "room": "Harbor Room 1",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Ximena Rinaldi",
+          "role": "Speaker",
+          "org": "Grayfeather Agency"
+        }
+      ],
+      "changedAfterPrinting": [
+        "speaker confirmed after printing (printed as TBA)"
+      ]
+    },
+    {
+      "id": "s097",
+      "date": "2027-03-13",
+      "start": "09:00",
+      "end": "09:50",
+      "title": "Case Study: Rigging Safety After the Storm Season",
+      "room": "Harbor Room 3",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Mateo Marchetti",
+          "role": "Speaker",
+          "org": "Calder Point Convention Center"
+        }
+      ]
+    },
+    {
+      "id": "s094",
+      "date": "2027-03-13",
+      "start": "09:00",
+      "end": "09:50",
+      "title": "Fireside Chat: What Your Run of Show Is Not Telling You",
+      "room": "Room 106",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Yusra Karimi",
+          "role": "Host",
+          "org": "Saffron Table Events"
+        },
+        {
+          "name": "Yusra Volkov",
+          "role": "Guest",
+          "org": "Glasswing Interactive"
+        }
+      ]
+    },
+    {
+      "id": "s095",
+      "date": "2027-03-13",
+      "start": "09:00",
+      "end": "09:50",
+      "title": "Roundtable: What Hotels Wish Planners Knew",
+      "room": "Room 108",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Benedikt Paredes",
+          "role": "Facilitator",
+          "org": "Bluecoat Security Services"
+        }
+      ]
+    },
+    {
+      "id": "s092",
+      "date": "2027-03-13",
+      "start": "09:00",
+      "end": "09:50",
+      "title": "Case Study: Pricing AV Labour Honestly",
+      "room": "Room 204",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Mateo Brandt",
+          "role": "Speaker",
+          "org": "Grayfeather Agency"
+        }
+      ]
+    },
+    {
+      "id": "s093",
+      "date": "2027-03-13",
+      "start": "09:00",
+      "end": "09:50",
+      "title": "Roundtable: Weather Radar for Producers",
+      "room": "Room 210",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Odette Ferguson",
+          "role": "Facilitator",
+          "org": "Driftwood Sound"
+        }
+      ]
+    },
+    {
+      "id": "s098",
+      "date": "2027-03-13",
+      "start": "10:15",
+      "end": "11:05",
+      "title": "Fireside Chat: Measuring Attendee Energy Without Surveys",
+      "room": "Ballroom B",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Hiroshi Redcloud",
+          "role": "Host",
+          "org": "Driftwood Sound"
+        },
+        {
+          "name": "Odette Okafor",
+          "role": "Guest",
+          "org": "Marrow Street Media"
+        }
+      ]
+    },
+    {
+      "id": "s102",
+      "date": "2027-03-13",
+      "start": "10:15",
+      "end": "11:05",
+      "title": "Panel: Thinking in Zones: Site Plans for Festivals",
+      "room": "Harbor Room 1",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Rosalind Petrov",
+          "role": "Moderator",
+          "org": "Quillmark Studios"
+        },
+        {
+          "name": "Amara Castellanos",
+          "role": "Panelist",
+          "org": "Fernhill Foundation"
+        },
+        {
+          "name": "Esperanza Strand",
+          "role": "Panelist",
+          "org": "Glasswing Interactive"
+        }
+      ]
+    },
+    {
+      "id": "s099",
+      "date": "2027-03-13",
+      "start": "10:15",
+      "end": "11:05",
+      "title": "Fireside Chat: Box Office in the Age of Wallet Passes",
+      "room": "Lighthouse Terrace",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Tobias Nair",
+          "role": "Host",
+          "org": "Grayfeather Agency"
+        },
+        {
+          "name": "Kwame Matsuda",
+          "role": "Guest",
+          "org": "Driftwood Sound"
+        }
+      ],
+      "changedAfterPrinting": [
+        "room changed after printing"
+      ]
+    },
+    {
+      "id": "s101",
+      "date": "2027-03-13",
+      "start": "10:15",
+      "end": "11:05",
+      "title": "Panel: Run of Show Software Shootout",
+      "room": "Room 106",
+      "status": "scheduled",
+      "people": []
+    },
+    {
+      "id": "s100",
+      "date": "2027-03-13",
+      "start": "10:15",
+      "end": "11:05",
+      "title": "Case Study: Sound Bleed in Shared-Wall Ballrooms",
+      "room": "Room 210",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Leandro Moulin",
+          "role": "Speaker",
+          "org": "Beacon Health Response"
+        }
+      ],
+      "changedAfterPrinting": [
+        "speaker changed after printing"
+      ]
+    },
+    {
+      "id": "s103",
+      "date": "2027-03-13",
+      "start": "11:30",
+      "end": "12:30",
+      "title": "Closing Keynote & Farewell",
+      "room": "Ballroom A",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Owen Blackwood",
+          "role": "Keynote Speaker",
+          "org": "Nightjar Lighting"
+        },
+        {
+          "name": "Felix Rahimi",
+          "role": "Host",
+          "org": "Saltmarsh Hospitality Group"
+        }
+      ]
+    },
+    {
+      "id": "s010",
+      "date": "2027-03-11",
+      "start": "07:30",
+      "end": "08:45",
+      "title": "Breakfast & Exhibits",
+      "room": "Expo Hall C",
+      "status": "scheduled",
+      "people": []
+    },
+    {
+      "id": "s011",
+      "date": "2027-03-11",
+      "start": "09:00",
+      "end": "10:00",
+      "title": "Opening Keynote: The Next Decade of Live Experience",
+      "room": "Ballroom A",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Greta Brandt",
+          "role": "Keynote Speaker",
+          "org": "Beacon Health Response"
+        },
+        {
+          "name": "Renata Strand",
+          "role": "Introduced by",
+          "org": "Wavecrest Festivals"
+        }
+      ]
+    },
+    {
+      "id": "s012",
+      "date": "2027-03-11",
+      "start": "10:30",
+      "end": "11:15",
+      "title": "Talk: Mental Health First Aid on Site",
+      "room": "Ballroom B",
+      "status": "cancelled",
+      "people": [
+        {
+          "name": "Ximena Rinaldi",
+          "role": "Speaker",
+          "org": "Grayfeather Agency"
+        }
+      ],
+      "changedAfterPrinting": [
+        "cancelled after printing"
+      ]
+    },
+    {
+      "id": "s017",
+      "date": "2027-03-11",
+      "start": "10:30",
+      "end": "11:15",
+      "title": "Fireside Chat: Backstage Catering That Crew Remember",
+      "room": "Harbor Room 1",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Tariq Petrov",
+          "role": "Host",
+          "org": "Fernhill Foundation"
+        },
+        {
+          "name": "Leandro Ni Bhriain",
+          "role": "Guest",
+          "org": "Saffron Table Events"
+        }
+      ]
+    },
+    {
+      "id": "s018",
+      "date": "2027-03-11",
+      "start": "10:30",
+      "end": "11:15",
+      "title": "Case Study: Translating a Brand Into a Room",
+      "room": "Harbor Room 3",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Desmond Laurent",
+          "role": "Speaker",
+          "org": "Calder Point Convention Center"
+        }
+      ]
+    },
+    {
+      "id": "s015",
+      "date": "2027-03-11",
+      "start": "10:30",
+      "end": "11:15",
+      "title": "Roundtable: Hotel Room Blocks in a Tight Market",
+      "room": "Room 106",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Cosima Blackwood",
+          "role": "Facilitator",
+          "org": "Pinewood Experiential"
+        }
+      ]
+    },
+    {
+      "id": "s016",
+      "date": "2027-03-11",
+      "start": "10:30",
+      "end": "11:15",
+      "title": "Fireside Chat: Creating Calm in Registration",
+      "room": "Room 108",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Vikram Tanabe",
+          "role": "Host",
+          "org": "Kestrel Staging"
+        },
+        {
+          "name": "Yusra Oliveira",
+          "role": "Guest",
+          "org": "Wavecrest Festivals"
+        }
+      ]
+    },
+    {
+      "id": "s013",
+      "date": "2027-03-11",
+      "start": "10:30",
+      "end": "11:15",
+      "title": "Roundtable: Small Festivals, Big Logistics",
+      "room": "Room 204",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Greta Calloway",
+          "role": "Facilitator",
+          "org": "Lumen & Rigg"
+        }
+      ]
+    },
+    {
+      "id": "s014",
+      "date": "2027-03-11",
+      "start": "10:30",
+      "end": "11:15",
+      "title": "Panel: Stage Managing a Panel of Six",
+      "room": "Room 210",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Jarrah Webb",
+          "role": "Moderator",
+          "org": "Quillmark Studios"
+        },
+        {
+          "name": "Nikolai Fontaine",
+          "role": "Panelist",
+          "org": "Copperleaf Hotels"
+        },
+        {
+          "name": "Ulla Webb",
+          "role": "Panelist",
+          "org": "Orbitline Ticketing"
+        }
+      ]
+    },
+    {
+      "id": "s019",
+      "date": "2027-03-11",
+      "start": "11:30",
+      "end": "12:15",
+      "title": "Roundtable: The Real Cost of Free Events",
+      "room": "Ballroom B",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Hiroshi Redcloud",
+          "role": "Facilitator",
+          "org": "Driftwood Sound"
+        }
+      ]
+    },
+    {
+      "id": "s024",
+      "date": "2027-03-11",
+      "start": "11:30",
+      "end": "12:15",
+      "title": "Case Study: Sustainability Claims You Can Prove",
+      "room": "Harbor Room 1",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Nikolai Petrov",
+          "role": "Speaker",
+          "org": "Velvet Rope Collective"
+        }
+      ]
+    },
+    {
+      "id": "s025",
+      "date": "2027-03-11",
+      "start": "11:30",
+      "end": "12:15",
+      "title": "Talk: Running Hybrid Events Without Losing the Room",
+      "room": "Harbor Room 3",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Kwame Webb",
+          "role": "Speaker",
+          "org": "Halyard Catering"
+        }
+      ]
+    },
+    {
+      "id": "s022",
+      "date": "2027-03-11",
+      "start": "11:30",
+      "end": "12:15",
+      "title": "Roundtable: Shuttle Loops and Timing Them Right",
+      "room": "Room 106",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Leandro Moulin",
+          "role": "Facilitator",
+          "org": "Beacon Health Response"
+        }
+      ]
+    },
+    {
+      "id": "s023",
+      "date": "2027-03-11",
+      "start": "11:30",
+      "end": "12:15",
+      "title": "Case Study: Rain Plans for Rooftop Receptions",
+      "room": "Room 108",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Tobias Tanabe",
+          "role": "Speaker",
+          "org": "Copperleaf Hotels"
+        }
+      ]
+    },
+    {
+      "id": "s020",
+      "date": "2027-03-11",
+      "start": "11:30",
+      "end": "12:15",
+      "title": "Panel: Drone Shows: Permits, Wind and Expectations",
+      "room": "Room 204",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Linnea Moulin",
+          "role": "Moderator",
+          "org": "Marrow Street Media"
+        },
+        {
+          "name": "Alicia Achterberg",
+          "role": "Panelist",
+          "org": "Glasswing Interactive"
+        },
+        {
+          "name": "Odette Okafor",
+          "role": "Panelist",
+          "org": "Marrow Street Media"
+        },
+        {
+          "name": "Quinn Drummond",
+          "role": "Panelist",
+          "org": "Confluent Events"
+        },
+        {
+          "name": "Kwame Matsuda",
+          "role": "Panelist",
+          "org": "Driftwood Sound"
+        }
+      ]
+    },
+    {
+      "id": "s021",
+      "date": "2027-03-11",
+      "start": "11:30",
+      "end": "12:15",
+      "title": "Talk: Creating Moments in Expo Halls",
+      "room": "Room 210",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Rosalind Abernathy",
+          "role": "Speaker",
+          "org": "Riverside Volunteer Corps"
+        }
+      ]
+    },
+    {
+      "id": "s026",
+      "date": "2027-03-11",
+      "start": "12:15",
+      "end": "13:30",
+      "title": "Lunch in the Expo Hall",
+      "room": "Expo Hall C",
+      "status": "scheduled",
+      "people": []
+    },
+    {
+      "id": "s027",
+      "date": "2027-03-11",
+      "start": "13:45",
+      "end": "14:45",
+      "title": "Fireside Chat: Talent Riders, Read Closely",
+      "room": "Ballroom B",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Jarrah Duval",
+          "role": "Host",
+          "org": "Confluent Events"
+        },
+        {
+          "name": "Ingrid Marchetti",
+          "role": "Guest",
+          "org": "Fieldnote Research"
+        }
+      ]
+    },
+    {
+      "id": "s032",
+      "date": "2027-03-11",
+      "start": "13:45",
+      "end": "14:45",
+      "title": "Fireside Chat: Evaluating Venues From a Floor Plan",
+      "room": "Harbor Room 1",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Desmond Okafor",
+          "role": "Host",
+          "org": "Kestrel Staging"
+        },
+        {
+          "name": "Gideon Strand",
+          "role": "Guest",
+          "org": "Grayfeather Agency"
+        }
+      ]
+    },
+    {
+      "id": "s033",
+      "date": "2027-03-11",
+      "start": "13:45",
+      "end": "14:45",
+      "title": "Talk: The Green Room Is a Product",
+      "room": "Harbor Room 3",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Marcus Calloway",
+          "role": "Speaker",
+          "org": "Cobalt Rope & Truss"
+        }
+      ]
+    },
+    {
+      "id": "s030",
+      "date": "2027-03-11",
+      "start": "13:45",
+      "end": "14:45",
+      "title": "Case Study: Production Schedules With Room to Breathe",
+      "room": "Room 106",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Elodie Kessler",
+          "role": "Speaker",
+          "org": "Northwick Productions"
+        }
+      ]
+    },
+    {
+      "id": "s031",
+      "date": "2027-03-11",
+      "start": "13:45",
+      "end": "14:45",
+      "title": "Fireside Chat: Festival Medical: Lessons From the Tent",
+      "room": "Room 108",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Jonah Marchetti",
+          "role": "Host",
+          "org": "Fernhill Foundation"
+        },
+        {
+          "name": "Mateo Horvat",
+          "role": "Guest",
+          "org": "Brightline Labs"
+        }
+      ]
+    },
+    {
+      "id": "s028",
+      "date": "2027-03-11",
+      "start": "13:45",
+      "end": "14:45",
+      "title": "Panel: Leading Through a Venue Evacuation",
+      "room": "Room 204",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Anouk Redcloud",
+          "role": "Moderator",
+          "org": "Harrowgate Insurance"
+        },
+        {
+          "name": "Nadia Haddad",
+          "role": "Panelist",
+          "org": "Fieldnote Research"
+        },
+        {
+          "name": "Dmitri Moreau",
+          "role": "Panelist",
+          "org": "Fieldnote Research"
+        },
+        {
+          "name": "Kwame Redcloud",
+          "role": "Panelist",
+          "org": "Pinewood Experiential"
+        }
+      ]
+    },
+    {
+      "id": "s029",
+      "date": "2027-03-11",
+      "start": "14:00",
+      "end": "14:45",
+      "title": "Roundtable: Exhibitor Move-Out Without Chaos",
+      "room": "Room 210",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Benedikt Moulin",
+          "role": "Facilitator",
+          "org": "Fernhill Foundation"
+        }
+      ],
+      "changedAfterPrinting": [
+        "time changed after printing"
+      ]
+    },
+    {
+      "id": "s034",
+      "date": "2027-03-11",
+      "start": "15:00",
+      "end": "15:45",
+      "title": "Case Study: Pricing Early Bird Without Regret",
+      "room": "Ballroom B",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Isadora Ni Bhriain",
+          "role": "Speaker",
+          "org": "Halyard Catering"
+        },
+        {
+          "name": "Farid Kessler",
+          "role": "Speaker",
+          "org": "Confluent Events"
+        }
+      ]
+    },
+    {
+      "id": "s039",
+      "date": "2027-03-11",
+      "start": "15:00",
+      "end": "15:45",
+      "title": "Talk: Lighting Small Stages on Small Budgets",
+      "room": "Harbor Room 1",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Sofia Echeverria",
+          "role": "Speaker",
+          "org": "Fieldnote Research"
+        }
+      ]
+    },
+    {
+      "id": "s040",
+      "date": "2027-03-11",
+      "start": "15:00",
+      "end": "15:45",
+      "title": "Talk: From Program Guide to Show Call",
+      "room": "Harbor Room 3",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Eshe Fontaine",
+          "role": "Speaker",
+          "org": "Fernhill Foundation"
+        },
+        {
+          "name": "Hiroshi Aziz",
+          "role": "Speaker",
+          "org": "Driftwood Sound"
+        }
+      ]
+    },
+    {
+      "id": "s037",
+      "date": "2027-03-11",
+      "start": "15:00",
+      "end": "15:45",
+      "title": "Roundtable: Sponsorship Packages That Survive Budget Cuts",
+      "room": "Room 106",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Alicia Horvat",
+          "role": "Facilitator",
+          "org": "Marrow Street Media"
+        }
+      ]
+    },
+    {
+      "id": "s038",
+      "date": "2027-03-11",
+      "start": "15:00",
+      "end": "15:45",
+      "title": "Case Study: Gala Dinners Without the Ninety-Minute Gap",
+      "room": "Room 108",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Tobias Reyes",
+          "role": "Speaker",
+          "org": "Confluent Events"
+        }
+      ]
+    },
+    {
+      "id": "s035",
+      "date": "2027-03-11",
+      "start": "15:00",
+      "end": "15:45",
+      "title": "Fireside Chat: Remote Speakers on Big Screens",
+      "room": "Room 204",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Jarrah Van Der Berg",
+          "role": "Host",
+          "org": "Fieldnote Research"
+        },
+        {
+          "name": "Quinn Delacroix",
+          "role": "Guest",
+          "org": "Brightline Labs"
+        }
+      ]
+    },
+    {
+      "id": "s036",
+      "date": "2027-03-11",
+      "start": "15:00",
+      "end": "15:45",
+      "title": "Case Study: Cueing Video Without a Video Engineer",
+      "room": "Room 210",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Mateo Bello",
+          "role": "Speaker",
+          "org": "Velvet Rope Collective"
+        }
+      ]
+    },
+    {
+      "id": "s041",
+      "date": "2027-03-11",
+      "start": "15:45",
+      "end": "16:15",
+      "title": "Coffee Break, sponsored by Tidewater AV",
+      "room": "Expo Hall C",
+      "status": "scheduled",
+      "people": []
+    },
+    {
+      "id": "s042",
+      "date": "2027-03-11",
+      "start": "16:15",
+      "end": "17:00",
+      "title": "Fireside Chat: Planning for the Speaker Who Does Not Show",
+      "room": "Ballroom B",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Linnea MacInnes",
+          "role": "Host",
+          "org": "Harrowgate Insurance"
+        },
+        {
+          "name": "Alicia Quintero",
+          "role": "Guest",
+          "org": "Lumen & Rigg"
+        }
+      ]
+    },
+    {
+      "id": "s047",
+      "date": "2027-03-11",
+      "start": "16:15",
+      "end": "17:00",
+      "title": "Panel: Security Posture Without the Airport Feel",
+      "room": "Harbor Room 1",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Desmond Ferguson",
+          "role": "Moderator",
+          "org": "Larkspur Travel"
+        },
+        {
+          "name": "Desmond Calloway",
+          "role": "Panelist",
+          "org": "Pinewood Experiential"
+        },
+        {
+          "name": "Yusra Bello",
+          "role": "Panelist",
+          "org": "Sunder Logistics"
+        },
+        {
+          "name": "Gideon Duval",
+          "role": "Panelist",
+          "org": "Confluent Events"
+        }
+      ]
+    },
+    {
+      "id": "s048",
+      "date": "2027-03-11",
+      "start": "16:15",
+      "end": "17:00",
+      "title": "Panel: Incident Logs That Help Next Year",
+      "room": "Harbor Room 3",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Tobias Engel",
+          "role": "Moderator",
+          "org": "Bluecoat Security Services"
+        },
+        {
+          "name": "Ulla Okafor",
+          "role": "Panelist",
+          "org": "Confluent Events"
+        },
+        {
+          "name": "Lachlan Ni Bhriain",
+          "role": "Panelist",
+          "org": "Calder Point Convention Center"
+        }
+      ]
+    },
+    {
+      "id": "s045",
+      "date": "2027-03-11",
+      "start": "16:15",
+      "end": "17:00",
+      "title": "Case Study: AV Budgets: Where the Money Actually Goes",
+      "room": "Room 106",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Tobias Nair",
+          "role": "Speaker",
+          "org": "Grayfeather Agency"
+        },
+        {
+          "name": "Felix Hartmann",
+          "role": "Speaker",
+          "org": "Velvet Rope Collective"
+        }
+      ]
+    },
+    {
+      "id": "s046",
+      "date": "2027-03-11",
+      "start": "16:15",
+      "end": "17:00",
+      "title": "Panel: When the Keynote Runs Long",
+      "room": "Room 108",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Esperanza Strand",
+          "role": "Moderator",
+          "org": "Glasswing Interactive"
+        },
+        {
+          "name": "Felix Rahimi",
+          "role": "Panelist",
+          "org": "Saltmarsh Hospitality Group"
+        },
+        {
+          "name": "Soraya Kessler",
+          "role": "Panelist",
+          "org": "Cobalt Rope & Truss"
+        },
+        {
+          "name": "Kwame Ellery",
+          "role": "Panelist",
+          "org": "Oakhollow Venues"
+        }
+      ]
+    },
+    {
+      "id": "s043",
+      "date": "2027-03-11",
+      "start": "16:15",
+      "end": "17:00",
+      "title": "Fireside Chat: Late-Night Programming and Neighbour Relations",
+      "room": "Room 204",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Alicia Fontaine",
+          "role": "Host",
+          "org": "Kestrel Staging"
+        },
+        {
+          "name": "Farid Laurent",
+          "role": "Guest",
+          "org": "Meridian Badge Systems"
+        },
+        {
+          "name": "Odette Mensah",
+          "role": "Speaker",
+          "org": "Grayfeather Agency"
+        }
+      ],
+      "changedAfterPrinting": [
+        "speaker added after printing"
+      ]
+    },
+    {
+      "id": "s044",
+      "date": "2027-03-11",
+      "start": "16:15",
+      "end": "17:00",
+      "title": "Talk: The Debrief Nobody Wants to Run",
+      "room": "Room 210",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Keiko Ellery",
+          "role": "Speaker",
+          "org": "Kestrel Staging"
+        }
+      ]
+    },
+    {
+      "id": "s049",
+      "date": "2027-03-11",
+      "start": "17:15",
+      "end": "18:00",
+      "title": "Plenary: Producer Roundtable — The Worst Day I Had",
+      "room": "Ballroom A",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Gideon Quintero",
+          "role": "Moderator",
+          "org": "Kestrel Staging"
+        },
+        {
+          "name": "Mateo Marchetti",
+          "role": "Panelist",
+          "org": "Calder Point Convention Center"
+        },
+        {
+          "name": "Jarrah Volkov",
+          "role": "Panelist",
+          "org": "Velvet Rope Collective"
+        }
+      ]
+    },
+    {
+      "id": "s088",
+      "date": "2027-03-11",
+      "start": "21:00",
+      "end": "01:00",
+      "endsNextDay": true,
+      "title": "Harborlight After Dark (21+)",
+      "room": "Lighthouse Terrace",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Linnea Moulin",
+          "role": "DJ",
+          "org": "Marrow Street Media"
+        }
+      ]
+    },
+    {
+      "id": "s001",
+      "date": "2027-03-10",
+      "start": "11:00",
+      "end": "19:00",
+      "title": "Registration & Badge Pickup",
+      "room": "Expo Hall C",
+      "status": "scheduled",
+      "people": []
+    },
+    {
+      "id": "s002",
+      "date": "2027-03-10",
+      "start": "13:00",
+      "end": "15:00",
+      "title": "Workshop: Running Workshops With a Hard Limit of Thirty",
+      "room": "Harbor Room 1",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Amara Sjoberg",
+          "role": "Lead",
+          "org": "Grayfeather Agency"
+        },
+        {
+          "name": "Gideon Rinaldi",
+          "role": "Lead",
+          "org": "Stagecraft Co"
+        }
+      ]
+    },
+    {
+      "id": "s003",
+      "date": "2027-03-10",
+      "start": "13:00",
+      "end": "15:00",
+      "title": "Workshop: Stage Plots Everyone Can Read",
+      "room": "Harbor Room 3",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Rosalind Petrov",
+          "role": "Lead",
+          "org": "Quillmark Studios"
+        },
+        {
+          "name": "Vikram Marchetti",
+          "role": "Lead",
+          "org": "Kestrel Staging"
+        }
+      ]
+    },
+    {
+      "id": "s004",
+      "date": "2027-03-10",
+      "start": "13:00",
+      "end": "15:00",
+      "title": "Workshop: Mapping Every Power Drop",
+      "room": "Room 204",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Pavel Almeida",
+          "role": "Lead",
+          "org": "Cobalt Rope & Truss"
+        }
+      ]
+    },
+    {
+      "id": "s005",
+      "date": "2027-03-10",
+      "start": "15:30",
+      "end": "17:30",
+      "title": "Workshop: Speaker Wrangling for People Who Hate Spreadsheets",
+      "room": "Harbor Room 1",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Keiko Siddiqui",
+          "role": "Lead",
+          "org": "Ironbark Power Hire"
+        }
+      ]
+    },
+    {
+      "id": "s006",
+      "date": "2027-03-10",
+      "start": "15:30",
+      "end": "17:30",
+      "title": "Workshop: Tech Rehearsals That Find the Real Problems",
+      "room": "Harbor Room 3",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Wren Osei",
+          "role": "Lead",
+          "org": "Saffron Table Events"
+        }
+      ]
+    },
+    {
+      "id": "s007",
+      "date": "2027-03-10",
+      "start": "15:30",
+      "end": "17:30",
+      "title": "Workshop: Volunteer Briefings in Ten Minutes",
+      "room": "Room 204",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Farid Dlamini",
+          "role": "Lead",
+          "org": "Saltmarsh Hospitality Group"
+        },
+        {
+          "name": "Teodor Nair",
+          "role": "Lead",
+          "org": "Northwick Productions"
+        }
+      ]
+    },
+    {
+      "id": "s008",
+      "date": "2027-03-10",
+      "start": "18:00",
+      "end": "20:30",
+      "title": "Welcome Reception on the Terrace",
+      "room": "Lighthouse Terrace",
+      "status": "scheduled",
+      "people": [
+        {
+          "name": "Yusra Siddiqui",
+          "role": "Host",
+          "org": "Kestrel Staging"
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "name": "Mireille Abernathy",
+      "alsoWrittenAs": [
+        "M. Abernathy",
+        "MIREILLE ABERNATHY"
+      ],
+      "org": "Saltmarsh Hospitality Group",
+      "role": "Stage Manager",
+      "sessions": [
+        "s052"
+      ]
+    },
+    {
+      "name": "Rosalind Abernathy",
+      "alsoWrittenAs": [
+        "R. Abernathy",
+        "ROSALIND ABERNATHY"
+      ],
+      "org": "Riverside Volunteer Corps",
+      "role": "Founder",
+      "sessions": [
+        "s021"
+      ]
+    },
+    {
+      "name": "Alicia Achterberg",
+      "alsoWrittenAs": [
+        "Prof. Alicia Achterberg",
+        "A. Achterberg",
+        "ALICIA ACHTERBERG"
+      ],
+      "org": "Glasswing Interactive",
+      "role": "Head of Guest Experience",
+      "sessions": [
+        "s020"
+      ]
+    },
+    {
+      "name": "Priya Achterberg",
+      "alsoWrittenAs": [
+        "P. Achterberg",
+        "PRIYA ACHTERBERG"
+      ],
+      "org": "Halyard Catering",
+      "role": "Production Manager",
+      "sessions": [
+        "s068"
+      ]
+    },
+    {
+      "name": "Anouk Almeida",
+      "alsoWrittenAs": [
+        "A. Almeida",
+        "ANOUK ALMEIDA"
+      ],
+      "org": "Oakhollow Venues",
+      "role": "VP, Live Events",
+      "sessions": [
+        "s053"
+      ]
+    },
+    {
+      "name": "Linnea Almeida",
+      "alsoWrittenAs": [
+        "L. Almeida",
+        "LINNEA ALMEIDA"
+      ],
+      "org": "Quillmark Studios",
+      "role": "VP, Live Events",
+      "sessions": [
+        "s053",
+        "s091"
+      ]
+    },
+    {
+      "name": "Pavel Almeida",
+      "alsoWrittenAs": [
+        "P. Almeida",
+        "PAVEL ALMEIDA"
+      ],
+      "org": "Cobalt Rope & Truss",
+      "role": "Senior Producer",
+      "sessions": [
+        "s004"
+      ]
+    },
+    {
+      "name": "Quinn Almeida",
+      "alsoWrittenAs": [
+        "Prof. Quinn Almeida",
+        "Q. Almeida",
+        "QUINN ALMEIDA"
+      ],
+      "org": "Port Ellery Tourism Board",
+      "role": "Executive Producer",
+      "sessions": [
+        "s058",
+        "s089"
+      ]
+    },
+    {
+      "name": "Hiroshi Aziz",
+      "alsoWrittenAs": [
+        "H. Aziz",
+        "HIROSHI AZIZ"
+      ],
+      "org": "Driftwood Sound",
+      "role": "Research Fellow",
+      "sessions": [
+        "s040"
+      ]
+    },
+    {
+      "name": "Marcus Aziz",
+      "alsoWrittenAs": [
+        "M. Aziz",
+        "MARCUS AZIZ"
+      ],
+      "org": "Oakhollow Venues",
+      "role": "Head of Partnerships",
+      "sessions": [
+        "s068"
+      ]
+    },
+    {
+      "name": "Bram Bello",
+      "alsoWrittenAs": [
+        "B. Bello",
+        "BRAM BELLO"
+      ],
+      "org": "Wavecrest Festivals",
+      "role": "Production Manager",
+      "sessions": [
+        "s082"
+      ]
+    },
+    {
+      "name": "Esperanza Bello",
+      "alsoWrittenAs": [
+        "E. Bello",
+        "ESPERANZA BELLO"
+      ],
+      "org": "Fernhill Foundation",
+      "role": "Research Fellow",
+      "sessions": [
+        "s080"
+      ]
+    },
+    {
+      "name": "Mateo Bello",
+      "alsoWrittenAs": [
+        "M. Bello",
+        "MATEO BELLO"
+      ],
+      "org": "Velvet Rope Collective",
+      "role": "Director of Operations",
+      "sessions": [
+        "s036"
+      ]
+    },
+    {
+      "name": "Owen Bello",
+      "alsoWrittenAs": [
+        "O. Bello",
+        "OWEN BELLO"
+      ],
+      "org": "Northwick Productions",
+      "role": "Chief Executive",
+      "sessions": [
+        "s055",
+        "s082"
+      ]
+    },
+    {
+      "name": "Yusra Bello",
+      "alsoWrittenAs": [
+        "Y. Bello",
+        "YUSRA BELLO"
+      ],
+      "org": "Sunder Logistics",
+      "role": "Volunteer Coordinator",
+      "sessions": [
+        "s047"
+      ]
+    },
+    {
+      "name": "Anouk Blackwood",
+      "alsoWrittenAs": [
+        "Dr. Anouk Blackwood",
+        "A. Blackwood",
+        "ANOUK BLACKWOOD"
+      ],
+      "org": "Sunder Logistics",
+      "role": "Head of Partnerships",
+      "sessions": [
+        "s061"
+      ]
+    },
+    {
+      "name": "Cosima Blackwood",
+      "alsoWrittenAs": [
+        "C. Blackwood",
+        "COSIMA BLACKWOOD"
+      ],
+      "org": "Pinewood Experiential",
+      "role": "Head of Guest Experience",
+      "sessions": [
+        "s015"
+      ]
+    },
+    {
+      "name": "Nadia Blackwood",
+      "alsoWrittenAs": [
+        "N. Blackwood",
+        "NADIA BLACKWOOD"
+      ],
+      "org": "Velvet Rope Collective",
+      "role": "Stage Manager",
+      "sessions": [
+        "s051"
+      ]
+    },
+    {
+      "name": "Owen Blackwood",
+      "alsoWrittenAs": [
+        "O. Blackwood",
+        "OWEN BLACKWOOD"
+      ],
+      "org": "Nightjar Lighting",
+      "role": "Production Manager",
+      "sessions": [
+        "s067",
+        "s103"
+      ]
+    },
+    {
+      "name": "Greta Brandt",
+      "alsoWrittenAs": [
+        "G. Brandt",
+        "GRETA BRANDT"
+      ],
+      "org": "Beacon Health Response",
+      "role": "Creative Director",
+      "sessions": [
+        "s011"
+      ]
+    },
+    {
+      "name": "Mateo Brandt",
+      "alsoWrittenAs": [
+        "M. Brandt",
+        "MATEO BRANDT"
+      ],
+      "org": "Grayfeather Agency",
+      "role": "VP, Live Events",
+      "sessions": [
+        "s070",
+        "s092"
+      ]
+    },
+    {
+      "name": "Vikram Brandt",
+      "alsoWrittenAs": [
+        "V. Brandt",
+        "VIKRAM BRANDT"
+      ],
+      "org": "Saltmarsh Hospitality Group",
+      "role": "Founder",
+      "sessions": [
+        "s082"
+      ]
+    },
+    {
+      "name": "Desmond Calloway",
+      "alsoWrittenAs": [
+        "D. Calloway",
+        "DESMOND CALLOWAY"
+      ],
+      "org": "Pinewood Experiential",
+      "role": "Head of Guest Experience",
+      "sessions": [
+        "s047"
+      ]
+    },
+    {
+      "name": "Esperanza Calloway",
+      "alsoWrittenAs": [
+        "E. Calloway",
+        "ESPERANZA CALLOWAY"
+      ],
+      "org": "Ironbark Power Hire",
+      "role": "Technical Director",
+      "sessions": [
+        "s053"
+      ]
+    },
+    {
+      "name": "Greta Calloway",
+      "alsoWrittenAs": [
+        "G. Calloway",
+        "GRETA CALLOWAY"
+      ],
+      "org": "Lumen & Rigg",
+      "role": "VP, Live Events",
+      "sessions": [
+        "s013"
+      ]
+    },
+    {
+      "name": "Marcus Calloway",
+      "alsoWrittenAs": [
+        "Dr. Marcus Calloway",
+        "M. Calloway",
+        "MARCUS CALLOWAY"
+      ],
+      "org": "Cobalt Rope & Truss",
+      "role": "Head of Guest Experience",
+      "sessions": [
+        "s033"
+      ]
+    },
+    {
+      "name": "Ulla Calloway",
+      "alsoWrittenAs": [
+        "U. Calloway",
+        "ULLA CALLOWAY"
+      ],
+      "org": "Brightline Labs",
+      "role": "Research Fellow",
+      "sessions": [
+        "s052"
+      ]
+    },
+    {
+      "name": "Amara Castellanos",
+      "alsoWrittenAs": [
+        "A. Castellanos",
+        "AMARA CASTELLANOS"
+      ],
+      "org": "Fernhill Foundation",
+      "role": "Creative Director",
+      "sessions": [
+        "s055",
+        "s102"
+      ]
+    },
+    {
+      "name": "Keiko Delacroix",
+      "alsoWrittenAs": [
+        "K. Delacroix",
+        "KEIKO DELACROIX"
+      ],
+      "org": "Copperleaf Hotels",
+      "role": "Production Manager",
+      "sessions": [
+        "s057"
+      ]
+    },
+    {
+      "name": "Quinn Delacroix",
+      "alsoWrittenAs": [
+        "Q. Delacroix",
+        "QUINN DELACROIX"
+      ],
+      "org": "Brightline Labs",
+      "role": "Executive Producer",
+      "sessions": [
+        "s035"
+      ]
+    },
+    {
+      "name": "Farid Dlamini",
+      "alsoWrittenAs": [
+        "F. Dlamini",
+        "FARID DLAMINI"
+      ],
+      "org": "Saltmarsh Hospitality Group",
+      "role": "Production Manager",
+      "sessions": [
+        "s007"
+      ]
+    },
+    {
+      "name": "Jonah Dlamini",
+      "alsoWrittenAs": [
+        "J. Dlamini",
+        "JONAH DLAMINI"
+      ],
+      "org": "Ironbark Power Hire",
+      "role": "Accessibility Lead",
+      "sessions": [
+        "s071"
+      ]
+    },
+    {
+      "name": "Quinn Drummond",
+      "alsoWrittenAs": [
+        "Q. Drummond",
+        "QUINN DRUMMOND"
+      ],
+      "org": "Confluent Events",
+      "role": "Head of Safety",
+      "sessions": [
+        "s020",
+        "s084"
+      ]
+    },
+    {
+      "name": "Aiyana Duval",
+      "alsoWrittenAs": [
+        "A. Duval",
+        "AIYANA DUVAL"
+      ],
+      "org": "Ironbark Power Hire",
+      "role": "Creative Director",
+      "sessions": [
+        "s054"
+      ]
+    },
+    {
+      "name": "Gideon Duval",
+      "alsoWrittenAs": [
+        "Prof. Gideon Duval",
+        "G. Duval",
+        "GIDEON DUVAL"
+      ],
+      "org": "Confluent Events",
+      "role": "Research Fellow",
+      "sessions": [
+        "s047"
+      ]
+    },
+    {
+      "name": "Jarrah Duval",
+      "alsoWrittenAs": [
+        "J. Duval",
+        "JARRAH DUVAL"
+      ],
+      "org": "Confluent Events",
+      "role": "Creative Director",
+      "sessions": [
+        "s027"
+      ]
+    },
+    {
+      "name": "Tariq Duval",
+      "alsoWrittenAs": [
+        "T. Duval",
+        "TARIQ DUVAL"
+      ],
+      "org": "Saltmarsh Hospitality Group",
+      "role": "Technical Director",
+      "sessions": [
+        "s069"
+      ]
+    },
+    {
+      "name": "Keiko Echeverria",
+      "alsoWrittenAs": [
+        "K. Echeverria",
+        "KEIKO ECHEVERRIA"
+      ],
+      "org": "Ashgrove University",
+      "role": "Head of Partnerships",
+      "sessions": [
+        "s081"
+      ]
+    },
+    {
+      "name": "Mateo Echeverria",
+      "alsoWrittenAs": [
+        "M. Echeverria",
+        "MATEO ECHEVERRIA"
+      ],
+      "org": "Nightjar Lighting",
+      "role": "Executive Producer",
+      "sessions": [
+        "s064"
+      ]
+    },
+    {
+      "name": "Sofia Echeverria",
+      "alsoWrittenAs": [
+        "S. Echeverria",
+        "SOFIA ECHEVERRIA"
+      ],
+      "org": "Fieldnote Research",
+      "role": "Accessibility Lead",
+      "sessions": [
+        "s039"
+      ]
+    },
+    {
+      "name": "Keiko Ellery",
+      "alsoWrittenAs": [
+        "Keiko Ellery, PhD",
+        "K. Ellery",
+        "KEIKO ELLERY"
+      ],
+      "org": "Kestrel Staging",
+      "role": "Volunteer Coordinator",
+      "sessions": [
+        "s044"
+      ]
+    },
+    {
+      "name": "Kwame Ellery",
+      "alsoWrittenAs": [
+        "K. Ellery",
+        "KWAME ELLERY"
+      ],
+      "org": "Oakhollow Venues",
+      "role": "Research Fellow",
+      "sessions": [
+        "s046"
+      ]
+    },
+    {
+      "name": "Odette Engel",
+      "alsoWrittenAs": [
+        "Prof. Odette Engel",
+        "O. Engel",
+        "ODETTE ENGEL"
+      ],
+      "org": "Marrow Street Media",
+      "role": "Chief Executive",
+      "sessions": [
+        "s077"
+      ]
+    },
+    {
+      "name": "Quinn Engel",
+      "alsoWrittenAs": [
+        "Q. Engel",
+        "QUINN ENGEL"
+      ],
+      "org": "Thistle Accessibility Partners",
+      "role": "Stage Manager",
+      "sessions": [
+        "s051"
+      ]
+    },
+    {
+      "name": "Tobias Engel",
+      "alsoWrittenAs": [
+        "T. Engel",
+        "TOBIAS ENGEL"
+      ],
+      "org": "Bluecoat Security Services",
+      "role": "Accessibility Lead",
+      "sessions": [
+        "s048"
+      ]
+    },
+    {
+      "name": "Vikram Eze",
+      "alsoWrittenAs": [
+        "V. Eze",
+        "VIKRAM EZE"
+      ],
+      "org": "Copperleaf Hotels",
+      "role": "Technical Director",
+      "sessions": [
+        "s078"
+      ]
+    },
+    {
+      "name": "Desmond Ferguson",
+      "alsoWrittenAs": [
+        "Desmond Ferguson, CMP",
+        "D. Ferguson",
+        "DESMOND FERGUSON"
+      ],
+      "org": "Larkspur Travel",
+      "role": "Director of Operations",
+      "sessions": [
+        "s047"
+      ]
+    },
+    {
+      "name": "Jarrah Ferguson",
+      "alsoWrittenAs": [
+        "J. Ferguson",
+        "JARRAH FERGUSON"
+      ],
+      "org": "Marrow Street Media",
+      "role": "Head of Partnerships",
+      "sessions": [
+        "s052",
+        "s083"
+      ]
+    },
+    {
+      "name": "Odette Ferguson",
+      "alsoWrittenAs": [
+        "O. Ferguson",
+        "ODETTE FERGUSON"
+      ],
+      "org": "Driftwood Sound",
+      "role": "Director of Operations",
+      "sessions": [
+        "s057",
+        "s093"
+      ]
+    },
+    {
+      "name": "Alicia Fontaine",
+      "alsoWrittenAs": [
+        "Dr. Alicia Fontaine",
+        "A. Fontaine",
+        "ALICIA FONTAINE"
+      ],
+      "org": "Kestrel Staging",
+      "role": "Chief Executive",
+      "sessions": [
+        "s043"
+      ]
+    },
+    {
+      "name": "Eshe Fontaine",
+      "alsoWrittenAs": [
+        "E. Fontaine",
+        "ESHE FONTAINE"
+      ],
+      "org": "Fernhill Foundation",
+      "role": "Accessibility Lead",
+      "sessions": [
+        "s040",
+        "s084"
+      ]
+    },
+    {
+      "name": "Farid Fontaine",
+      "alsoWrittenAs": [
+        "Prof. Farid Fontaine",
+        "F. Fontaine",
+        "FARID FONTAINE"
+      ],
+      "org": "Stagecraft Co",
+      "role": "Founder",
+      "sessions": [
+        "s074"
+      ]
+    },
+    {
+      "name": "Nikolai Fontaine",
+      "alsoWrittenAs": [
+        "Dr. Nikolai Fontaine",
+        "N. Fontaine",
+        "NIKOLAI FONTAINE"
+      ],
+      "org": "Copperleaf Hotels",
+      "role": "Head of Partnerships",
+      "sessions": [
+        "s014"
+      ]
+    },
+    {
+      "name": "Ingrid Haddad",
+      "alsoWrittenAs": [
+        "I. Haddad",
+        "INGRID HADDAD"
+      ],
+      "org": "Fernhill Foundation",
+      "role": "Chief Executive",
+      "sessions": [
+        "s053"
+      ]
+    },
+    {
+      "name": "Nadia Haddad",
+      "alsoWrittenAs": [
+        "N. Haddad",
+        "NADIA HADDAD"
+      ],
+      "org": "Fieldnote Research",
+      "role": "Technical Director",
+      "sessions": [
+        "s028",
+        "s091"
+      ]
+    },
+    {
+      "name": "Rosalind Haddad",
+      "alsoWrittenAs": [
+        "R. Haddad",
+        "ROSALIND HADDAD"
+      ],
+      "org": "Brightline Labs",
+      "role": "Head of Partnerships",
+      "sessions": [
+        "s057"
+      ]
+    },
+    {
+      "name": "Eshe Hartmann",
+      "alsoWrittenAs": [
+        "Eshe Hartmann, PhD",
+        "E. Hartmann",
+        "ESHE HARTMANN"
+      ],
+      "org": "Wavecrest Festivals",
+      "role": "Executive Producer",
+      "sessions": [
+        "s066"
+      ]
+    },
+    {
+      "name": "Felix Hartmann",
+      "alsoWrittenAs": [
+        "F. Hartmann",
+        "FELIX HARTMANN"
+      ],
+      "org": "Velvet Rope Collective",
+      "role": "Accessibility Lead",
+      "sessions": [
+        "s045"
+      ]
+    },
+    {
+      "name": "Keiko Hartmann",
+      "alsoWrittenAs": [
+        "K. Hartmann",
+        "KEIKO HARTMANN"
+      ],
+      "org": "Quillmark Studios",
+      "role": "Chief Executive",
+      "sessions": [
+        "s052"
+      ]
+    },
+    {
+      "name": "Alicia Horvat",
+      "alsoWrittenAs": [
+        "A. Horvat",
+        "ALICIA HORVAT"
+      ],
+      "org": "Marrow Street Media",
+      "role": "Executive Producer",
+      "sessions": [
+        "s037"
+      ]
+    },
+    {
+      "name": "Gideon Horvat",
+      "alsoWrittenAs": [
+        "Dr. Gideon Horvat",
+        "G. Horvat",
+        "GIDEON HORVAT"
+      ],
+      "org": "Fieldnote Research",
+      "role": "Technical Director",
+      "sessions": [
+        "s056"
+      ]
+    },
+    {
+      "name": "Mateo Horvat",
+      "alsoWrittenAs": [
+        "Mateo Horvat, CMP",
+        "M. Horvat",
+        "MATEO HORVAT"
+      ],
+      "org": "Brightline Labs",
+      "role": "Head of Safety",
+      "sessions": [
+        "s031"
+      ]
+    },
+    {
+      "name": "Vikram Horvat",
+      "alsoWrittenAs": [
+        "V. Horvat",
+        "VIKRAM HORVAT"
+      ],
+      "org": "Riverside Volunteer Corps",
+      "role": "Event Strategist",
+      "sessions": [
+        "s052"
+      ]
+    },
+    {
+      "name": "Owen Iturbe",
+      "alsoWrittenAs": [
+        "O. Iturbe",
+        "OWEN ITURBE"
+      ],
+      "org": "Kestrel Staging",
+      "role": "Research Fellow",
+      "sessions": [
+        "s059"
+      ]
+    },
+    {
+      "name": "Jonah Karimi",
+      "alsoWrittenAs": [
+        "J. Karimi",
+        "JONAH KARIMI"
+      ],
+      "org": "Stagecraft Co",
+      "role": "Stage Manager",
+      "sessions": [
+        "s077"
+      ]
+    },
+    {
+      "name": "Leandro Karimi",
+      "alsoWrittenAs": [
+        "L. Karimi",
+        "LEANDRO KARIMI"
+      ],
+      "org": "Riverside Volunteer Corps",
+      "role": "Chief Executive",
+      "sessions": [
+        "s062"
+      ]
+    },
+    {
+      "name": "Yusra Karimi",
+      "alsoWrittenAs": [
+        "Prof. Yusra Karimi",
+        "Y. Karimi",
+        "YUSRA KARIMI"
+      ],
+      "org": "Saffron Table Events",
+      "role": "Head of Guest Experience",
+      "sessions": [
+        "s059",
+        "s094"
+      ]
+    },
+    {
+      "name": "Elodie Kessler",
+      "alsoWrittenAs": [
+        "E. Kessler",
+        "ELODIE KESSLER"
+      ],
+      "org": "Northwick Productions",
+      "role": "Technical Director",
+      "sessions": [
+        "s030"
+      ]
+    },
+    {
+      "name": "Farid Kessler",
+      "alsoWrittenAs": [
+        "F. Kessler",
+        "FARID KESSLER"
+      ],
+      "org": "Confluent Events",
+      "role": "Head of Partnerships",
+      "sessions": [
+        "s034"
+      ]
+    },
+    {
+      "name": "Soraya Kessler",
+      "alsoWrittenAs": [
+        "Dr. Soraya Kessler",
+        "S. Kessler",
+        "SORAYA KESSLER"
+      ],
+      "org": "Cobalt Rope & Truss",
+      "role": "Senior Producer",
+      "sessions": [
+        "s046"
+      ]
+    },
+    {
+      "name": "Tariq Kessler",
+      "alsoWrittenAs": [
+        "Prof. Tariq Kessler",
+        "T. Kessler",
+        "TARIQ KESSLER"
+      ],
+      "org": "Fernhill Foundation",
+      "role": "Volunteer Coordinator",
+      "sessions": [
+        "s071"
+      ]
+    },
+    {
+      "name": "Desmond Laurent",
+      "alsoWrittenAs": [
+        "D. Laurent",
+        "DESMOND LAURENT"
+      ],
+      "org": "Calder Point Convention Center",
+      "role": "Creative Director",
+      "sessions": [
+        "s018"
+      ]
+    },
+    {
+      "name": "Farid Laurent",
+      "alsoWrittenAs": [
+        "F. Laurent",
+        "FARID LAURENT"
+      ],
+      "org": "Meridian Badge Systems",
+      "role": "Technical Director",
+      "sessions": [
+        "s043"
+      ]
+    },
+    {
+      "name": "Jonah Laurent",
+      "alsoWrittenAs": [
+        "J. Laurent",
+        "JONAH LAURENT"
+      ],
+      "org": "Stagecraft Co",
+      "role": "Head of Safety",
+      "sessions": [
+        "s054"
+      ]
+    },
+    {
+      "name": "Maren Laurent",
+      "alsoWrittenAs": [
+        "M. Laurent",
+        "MAREN LAURENT"
+      ],
+      "org": "Confluent Events",
+      "role": "Production Manager",
+      "sessions": [
+        "s064"
+      ]
+    },
+    {
+      "name": "Elodie Lindqvist",
+      "alsoWrittenAs": [
+        "Dr. Elodie Lindqvist",
+        "E. Lindqvist",
+        "ELODIE LINDQVIST"
+      ],
+      "org": "Meridian Badge Systems",
+      "role": "Executive Producer",
+      "sessions": [
+        "s076"
+      ]
+    },
+    {
+      "name": "Greta Lundgren",
+      "alsoWrittenAs": [
+        "G. Lundgren",
+        "GRETA LUNDGREN"
+      ],
+      "org": "Thistle Accessibility Partners",
+      "role": "Founder",
+      "sessions": [
+        "s081"
+      ]
+    },
+    {
+      "name": "Dmitri MacInnes",
+      "alsoWrittenAs": [
+        "D. MacInnes",
+        "DMITRI MACINNES"
+      ],
+      "org": "Nightjar Lighting",
+      "role": "Senior Producer",
+      "sessions": [
+        "s060"
+      ]
+    },
+    {
+      "name": "Linnea MacInnes",
+      "alsoWrittenAs": [
+        "L. MacInnes",
+        "LINNEA MACINNES"
+      ],
+      "org": "Harrowgate Insurance",
+      "role": "Program Manager",
+      "sessions": [
+        "s042"
+      ]
+    },
+    {
+      "name": "Vikram MacInnes",
+      "alsoWrittenAs": [
+        "V. MacInnes",
+        "VIKRAM MACINNES"
+      ],
+      "org": "Calder Point Convention Center",
+      "role": "Executive Producer",
+      "sessions": [
+        "s062"
+      ]
+    },
+    {
+      "name": "Ingrid Marchetti",
+      "alsoWrittenAs": [
+        "I. Marchetti",
+        "INGRID MARCHETTI"
+      ],
+      "org": "Fieldnote Research",
+      "role": "Head of Guest Experience",
+      "sessions": [
+        "s027"
+      ]
+    },
+    {
+      "name": "Jonah Marchetti",
+      "alsoWrittenAs": [
+        "J. Marchetti",
+        "JONAH MARCHETTI"
+      ],
+      "org": "Fernhill Foundation",
+      "role": "Production Manager",
+      "sessions": [
+        "s031"
+      ]
+    },
+    {
+      "name": "Mateo Marchetti",
+      "alsoWrittenAs": [
+        "M. Marchetti",
+        "MATEO MARCHETTI"
+      ],
+      "org": "Calder Point Convention Center",
+      "role": "Event Strategist",
+      "sessions": [
+        "s049",
+        "s097"
+      ]
+    },
+    {
+      "name": "Vikram Marchetti",
+      "alsoWrittenAs": [
+        "V. Marchetti",
+        "VIKRAM MARCHETTI"
+      ],
+      "org": "Kestrel Staging",
+      "role": "Technical Director",
+      "sessions": [
+        "s003"
+      ]
+    },
+    {
+      "name": "Alicia Matsuda",
+      "alsoWrittenAs": [
+        "A. Matsuda",
+        "ALICIA MATSUDA"
+      ],
+      "org": "Fernhill Foundation",
+      "role": "VP, Live Events",
+      "sessions": [
+        "s062"
+      ]
+    },
+    {
+      "name": "Kwame Matsuda",
+      "alsoWrittenAs": [
+        "K. Matsuda",
+        "KWAME MATSUDA"
+      ],
+      "org": "Driftwood Sound",
+      "role": "Production Manager",
+      "sessions": [
+        "s020",
+        "s099"
+      ]
+    },
+    {
+      "name": "Odette Mensah",
+      "alsoWrittenAs": [
+        "O. Mensah",
+        "ODETTE MENSAH"
+      ],
+      "org": "Grayfeather Agency",
+      "role": "Creative Director",
+      "sessions": [
+        "s077",
+        "s043"
+      ]
+    },
+    {
+      "name": "Rafael Mensah",
+      "alsoWrittenAs": [
+        "R. Mensah",
+        "RAFAEL MENSAH"
+      ],
+      "org": "Saltmarsh Hospitality Group",
+      "role": "Accessibility Lead",
+      "sessions": [
+        "s060"
+      ]
+    },
+    {
+      "name": "Dmitri Moreau",
+      "alsoWrittenAs": [
+        "D. Moreau",
+        "DMITRI MOREAU"
+      ],
+      "org": "Fieldnote Research",
+      "role": "Head of Safety",
+      "sessions": [
+        "s028"
+      ]
+    },
+    {
+      "name": "Benedikt Moulin",
+      "alsoWrittenAs": [
+        "Dr. Benedikt Moulin",
+        "B. Moulin",
+        "BENEDIKT MOULIN"
+      ],
+      "org": "Fernhill Foundation",
+      "role": "Volunteer Coordinator",
+      "sessions": [
+        "s029"
+      ]
+    },
+    {
+      "name": "Leandro Moulin",
+      "alsoWrittenAs": [
+        "L. Moulin",
+        "LEANDRO MOULIN"
+      ],
+      "org": "Beacon Health Response",
+      "role": "Senior Producer",
+      "sessions": [
+        "s022",
+        "s100"
+      ]
+    },
+    {
+      "name": "Linnea Moulin",
+      "alsoWrittenAs": [
+        "L. Moulin",
+        "LINNEA MOULIN"
+      ],
+      "org": "Marrow Street Media",
+      "role": "Production Manager",
+      "sessions": [
+        "s020",
+        "s088"
+      ]
+    },
+    {
+      "name": "Teodor Nair",
+      "alsoWrittenAs": [
+        "T. Nair",
+        "TEODOR NAIR"
+      ],
+      "org": "Northwick Productions",
+      "role": "Founder",
+      "sessions": [
+        "s007"
+      ]
+    },
+    {
+      "name": "Tobias Nair",
+      "alsoWrittenAs": [
+        "T. Nair",
+        "TOBIAS NAIR"
+      ],
+      "org": "Grayfeather Agency",
+      "role": "Head of Safety",
+      "sessions": [
+        "s045",
+        "s099"
+      ]
+    },
+    {
+      "name": "Isadora Ni Bhriain",
+      "alsoWrittenAs": [
+        "I. Ni Bhriain",
+        "ISADORA NI BHRIAIN"
+      ],
+      "org": "Halyard Catering",
+      "role": "Technical Director",
+      "sessions": [
+        "s034",
+        "s083"
+      ]
+    },
+    {
+      "name": "Lachlan Ni Bhriain",
+      "alsoWrittenAs": [
+        "L. Ni Bhriain",
+        "LACHLAN NI BHRIAIN"
+      ],
+      "org": "Calder Point Convention Center",
+      "role": "Stage Manager",
+      "sessions": [
+        "s048"
+      ]
+    },
+    {
+      "name": "Leandro Ni Bhriain",
+      "alsoWrittenAs": [
+        "L. Ni Bhriain",
+        "LEANDRO NI BHRIAIN"
+      ],
+      "org": "Saffron Table Events",
+      "role": "Program Manager",
+      "sessions": [
+        "s017"
+      ]
+    },
+    {
+      "name": "Isadora Novak",
+      "alsoWrittenAs": [
+        "I. Novak",
+        "ISADORA NOVAK"
+      ],
+      "org": "Ironbark Power Hire",
+      "role": "Senior Producer",
+      "sessions": [
+        "s059"
+      ]
+    },
+    {
+      "name": "Alicia Okafor",
+      "alsoWrittenAs": [
+        "A. Okafor",
+        "ALICIA OKAFOR"
+      ],
+      "org": "Stagecraft Co",
+      "role": "Director of Operations",
+      "sessions": [
+        "s082"
+      ]
+    },
+    {
+      "name": "Bram Okafor",
+      "alsoWrittenAs": [
+        "B. Okafor",
+        "BRAM OKAFOR"
+      ],
+      "org": "Port Ellery Tourism Board",
+      "role": "Accessibility Lead",
+      "sessions": [
+        "s057"
+      ]
+    },
+    {
+      "name": "Desmond Okafor",
+      "alsoWrittenAs": [
+        "Desmond Okafor, MBA",
+        "D. Okafor",
+        "DESMOND OKAFOR"
+      ],
+      "org": "Kestrel Staging",
+      "role": "Director of Operations",
+      "sessions": [
+        "s032",
+        "s089"
+      ]
+    },
+    {
+      "name": "Linnea Okafor",
+      "alsoWrittenAs": [
+        "L. Okafor",
+        "LINNEA OKAFOR"
+      ],
+      "org": "Harrowgate Insurance",
+      "role": "Head of Safety",
+      "sessions": [
+        "s076"
+      ]
+    },
+    {
+      "name": "Odette Okafor",
+      "alsoWrittenAs": [
+        "O. Okafor",
+        "ODETTE OKAFOR"
+      ],
+      "org": "Marrow Street Media",
+      "role": "Director of Operations",
+      "sessions": [
+        "s020",
+        "s098"
+      ]
+    },
+    {
+      "name": "Ulla Okafor",
+      "alsoWrittenAs": [
+        "U. Okafor",
+        "ULLA OKAFOR"
+      ],
+      "org": "Confluent Events",
+      "role": "Founder",
+      "sessions": [
+        "s048"
+      ]
+    },
+    {
+      "name": "Sofia Oliveira",
+      "alsoWrittenAs": [
+        "S. Oliveira",
+        "SOFIA OLIVEIRA"
+      ],
+      "org": "Bluecoat Security Services",
+      "role": "Stage Manager",
+      "sessions": [
+        "s081"
+      ]
+    },
+    {
+      "name": "Yusra Oliveira",
+      "alsoWrittenAs": [
+        "Y. Oliveira",
+        "YUSRA OLIVEIRA"
+      ],
+      "org": "Wavecrest Festivals",
+      "role": "Head of Guest Experience",
+      "sessions": [
+        "s016"
+      ]
+    },
+    {
+      "name": "Callum Osei",
+      "alsoWrittenAs": [
+        "C. Osei",
+        "CALLUM OSEI"
+      ],
+      "org": "Saltmarsh Hospitality Group",
+      "role": "Program Manager",
+      "sessions": [
+        "s055"
+      ]
+    },
+    {
+      "name": "Wren Osei",
+      "alsoWrittenAs": [
+        "Prof. Wren Osei",
+        "W. Osei",
+        "WREN OSEI"
+      ],
+      "org": "Saffron Table Events",
+      "role": "Research Fellow",
+      "sessions": [
+        "s006"
+      ]
+    },
+    {
+      "name": "Benedikt Paredes",
+      "alsoWrittenAs": [
+        "B. Paredes",
+        "BENEDIKT PAREDES"
+      ],
+      "org": "Bluecoat Security Services",
+      "role": "Volunteer Coordinator",
+      "sessions": [
+        "s066",
+        "s095"
+      ]
+    },
+    {
+      "name": "Dmitri Petrov",
+      "alsoWrittenAs": [
+        "D. Petrov",
+        "DMITRI PETROV"
+      ],
+      "org": "Thistle Accessibility Partners",
+      "role": "Stage Manager",
+      "sessions": [
+        "s077",
+        "s087"
+      ]
+    },
+    {
+      "name": "Hamish Petrov",
+      "alsoWrittenAs": [
+        "Hamish Petrov, PhD",
+        "H. Petrov",
+        "HAMISH PETROV"
+      ],
+      "org": "Cobalt Rope & Truss",
+      "role": "Program Manager",
+      "sessions": [
+        "s060",
+        "s086"
+      ]
+    },
+    {
+      "name": "Nikolai Petrov",
+      "alsoWrittenAs": [
+        "N. Petrov",
+        "NIKOLAI PETROV"
+      ],
+      "org": "Velvet Rope Collective",
+      "role": "Program Manager",
+      "sessions": [
+        "s024"
+      ]
+    },
+    {
+      "name": "Rosalind Petrov",
+      "alsoWrittenAs": [
+        "Rosalind Petrov, CMP",
+        "R. Petrov",
+        "ROSALIND PETROV"
+      ],
+      "org": "Quillmark Studios",
+      "role": "Technical Director",
+      "sessions": [
+        "s003",
+        "s102"
+      ]
+    },
+    {
+      "name": "Tariq Petrov",
+      "alsoWrittenAs": [
+        "T. Petrov",
+        "TARIQ PETROV"
+      ],
+      "org": "Fernhill Foundation",
+      "role": "Event Strategist",
+      "sessions": [
+        "s017"
+      ]
+    },
+    {
+      "name": "Soraya Pryce",
+      "alsoWrittenAs": [
+        "S. Pryce",
+        "SORAYA PRYCE"
+      ],
+      "org": "Saltmarsh Hospitality Group",
+      "role": "Volunteer Coordinator",
+      "sessions": [
+        "s065"
+      ]
+    },
+    {
+      "name": "Aiyana Quintero",
+      "alsoWrittenAs": [
+        "A. Quintero",
+        "AIYANA QUINTERO"
+      ],
+      "org": "Glasswing Interactive",
+      "role": "Director of Operations",
+      "sessions": [
+        "s073"
+      ]
+    },
+    {
+      "name": "Alicia Quintero",
+      "alsoWrittenAs": [
+        "A. Quintero",
+        "ALICIA QUINTERO"
+      ],
+      "org": "Lumen & Rigg",
+      "role": "Founder",
+      "sessions": [
+        "s042"
+      ]
+    },
+    {
+      "name": "Gideon Quintero",
+      "alsoWrittenAs": [
+        "G. Quintero",
+        "GIDEON QUINTERO"
+      ],
+      "org": "Kestrel Staging",
+      "role": "Accessibility Lead",
+      "sessions": [
+        "s049"
+      ]
+    },
+    {
+      "name": "Felix Rahimi",
+      "alsoWrittenAs": [
+        "F. Rahimi",
+        "FELIX RAHIMI"
+      ],
+      "org": "Saltmarsh Hospitality Group",
+      "role": "Creative Director",
+      "sessions": [
+        "s046",
+        "s103"
+      ]
+    },
+    {
+      "name": "Leandro Rahimi",
+      "alsoWrittenAs": [
+        "L. Rahimi",
+        "LEANDRO RAHIMI"
+      ],
+      "org": "Thistle Accessibility Partners",
+      "role": "Founder",
+      "sessions": [
+        "s064"
+      ]
+    },
+    {
+      "name": "Odette Raman",
+      "alsoWrittenAs": [
+        "O. Raman",
+        "ODETTE RAMAN"
+      ],
+      "org": "Larkspur Travel",
+      "role": "Head of Safety",
+      "sessions": [
+        "s075",
+        "s085"
+      ]
+    },
+    {
+      "name": "Anouk Redcloud",
+      "alsoWrittenAs": [
+        "Anouk Redcloud, MBA",
+        "A. Redcloud",
+        "ANOUK REDCLOUD"
+      ],
+      "org": "Harrowgate Insurance",
+      "role": "Volunteer Coordinator",
+      "sessions": [
+        "s028"
+      ]
+    },
+    {
+      "name": "Benedikt Redcloud",
+      "alsoWrittenAs": [
+        "Prof. Benedikt Redcloud",
+        "B. Redcloud",
+        "BENEDIKT REDCLOUD"
+      ],
+      "org": "Grayfeather Agency",
+      "role": "Founder",
+      "sessions": [
+        "s064",
+        "s082"
+      ]
+    },
+    {
+      "name": "Bram Redcloud",
+      "alsoWrittenAs": [
+        "B. Redcloud",
+        "BRAM REDCLOUD"
+      ],
+      "org": "Saffron Table Events",
+      "role": "Event Strategist",
+      "sessions": [
+        "s068"
+      ]
+    },
+    {
+      "name": "Hiroshi Redcloud",
+      "alsoWrittenAs": [
+        "H. Redcloud",
+        "HIROSHI REDCLOUD"
+      ],
+      "org": "Driftwood Sound",
+      "role": "Head of Guest Experience",
+      "sessions": [
+        "s019",
+        "s098"
+      ]
+    },
+    {
+      "name": "Kwame Redcloud",
+      "alsoWrittenAs": [
+        "K. Redcloud",
+        "KWAME REDCLOUD"
+      ],
+      "org": "Pinewood Experiential",
+      "role": "Research Fellow",
+      "sessions": [
+        "s028"
+      ]
+    },
+    {
+      "name": "Tobias Reyes",
+      "alsoWrittenAs": [
+        "T. Reyes",
+        "TOBIAS REYES"
+      ],
+      "org": "Confluent Events",
+      "role": "Director of Operations",
+      "sessions": [
+        "s038"
+      ]
+    },
+    {
+      "name": "Gideon Rinaldi",
+      "alsoWrittenAs": [
+        "G. Rinaldi",
+        "GIDEON RINALDI"
+      ],
+      "org": "Stagecraft Co",
+      "role": "Event Strategist",
+      "sessions": [
+        "s002",
+        "s009"
+      ]
+    },
+    {
+      "name": "Ximena Rinaldi",
+      "alsoWrittenAs": [
+        "X. Rinaldi",
+        "XIMENA RINALDI"
+      ],
+      "org": "Grayfeather Agency",
+      "role": "Technical Director",
+      "sessions": [
+        "s012",
+        "s096"
+      ]
+    },
+    {
+      "name": "Mateo Saraiva",
+      "alsoWrittenAs": [
+        "M. Saraiva",
+        "MATEO SARAIVA"
+      ],
+      "org": "Fernhill Foundation",
+      "role": "Head of Guest Experience",
+      "sessions": [
+        "s068"
+      ]
+    },
+    {
+      "name": "Teodor Saraiva",
+      "alsoWrittenAs": [
+        "T. Saraiva",
+        "TEODOR SARAIVA"
+      ],
+      "org": "Fieldnote Research",
+      "role": "Technical Director",
+      "sessions": [
+        "s057"
+      ]
+    },
+    {
+      "name": "Keiko Siddiqui",
+      "alsoWrittenAs": [
+        "K. Siddiqui",
+        "KEIKO SIDDIQUI"
+      ],
+      "org": "Ironbark Power Hire",
+      "role": "Director of Operations",
+      "sessions": [
+        "s005"
+      ]
+    },
+    {
+      "name": "Teodor Siddiqui",
+      "alsoWrittenAs": [
+        "T. Siddiqui",
+        "TEODOR SIDDIQUI"
+      ],
+      "org": "Fieldnote Research",
+      "role": "Technical Director",
+      "sessions": [
+        "s081"
+      ]
+    },
+    {
+      "name": "Yusra Siddiqui",
+      "alsoWrittenAs": [
+        "Y. Siddiqui",
+        "YUSRA SIDDIQUI"
+      ],
+      "org": "Kestrel Staging",
+      "role": "Head of Guest Experience",
+      "sessions": [
+        "s008"
+      ]
+    },
+    {
+      "name": "Amara Sjoberg",
+      "alsoWrittenAs": [
+        "A. Sjoberg",
+        "AMARA SJOBERG"
+      ],
+      "org": "Grayfeather Agency",
+      "role": "Chief Executive",
+      "sessions": [
+        "s002",
+        "s009",
+        "s087"
+      ]
+    },
+    {
+      "name": "Clementine Strand",
+      "alsoWrittenAs": [
+        "Prof. Clementine Strand",
+        "C. Strand",
+        "CLEMENTINE STRAND"
+      ],
+      "org": "Sunder Logistics",
+      "role": "Accessibility Lead",
+      "sessions": [
+        "s062"
+      ]
+    },
+    {
+      "name": "Esperanza Strand",
+      "alsoWrittenAs": [
+        "E. Strand",
+        "ESPERANZA STRAND"
+      ],
+      "org": "Glasswing Interactive",
+      "role": "Executive Producer",
+      "sessions": [
+        "s046",
+        "s102"
+      ]
+    },
+    {
+      "name": "Gideon Strand",
+      "alsoWrittenAs": [
+        "G. Strand",
+        "GIDEON STRAND"
+      ],
+      "org": "Grayfeather Agency",
+      "role": "Chief Executive",
+      "sessions": [
+        "s032"
+      ]
+    },
+    {
+      "name": "Renata Strand",
+      "alsoWrittenAs": [
+        "R. Strand",
+        "RENATA STRAND"
+      ],
+      "org": "Wavecrest Festivals",
+      "role": "Head of Safety",
+      "sessions": [
+        "s011"
+      ]
+    },
+    {
+      "name": "Tobias Tanabe",
+      "alsoWrittenAs": [
+        "T. Tanabe",
+        "TOBIAS TANABE"
+      ],
+      "org": "Copperleaf Hotels",
+      "role": "Head of Safety",
+      "sessions": [
+        "s023"
+      ]
+    },
+    {
+      "name": "Vikram Tanabe",
+      "alsoWrittenAs": [
+        "V. Tanabe",
+        "VIKRAM TANABE"
+      ],
+      "org": "Kestrel Staging",
+      "role": "Director of Operations",
+      "sessions": [
+        "s016"
+      ]
+    },
+    {
+      "name": "Jarrah Van Der Berg",
+      "alsoWrittenAs": [
+        "J. Van Der Berg",
+        "JARRAH VAN DER BERG"
+      ],
+      "org": "Fieldnote Research",
+      "role": "Production Manager",
+      "sessions": [
+        "s035"
+      ]
+    },
+    {
+      "name": "Owen Van Der Berg",
+      "alsoWrittenAs": [
+        "O. Van Der Berg",
+        "OWEN VAN DER BERG"
+      ],
+      "org": "Lumen & Rigg",
+      "role": "Technical Director",
+      "sessions": [
+        "s073"
+      ]
+    },
+    {
+      "name": "Jarrah Volkov",
+      "alsoWrittenAs": [
+        "J. Volkov",
+        "JARRAH VOLKOV"
+      ],
+      "org": "Velvet Rope Collective",
+      "role": "Director of Operations",
+      "sessions": [
+        "s049"
+      ]
+    },
+    {
+      "name": "Yusra Volkov",
+      "alsoWrittenAs": [
+        "Y. Volkov",
+        "YUSRA VOLKOV"
+      ],
+      "org": "Glasswing Interactive",
+      "role": "Technical Director",
+      "sessions": [
+        "s055",
+        "s094"
+      ]
+    },
+    {
+      "name": "Isadora Webb",
+      "alsoWrittenAs": [
+        "I. Webb",
+        "ISADORA WEBB"
+      ],
+      "org": "Copperleaf Hotels",
+      "role": "Director of Operations",
+      "sessions": [
+        "s075"
+      ]
+    },
+    {
+      "name": "Jarrah Webb",
+      "alsoWrittenAs": [
+        "J. Webb",
+        "JARRAH WEBB"
+      ],
+      "org": "Quillmark Studios",
+      "role": "Creative Director",
+      "sessions": [
+        "s014"
+      ]
+    },
+    {
+      "name": "Kwame Webb",
+      "alsoWrittenAs": [
+        "K. Webb",
+        "KWAME WEBB"
+      ],
+      "org": "Halyard Catering",
+      "role": "Event Strategist",
+      "sessions": [
+        "s025"
+      ]
+    },
+    {
+      "name": "Nadia Webb",
+      "alsoWrittenAs": [
+        "Dr. Nadia Webb",
+        "N. Webb",
+        "NADIA WEBB"
+      ],
+      "org": "Calder Point Convention Center",
+      "role": "Head of Safety",
+      "sessions": [
+        "s056"
+      ]
+    },
+    {
+      "name": "Ulla Webb",
+      "alsoWrittenAs": [
+        "U. Webb",
+        "ULLA WEBB"
+      ],
+      "org": "Orbitline Ticketing",
+      "role": "Technical Director",
+      "sessions": [
+        "s014",
+        "s087"
+      ]
+    }
+  ],
+  "changesSincePrinting": [
+    "ROOM CHANGE: “Fireside Chat: Box Office in the Age of Wallet Passes” (Saturday, 10:15 AM) has moved from Room 204 to Lighthouse Terrace. Bring a jacket.",
+    "CANCELLED: “Talk: Mental Health First Aid on Site” (Thursday, 10:30 AM). We apologise to everyone who planned to attend.",
+    "TIME CHANGE: “Roundtable: Exhibitor Move-Out Without Chaos” (Thursday, 1:45 PM) now starts at 2:00 PM. It still ends at 2:45 PM.",
+    "SPEAKER CHANGE: Isadora Novak is unable to join “Case Study: Sound Bleed in Shared-Wall Ballrooms” (Saturday, 10:15 AM). Leandro Moulin of Beacon Health Response will speak in their place.",
+    "NOW CONFIRMED: The speaker listed as TBA for “Case Study: Event Wi-Fi That Holds Up at Peak” (Saturday, 9:00 AM) is Ximena Rinaldi (Grayfeather Agency).",
+    "ROOM CHANGE: Due to demand, “Panel: The Fifteen-Minute Changeover” (FRIDAY 12 MARCH, 10:30 AM) moves to Ballroom A.",
+    "ADDED: Odette Mensah (Grayfeather Agency) joins “Fireside Chat: Late-Night Programming and Neighbour Relations” (Thursday, 4:15 PM).",
+    "The Expo Hall closes at 3:00 PM on Saturday, not 4:00 PM as printed under At a Glance."
+  ]
+}
