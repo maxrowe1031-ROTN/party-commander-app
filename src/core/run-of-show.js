@@ -10,6 +10,7 @@
 
 import { graphView, ownStanding } from './graph.js';
 import { sourcePassages } from './ground.js';
+import { recordDays } from './days.js';
 
 // "9:00 AM", "9am", "12:15 pm", "15:00" -> minutes after midnight, else null.
 export function parseClock(text) {
@@ -23,6 +24,31 @@ export function parseClock(text) {
   return null;
 }
 
+// The first clock time written in a text: "2:00pm-2:45pm" -> 840,
+// "Thursday, 4:15 PM" -> 975, "10.30am" -> 630. A range gives its start,
+// with the end's am/pm when the start has none: "1-2pm" -> 780,
+// "11-1pm" -> 660. Null when there is no clock time.
+export function leadingClock(text) {
+  const t = String(text ?? '');
+  const num = '(\\d{1,2})(?:[:.](\\d{2}))?';
+  const range = new RegExp(`(?<![\\d:.])${num}\\s*(?:([ap])\\.?\\s*m\\b\\.?)?\\s*(?:-|–|—|to)\\s*${num}\\s*([ap])\\.?\\s*m\\b`, 'i').exec(t);
+  if (range) {
+    const [, h1, m1, own, h2, , end] = range;
+    if (Number(h1) > 12 || Number(m1 ?? 0) > 59) return null;
+    let meridiem = (own ?? end).toLowerCase();
+    // "11-1pm" runs from 11 am; "1-2pm" from 1 pm.
+    if (!own && end.toLowerCase() === 'p' && Number(h1) % 12 > Number(h2) % 12) meridiem = 'a';
+    return parseClock(`${h1}:${m1 ?? '00'} ${meridiem}m`);
+  }
+  const single = new RegExp(`(?<![\\d:.])${num}\\s*([ap])\\.?\\s*m\\b`, 'i').exec(t);
+  if (single) {
+    if (Number(single[1]) > 12 || Number(single[2] ?? 0) > 59) return null;
+    return parseClock(`${single[1]}:${single[2] ?? '00'} ${single[3]}m`);
+  }
+  const plain = /(?<![\d:.])(\d{1,2}):(\d{2})(?![\d:])/.exec(t);
+  return plain ? parseClock(`${plain[1]}:${plain[2]}`) : null;
+}
+
 const same = (a, b) =>
   String(a ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '') ===
   String(b ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
@@ -30,9 +56,10 @@ const same = (a, b) =>
 const RANK = { in: 0, waiting: 1, out: 2 };
 const worst = (...standings) => standings.reduce((a, b) => (RANK[b] > RANK[a] ? b : a), 'in');
 
-export function buildRunOfShow({ entities = [], relationships = [], chunks = [] }) {
+export function buildRunOfShow({ entities = [], relationships = [], chunks = [], corrections = [], event = null }) {
   const { standing } = graphView({ entities, relationships });
   const byId = new Map(entities.map((e) => [e.id, e]));
+  const days = recordDays({ chunks, entities, event, corrections });
   const used = new Set();
 
   const part = (text, record) => ({
@@ -42,10 +69,21 @@ export function buildRunOfShow({ entities = [], relationships = [], chunks = [] 
     by: standing[record.id].by,
   });
 
+  const corrected = (record, field) => corrections.some((c) => c.recordId === record.id && c.field === field);
+
   // A cell fed by a link (session -> TimeSlot/Location) or, failing that, by
   // the session's own field — matched to a record of that name when one exists.
-  function cell(session, { kind, type, keyField, fallbackField }) {
-    const rel = relationships.find((r) => r.kind === kind && r.from === session.id && byId.get(r.to)?.type === type);
+  //
+  // A session can carry two links of a kind: the AI may tie it to the room
+  // in the guide and to the room on a "changes since printing" page. The
+  // link that agrees with the session's own field wins. When a person fixed
+  // that field and no link agrees, the person's word wins over every link.
+  function cell(session, { kind, type, keyField, fallbackField, agrees }) {
+    const text = session.fields[fallbackField];
+    const links = relationships.filter((r) => r.kind === kind && r.from === session.id && byId.get(r.to)?.type === type);
+    const rel =
+      links.find((r) => text && ownStanding(r).standing !== 'out' && agrees(byId.get(r.to).fields[keyField], text)) ??
+      (text && corrected(session, fallbackField) ? null : links[0]);
     if (rel) {
       const target = byId.get(rel.to);
       used.add(target.id);
@@ -54,7 +92,6 @@ export function buildRunOfShow({ entities = [], relationships = [], chunks = [] 
         standing: worst(standing[target.id].standing, ownStanding(rel).standing),
       };
     }
-    const text = session.fields[fallbackField];
     if (!text) return null;
     const match = entities.find((e) => e.type === type && same(e.fields[keyField], text));
     if (match) {
@@ -63,12 +100,13 @@ export function buildRunOfShow({ entities = [], relationships = [], chunks = [] 
     }
     return part(text, session);
   }
+  const sameTime = (a, b) => leadingClock(a) !== null && leadingClock(a) === leadingClock(b);
 
   const rows = [];
   for (const session of entities.filter((e) => e.type === 'Session')) {
     used.add(session.id);
-    const time = cell(session, { kind: 'scheduled-at', type: 'TimeSlot', keyField: 'start', fallbackField: 'time' });
-    const place = cell(session, { kind: 'located-in', type: 'Location', keyField: 'name', fallbackField: 'location' });
+    const time = cell(session, { kind: 'scheduled-at', type: 'TimeSlot', keyField: 'start', fallbackField: 'time', agrees: sameTime });
+    const place = cell(session, { kind: 'located-in', type: 'Location', keyField: 'name', fallbackField: 'location', agrees: same });
     const people = relationships
       .filter((r) => r.kind === 'speaks-at' && r.to === session.id && byId.has(r.from))
       .map((r) => {
@@ -94,7 +132,8 @@ export function buildRunOfShow({ entities = [], relationships = [], chunks = [] 
     rows.push({
       kind: 'session',
       id: session.id,
-      minutes: parseClock(time?.text),
+      day: days[session.id] ?? null,
+      minutes: leadingClock(time?.text),
       standing: standing[session.id].standing,
       by: standing[session.id].by,
       title: part(session.fields.title, session),
@@ -119,7 +158,8 @@ export function buildRunOfShow({ entities = [], relationships = [], chunks = [] 
     rows.push({
       kind: 'gap',
       id: slot.id,
-      minutes: parseClock(slot.fields.start),
+      day: days[slot.id] ?? null,
+      minutes: leadingClock(slot.fields.start),
       standing: standing[slot.id].standing,
       by: standing[slot.id].by,
       title: null,
@@ -131,7 +171,11 @@ export function buildRunOfShow({ entities = [], relationships = [], chunks = [] 
     });
   }
 
-  rows.sort((a, b) => (a.minutes ?? Infinity) - (b.minutes ?? Infinity));
+  // By day, then by clock; a row with no day comes after the days.
+  rows.sort(
+    (a, b) =>
+      (a.day ?? '\uffff').localeCompare(b.day ?? '\uffff') || (a.minutes ?? Infinity) - (b.minutes ?? Infinity),
+  );
 
   const KEY = { Session: 'title', Person: 'name', Location: 'name', Organization: 'name', TimeSlot: 'start' };
   const others = entities
@@ -152,8 +196,10 @@ function csvCell(value) {
 // The run of show as a spreadsheet. Held-back rows and people are left out;
 // anything still waiting on a person is named in Notes rather than passed
 // off as settled.
+// A guide that runs over several days gets a Day column.
 export function runOfShowToCSV({ rows }) {
-  const lines = [['Time', 'Session', 'Place', 'People', 'Notes']];
+  const byDay = rows.some((row) => row.day);
+  const lines = [[...(byDay ? ['Day'] : []), 'Time', 'Session', 'Place', 'People', 'Notes']];
   for (const row of rows) {
     if (row.standing === 'out') continue;
     const waiting = [];
@@ -179,7 +225,7 @@ export function runOfShowToCSV({ rows }) {
     const notes = [];
     if (row.kind === 'gap') notes.push(`No session drafted — the guide says: ${row.sourceText.split('\n')[0]}`);
     if (waiting.length > 0) notes.push(`Waiting for a decision: ${[...new Set(waiting)].join('; ')}`);
-    lines.push([time, title, place, people.join('; '), notes.join(' · ')]);
+    lines.push([...(byDay ? [row.day ?? ''] : []), time, title, place, people.join('; '), notes.join(' · ')]);
   }
   return lines.map((line) => line.map(csvCell).join(',')).join('\r\n') + '\r\n';
 }

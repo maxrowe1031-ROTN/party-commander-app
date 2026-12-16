@@ -4,6 +4,7 @@
 // in src/core. Review-queue decisions are commands: the click IS the event
 // the pipeline acts on.
 
+import { recordDays } from './core/days.js';
 import { looksLikeHeading } from './core/heading.js';
 import { parseGuide } from './core/parse.js';
 import { chunkSource } from './core/chunk.js';
@@ -483,8 +484,18 @@ export function createController({ now = () => new Date().toISOString() } = {}) 
     exportRun() {
       // A complete run is saved exactly as before; only a run that stopped
       // partway carries the "stopped" note.
+      // A guide that runs over several days also carries the day of each
+      // session and time, for the phone app. It is worked out again from
+      // the guide every time, never read back from a file.
       const { queue, stopped, ...rest } = structuredClone(state);
-      return { version: 1, savedAt: now(), ...rest, ...(stopped ? { stopped } : {}) };
+      const days = recordDays(state);
+      return {
+        version: 1,
+        savedAt: now(),
+        ...rest,
+        ...(stopped ? { stopped } : {}),
+        ...(Object.keys(days).length ? { days } : {}),
+      };
     },
 
     // Query: which records are in the graph, waiting on a person, or out —

@@ -110,6 +110,7 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
 
   // ---------- commands ----------
 
+  // undoId: the record the toast's Undo takes back, or a list of them.
   function say(text, undoId = null) {
     lastDecided = undoId;
     $('toast-text').textContent = text;
@@ -144,7 +145,10 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
 
   $('toast-undo').addEventListener('click', () => {
     if (!lastDecided) return;
-    command('reopen', lastDecided);
+    if (Array.isArray(lastDecided)) {
+      for (const id of lastDecided) controller.reopenRecord(id);
+      say(`Decisions taken back: ${plural(lastDecided.length, 'time')} back in the schedule.`);
+    } else command('reopen', lastDecided);
     fixing = false;
     render();
   });
@@ -323,6 +327,16 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
 
   // ---------- 1 · what waits for you ----------
 
+  // Times that are not sessions are held back, so they leave the gap list,
+  // the spreadsheet and the phone. Undo puts them all back.
+  function leaveOff(gaps) {
+    const held = gaps.filter((gap) => controller.holdRecord(gap.id).ok);
+    if (held.length === 0) say('Nothing was left off: the schedule could not be changed.');
+    else if (held.length === 1) say(`Left off the schedule: ${held[0].time.text}.`, held[0].id);
+    else say(`Left ${plural(held.length, 'time')} off the schedule.`, held.map((gap) => gap.id));
+    render();
+  }
+
   function renderDecide(snap) {
     const { waiting, graph, state } = snap;
     const deck = $('deck');
@@ -333,20 +347,33 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
       $('deck-position').textContent = '';
       $('decide-sub').textContent = '';
       const counts = graph.counts.entities;
-      const gaps = controller.getRunOfShow().rows.filter((r) => r.kind === 'gap');
+      // A gap a person left off the schedule no longer needs them.
+      const gaps = controller.getRunOfShow().rows.filter((r) => r.kind === 'gap' && r.standing !== 'out');
       $('decide-title').textContent = gaps.length
         ? `No records are waiting. ${plural(gaps.length, 'gap')} in the schedule ${gaps.length === 1 ? 'needs' : 'need'} you`
         : 'Nothing is waiting for you';
       const done = h('div', { class: 'done' });
+      if (gaps.length) {
+        done.append(
+          h('p', { class: 'note' }, 'Each is a time in the guide with no session drafted from it. Add the session if one was missed; if the time is only a mention (opening hours, a shuttle, an index entry), leave it off and it stays off the phone too.'),
+        );
+      }
       for (const gap of gaps) {
         done.append(
           h(
             'p',
             {},
-            h('strong', {}, `${gap.time.text}: the AI drafted no session. `),
+            h('strong', {}, `${gap.day && !/[a-z]{3}/i.test(gap.time.text.replace(/\b[ap]\.?m\b/gi, '')) ? `${dayWord(gap.day)}, ` : ''}${gap.time.text}: the AI drafted no session. `),
             `The guide says “${gap.sourceText.split('\n')[0]}”. `,
             h('button', { type: 'button', class: 'link', onclick: () => openAdd(gap) }, 'Add the session yourself'),
+            ' · ',
+            h('button', { type: 'button', class: 'link', onclick: () => leaveOff([gap]) }, 'Not a session'),
           ),
+        );
+      }
+      if (gaps.length > 1) {
+        done.append(
+          h('p', {}, h('button', { type: 'button', onclick: () => leaveOff(gaps) }, `None of these are sessions: leave all ${gaps.length} off`)),
         );
       }
       done.append(
@@ -490,7 +517,26 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
       h('thead', {}, h('tr', {}, ...['Time', 'Session', 'Place', 'People'].map((t) => h('th', { scope: 'col' }, t)))),
     );
     const body = h('tbody');
+    const byDay = rows.some((row) => row.day);
+    let lastDay;
     for (const row of rows) {
+      if (byDay && row.day !== lastDay) {
+        lastDay = row.day;
+        body.append(h('tr', { class: 'dayrow' }, h('th', { colspan: '4', scope: 'colgroup' }, row.day ? dayWord(row.day) : 'Day not known')));
+      }
+      if (row.kind === 'gap' && row.standing === 'out') {
+        body.append(
+          h(
+            'tr',
+            { class: 'rowout' },
+            h('td', { class: 'time' }, cellButton(row.time, snap)),
+            h('td', {}, h('span', { class: 'note' }, `Left off the schedule: “${row.sourceText.split('\n')[0]}”`)),
+            h('td', {}, cellButton(row.place, snap)),
+            h('td', {}, h('span', { class: 'note' }, '—')),
+          ),
+        );
+        continue;
+      }
       if (row.kind === 'gap') {
         body.append(
           h(
@@ -503,6 +549,8 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
               h('span', { class: 'book-note warn' }, 'The AI drafted no session here.'),
               h('div', { class: 'note' }, `The guide says: “${row.sourceText.split('\n')[0]}”`),
               h('button', { type: 'button', class: 'link', onclick: () => openAdd(row) }, 'Add the session yourself'),
+              ' · ',
+              h('button', { type: 'button', class: 'link', onclick: () => leaveOff([row]) }, 'Not a session'),
             ),
             h('td', {}, cellButton(row.place, snap)),
             h('td', {}, h('span', { class: 'note' }, '—')),
@@ -557,7 +605,7 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
       );
     }
 
-    const gaps = rows.filter((r) => r.kind === 'gap').length;
+    const gaps = rows.filter((r) => r.kind === 'gap' && r.standing !== 'out').length;
     const notes = [];
     if (e.waiting) notes.push(`${plural(e.waiting, 'item')} still waiting will be listed in the Notes column, not passed off as settled`);
     if (gaps) notes.push(`${plural(gaps, 'gap')} will be marked`);
