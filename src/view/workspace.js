@@ -75,7 +75,7 @@ function passageNode(passage) {
 
 export function createWorkspace({ controller, isSample, onStartOver, onRulesChanged = () => {} }) {
   let deckIndex = 0;
-  let fixing = false; // the deck card is in fix mode
+  let fixing = null; // id of the record being edited in Review
   let inspector = null; // {recordId, fixing} | {gap}
   let lastDecided = null; // recordId the toast's Undo takes back
   let arrivalFixing = null; // id of the arrival whose fix form is open
@@ -98,7 +98,7 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
     const state = controller.getState();
     const graph = controller.getGraph();
     const byId = new Map([...state.entities, ...state.relationships].map((r) => [r.id, r]));
-    const entityById = (id) => state.entities.find((e) => e.id === id);
+    const entityById = (id) => byId.get(id);
     const nameOf = (record) => (record.kind ? linkSentence(record, entityById) : headline(record));
     // what still needs a ruling, in guide order: doubtful first, set-aside after
     const waiting = state.queue
@@ -149,7 +149,7 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
       for (const id of lastDecided) controller.reopenRecord(id);
       say(`Decisions taken back: ${plural(lastDecided.length, 'time')} back in the schedule.`);
     } else command('reopen', lastDecided);
-    fixing = false;
+    fixing = null;
     render();
   });
 
@@ -337,9 +337,17 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
     render();
   }
 
-  function renderDecide(snap) {
+  function renderDecide(snap, logisticsWaiting) {
     const { waiting, graph, state } = snap;
     const deck = $('deck');
+    // A change in another section may redraw Review. Keep unsaved fields
+    // only if we are still editing the exact same record.
+    const draft = fixing && deck.dataset.record === fixing ? collectPatch(deck) : null;
+    if (fixing) {
+      const index = waiting.findIndex((r) => r.id === fixing);
+      if (index < 0) fixing = null;
+      else deckIndex = index;
+    }
     deck.replaceChildren();
     const decided = [...state.entities, ...state.relationships].filter((r) => r.decision);
 
@@ -377,29 +385,36 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
         );
       }
       done.append(
-        h('p', {}, `Every record in the run of show below was either filed by the AI inside the limits you set (${counts.byAI}) or decided by you (${counts.byYou + counts.out}).`),
+        h('p', {}, `Every record in this guide was either filed by the AI inside the limits you set (${counts.byAI}) or decided by you (${counts.byYou + counts.out}).`),
       );
-      if (decided.length) done.append(h('p', {}, `Your decisions: ${decisionTally(decided)}. Select any record below to take a decision back.`));
-      done.append(h('p', { class: 'note' }, 'The AI can still be wrong about what it filed. Its work is laid out against the guide further down; it takes one click to fix or hold back a record.'));
+      if (decided.length) done.append(h('p', {}, `Your decisions: ${decisionTally(decided)}. Open a record to take a decision back.`));
+      done.append(h('p', { class: 'note' }, 'You can still compare the AI’s work with the original guide in Sources.'));
+      if (logisticsWaiting) {
+        done.append(h('p', { class: 'note' }, `Logistics still has ${plural(logisticsWaiting, 'item')} to review.`));
+        if (!gaps.length) $('decide-title').textContent = 'Schedule review complete';
+      }
+      const schedule = button('View run of show', 'primary', () => showPanel('show'));
+      done.append(h('div', { class: 'actions' }, schedule, button('Check sources', 'quiet', () => showPanel('check'))));
       deck.append(done);
       return;
     }
 
     deckIndex = Math.min(deckIndex, waiting.length - 1);
     const record = waiting[deckIndex];
+    deck.dataset.record = record.id;
     const links = waiting.filter((r) => r.kind).length;
     const what = [
       waiting.length - links ? plural(waiting.length - links, 'record') : null,
       links ? plural(links, 'link') : null,
     ].filter(Boolean);
     $('decide-title').textContent = `${what.join(' and ')} ${waiting.length === 1 ? 'is' : 'are'} waiting for you`;
-    $('deck-position').textContent = `Showing ${deckIndex + 1} of ${waiting.length}. Keys A, F, H and S work too.`;
+    $('deck-position').textContent = `Showing ${deckIndex + 1} of ${waiting.length}`;
     $('decide-sub').textContent = state.config.reviewEverything
       ? 'You chose to check every record yourself. Compare each one with the guide text beside it.'
-      : 'The AI was not allowed to file these on its own. Compare each one with the guide text beside it, then decide.';
+      : '';
 
     const card = recordCard(record, snap, {
-      editing: fixing,
+      editing: Boolean(fixing),
       onSubmit: (c) => saveFix(record, c, afterDeckDecision),
     });
     const actions = h('div', { class: 'actions' });
@@ -407,7 +422,7 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
       actions.append(
         button('Save the fix', 'fix', () => saveFix(record, card, afterDeckDecision)),
         button('Cancel', 'quiet', () => {
-          fixing = false;
+          fixing = null;
           render();
         }),
       );
@@ -423,13 +438,26 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
     }
     card.append(actions);
     deck.append(card);
-    if (fixing) card.querySelector('input')?.focus();
+    if (fixing && draft) {
+      for (const input of card.querySelectorAll('.fields input')) {
+        if (Object.hasOwn(draft, input.dataset.field)) input.value = draft[input.dataset.field];
+      }
+    }
+    if (fixing && !$('decide').hidden) card.querySelector('input')?.focus();
   }
 
   function afterDeckDecision() {
-    fixing = false;
+    fixing = null;
     render();
-    if (snapshot().waiting.length === 0) $('decide-title').focus();
+    focusDecision();
+  }
+
+  function focusDecision() {
+    const title = $('decide-title');
+    title.focus({ preventScroll: true });
+    if (title.getBoundingClientRect().top < $('guide-nav').getBoundingClientRect().bottom) {
+      scrollToSectionStart();
+    }
   }
 
   function decide(action) {
@@ -438,13 +466,12 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
     const record = waiting[Math.min(deckIndex, waiting.length - 1)];
     if (action === 'skip') {
       deckIndex = (deckIndex + 1) % waiting.length;
-      fixing = false;
-      render();
+      afterDeckDecision();
       return;
     }
     if (action === 'fix') {
       if (record.kind) return;
-      fixing = true;
+      fixing = record.id;
       render();
       return;
     }
@@ -453,7 +480,8 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
   }
 
   document.addEventListener('keydown', (event) => {
-    if ($('workspace').hidden || $('inspector').open || fixing) return;
+    if ($('workspace').hidden || $('decide').hidden || $('inspector').open || fixing) return;
+    if (event.target.closest('#more, #all-records, #guide-nav, #toast, #issues-block')) return;
     if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.target.closest('input, textarea, select, summary, [contenteditable], #arrivals, #inventory')) return;
     const action = { a: 'approve', f: 'fix', h: 'hold', s: 'skip' }[event.key.toLowerCase()];
@@ -462,37 +490,74 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
     decide(action);
   });
 
-  // ---------- the cue lights ----------
+  // Navigation only changes visibility. An unfinished edit survives a trip
+  // to the schedule or the source guide.
+  // A stuck nav already reports itself at the top even halfway down a
+  // long guide. Use the end of the non-sticky event header as the anchor.
+  function scrollToSectionStart() {
+    const offset = document.querySelector('#workspace .context').getBoundingClientRect().bottom;
+    if (offset < 0) window.scrollBy({ top: offset, behavior: 'instant' });
+  }
+
+  function showPanel(id, moveFocus = true) {
+    for (const panel of document.querySelectorAll('[data-panel]')) panel.hidden = panel.id !== id;
+    for (const control of $('guide-nav').querySelectorAll('[data-view]')) {
+      if (control.dataset.view === id) control.setAttribute('aria-current', 'page');
+      else control.removeAttribute('aria-current');
+    }
+    if (id === 'check') renderBook(snapshot());
+    if (moveFocus) {
+      const panel = $(id);
+      panel.tabIndex = -1;
+      panel.focus({ preventScroll: true });
+      scrollToSectionStart();
+    }
+  }
+
+  $('workspace').addEventListener('click', (event) => {
+    const control = event.target.closest('button[data-view]');
+    if (control) showPanel(control.dataset.view);
+  });
+  $('jump-inventory').addEventListener('click', () => {
+    $('inventory-title').focus({ preventScroll: true });
+    $('inventory-title').scrollIntoView({ block: 'start' });
+  });
+  $('toast-close').addEventListener('click', () => { $('toast').hidden = true; });
+
+  // The bar has at most four segments, whatever the size of the guide.
+  // The individual buttons are built only when someone asks for the list.
+  function renderRecords(snap) {
+    const { state, graph } = snap;
+    const r = graph.counts.relationships;
+    $('link-counts').textContent = `${plural(r.total, 'link')} between records · ${r.in} in · ${r.waiting} waiting · ${r.out} out`;
+    $('lights').replaceChildren(...[...state.entities, ...state.relationships].map((record) => chip(record, snap)));
+  }
+
+  $('toggle-records').addEventListener('click', () => {
+    const open = $('all-records').hidden;
+    $('all-records').hidden = !open;
+    $('toggle-records').setAttribute('aria-expanded', String(open));
+    if (open) renderRecords(snapshot());
+    else $('lights').replaceChildren();
+  });
 
   function renderTally(snap) {
-    const { state, graph, waiting } = snap;
-    const current = waiting[Math.min(deckIndex, waiting.length - 1)]?.id;
-    const lights = $('lights');
-    lights.replaceChildren();
-    const light = (record) => {
-      const st = graph.standing[record.id];
-      return h('button', {
-        type: 'button',
-        class: `light ${lightClass(st)}${record.id === current ? ' current' : ''}`,
-        title: `${snap.nameOf(record)} — ${standingWord(st, record)}`,
-        'aria-label': `${snap.nameOf(record)}: ${standingWord(st, record)}`,
-        onclick: () => openInspector(record.id),
-      });
-    };
-    lights.append(...state.entities.map(light), h('span', { class: 'gap' }), ...state.relationships.map(light));
-
-    const e = graph.counts.entities;
-    const r = graph.counts.relationships;
-    const count = (cls, n, label) => h('span', {}, h('span', { class: `light ${cls}` }), h('strong', {}, String(n)), label);
-    $('tally-counts').replaceChildren(
-      ...[
-        count('ai', e.byAI, 'filed by the AI'),
-        count('wait', e.waiting, 'waiting for you'),
-        count('you', e.byYou, 'decided by you'),
-        e.out ? count('out', e.out, 'held back') : null,
-        h('span', {}, `${plural(r.total, 'link')} (who speaks where, which room): ${r.in} in${r.waiting ? `, ${r.waiting} settle when you decide` : ''}${r.out ? `, ${r.out} out` : ''}`),
-      ].filter(Boolean),
-    );
+    const e = snap.graph.counts.entities;
+    const groups = [
+      ['ai', e.byAI, 'AI filed'],
+      ['you', e.byYou, 'you decided'],
+      ['out', e.out, 'held back'],
+      ['wait', e.waiting, 'waiting'],
+    ].filter(([, n]) => n);
+    $('tally-bar').replaceChildren(...groups.map(([tone, n]) => {
+      const bar = h('span', { class: `light ${tone}` });
+      bar.style.flexGrow = n;
+      return bar;
+    }));
+    $('tally-counts').replaceChildren(...groups.map(([tone, n, label]) =>
+      h('span', {}, h('span', { class: `light ${tone}` }), h('strong', {}, String(n)), label),
+    ));
+    if (!$('all-records').hidden) renderRecords(snap);
   }
 
   // ---------- 2 · the run of show ----------
@@ -510,7 +575,7 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
     return node;
   }
 
-  function renderShow(snap) {
+  function renderShow(snap, arrivalsWaiting, inventoryWaiting) {
     const { rows, others } = controller.getRunOfShow();
     const table = $('ros');
     table.replaceChildren(
@@ -590,9 +655,8 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
     }
     table.append(body);
 
-    const e = snap.graph.counts.entities;
     $('show-sub').textContent =
-      e.waiting > 0
+      snap.waiting.length > 0
         ? 'The schedule the records add up to so far. Anything in amber is not settled until you decide.'
         : 'The schedule the records add up to. Nothing in it is waiting on a decision. Select anything to see where it came from.';
 
@@ -607,23 +671,22 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
 
     const gaps = rows.filter((r) => r.kind === 'gap' && r.standing !== 'out').length;
     const notes = [];
-    if (e.waiting) notes.push(`${plural(e.waiting, 'item')} still waiting will be listed in the Notes column, not passed off as settled`);
+    if (snap.waiting.length) notes.push('The Notes column flags unsettled schedule details');
     if (gaps) notes.push(`${plural(gaps, 'gap')} will be marked`);
     $('download-note').textContent = notes.length ? `${notes.join('; ')}.` : 'Opens in Excel, Numbers or Google Sheets.';
 
     const event = snap.state.event;
     if (document.activeElement !== $('event-date')) $('event-date').value = event.date ?? '';
     $('event-date-note').textContent = eventDateNote(event);
-    const arrivalsWaiting = controller.getArrivals().counts.waiting;
-    const inventoryWaiting = controller.getInventory().counts.waiting;
     const unsettled = [
-      e.waiting ? plural(e.waiting, 'item') : '',
+      gaps ? plural(gaps, 'gap') : '',
+      snap.waiting.length ? plural(snap.waiting.length, 'guide decision') : '',
       arrivalsWaiting ? plural(arrivalsWaiting, 'arrival') : '',
       inventoryWaiting ? plural(inventoryWaiting, 'inventory item') : '',
     ].filter(Boolean);
     const waitingList = unsettled.length > 2 ? `${unsettled.slice(0, -1).join(', ')} and ${unsettled.at(-1)}` : unsettled.join(' and ');
     $('download-phone-note').textContent = unsettled.length
-      ? `${waitingList} still waiting will show as unconfirmed on the phone.`
+      ? `The phone will flag unresolved details (${waitingList}).`
       : 'Open this file in the Party Commander phone app.';
   }
 
@@ -799,8 +862,7 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
     );
   }
 
-  function renderArrivals() {
-    const view = controller.getArrivals();
+  function renderArrivals(view) {
     const loaded = view.counts.total > 0;
     $('arrivals-sub').textContent = arrivalsSummary(view.counts);
     $('arrivals-add').hidden = loaded;
@@ -1003,8 +1065,7 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
     );
   }
 
-  function renderInventory() {
-    const view = controller.getInventory();
+  function renderInventory(view) {
     const loaded = view.counts.total > 0;
     $('inventory-sub').textContent = inventorySummary(view.counts);
     $('inventory-add').hidden = loaded;
@@ -1181,7 +1242,6 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
     const st = snap.graph.standing[record.id];
     const finish = () => {
       closeInspector();
-      fixing = false;
       render();
     };
     const card = recordCard(record, snap, {
@@ -1280,7 +1340,6 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
     const snap = snapshot();
     const loaded = snap.state.source !== null;
     $('workspace').hidden = !loaded;
-    $('tally').hidden = !loaded;
     $('intro').hidden = loaded;
     if (!loaded) return;
 
@@ -1290,21 +1349,26 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
     const read = stopped
       ? `The AI read ${stopped.read} of ${stopped.of} entries, then stopped answering${stopped.reason ? ` (${stopped.reason})` : ''}. It`
       : `The AI read ${plural(snap.state.chunks.length, 'entry', 'entries')} and`;
-    $('guide-note').textContent = `${isSample() ? 'Sample guide. ' : ''}${read} drafted ${plural(e.total, 'record')} and ${plural(snap.graph.counts.relationships.total, 'link')} between them.`;
+    const added = snap.state.entities.filter((record) => record.promptVersion === 'human').length;
+    $('guide-note').textContent = `${isSample() ? 'Sample guide. ' : ''}${read} drafted ${plural(e.total - added, 'record')} and ${plural(snap.graph.counts.relationships.total, 'link')}.`;
     $('start-over').hidden = !isSample();
 
-    const issues = $('issues-block');
+    const issues = $('issues-list');
     issues.replaceChildren();
+    $('issues-block').hidden = !snap.state.issues.length;
+    $('issues-title').textContent = `${plural(snap.state.issues.length, 'problem')} while reading the guide`;
     for (const issue of snap.state.issues) {
       issues.append(h('div', { class: 'issue' }, `The AI could not finish one step (${issue.stage}) on entry ${issue.chunkId}, so nothing was guessed: ${issue.reason}`));
     }
 
     renderTally(snap);
-    renderDecide(snap);
-    renderArrivals();
-    renderInventory();
-    renderShow(snap);
-    renderBook(snap);
+    const arrivals = controller.getArrivals();
+    const inventory = controller.getInventory();
+    renderDecide(snap, arrivals.counts.waiting + inventory.counts.waiting);
+    renderShow(snap, arrivals.counts.waiting, inventory.counts.waiting);
+    renderArrivals(arrivals);
+    renderInventory(inventory);
+    if (!$('check').hidden) renderBook(snap);
     renderRules(snap);
   }
 
@@ -1315,12 +1379,18 @@ export function createWorkspace({ controller, isSample, onStartOver, onRulesChan
     // a new guide was loaded: start at the first waiting record
     reset() {
       deckIndex = 0;
-      fixing = false;
+      fixing = null;
       arrivalFixing = null;
       inventoryFixing = null;
       lastDecided = null;
       $('toast').hidden = true;
       closeInspector();
+      $('issues-block').open = false;
+      $('all-records').hidden = true;
+      $('toggle-records').setAttribute('aria-expanded', 'false');
+      $('lights').replaceChildren();
+      $('book').replaceChildren();
+      showPanel('decide', false);
       render();
     },
   };

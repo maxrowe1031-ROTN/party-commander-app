@@ -83,7 +83,17 @@
       --wait-row: #2a2618;
     }
     * { box-sizing: border-box; }
-    html { background: var(--paper); }
+    html { background: var(--paper); scrollbar-gutter: stable; }
+    ::selection { color: var(--ink); background: var(--highlighter); }
+    :where(input, textarea) { caret-color: var(--you); }
+    :where(input, select, button, label, .row > *, .ros-foot > *, .card-cols > *) { min-width: 0; max-width: 100%; }
+    :where(main, dialog) { overflow-wrap: anywhere; }
+    :where(button, summary, input, select, a) { scroll-margin-block: 5rem 1rem; }
+    button, summary, a { text-underline-offset: 0.18em; }
+    button:hover:not(:disabled) { filter: brightness(1.1); }
+    button.primary, #load-demo { background: var(--ai); color: var(--on-ink); border-color: var(--ai); }
+    button.quiet:hover { border-color: var(--ink); }
+    .brand svg { flex: none; }
     body {
       font-family: var(--body);
       font-size: 1rem;
@@ -109,7 +119,7 @@
       color: var(--on-ink);
       cursor: pointer;
     }
-    button.quiet { background: var(--sheet); color: var(--ink); }
+    button.quiet { border-color: var(--field-rule); background: transparent; color: var(--ink); }
     button.link { background: none; border: none; padding: 0; color: var(--you); text-decoration: underline; font-weight: 500; }
     button:disabled { opacity: 0.45; cursor: default; }
     button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
@@ -127,8 +137,8 @@
 
     /* ---------- desk ---------- */
     .desk { background: var(--desk); color: #fff; }
-    .desk .wrap { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding-top: 0.9rem; padding-bottom: 0.9rem; }
-    .brand { font: 700 1.35rem var(--display); letter-spacing: 0.04em; color: #fff; text-decoration: none; }
+    .desk .wrap { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: 0.9rem; padding-bottom: 0.9rem; }
+    .brand { display: flex; align-items: center; gap: 0.6rem; font: 700 1.35rem var(--display); letter-spacing: 0.04em; color: #fff; text-decoration: none; }
     .brand-line { color: var(--desk-soft); font-size: 0.95rem; }
     /* Paper is white: print the light page whatever is on screen. */
     @media print {
@@ -166,33 +176,46 @@
     .desk :focus-visible { outline-color: var(--you-light); }
     .theme-toggle { margin-left: auto; align-self: center; background: none; border: 1px solid var(--desk-soft); color: #fff; font-size: 0.85rem; padding: 0.3rem 0.7rem; }
 
-    #tally { position: sticky; top: 0; z-index: 5; background: var(--desk); color: #fff; border-top: 1px solid #2b2d33; }
-    #tally .wrap { display: flex; align-items: center; gap: 0.5rem 1.25rem; flex-wrap: wrap; padding-top: 0.6rem; padding-bottom: 0.6rem; }
-    .tally-label { font-size: 0.85rem; color: var(--desk-soft); }
-    #lights { display: flex; flex-wrap: wrap; gap: 4px; }
-    #lights .gap { width: 8px; }
-    #tally-counts { display: flex; gap: 0.25rem 1.1rem; flex-wrap: wrap; font-size: 0.9rem; color: #dcdde2; }
-    #tally-counts span { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
-    #tally-counts strong { color: #fff; }
+    /* Only the section selector sticks. The record list scrolls with the page. */
+    #guide-nav { display: flex; gap: 1.75rem; position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); }
+    #guide-nav button { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 0.25rem; color: var(--ink-soft); background: none; border: 0; border-radius: 0; border-bottom: 3px solid transparent; }
+    #guide-nav button:hover { color: var(--ink); }
+    #guide-nav [aria-current] { border-color: var(--ai); color: var(--ai); }
+    #guide-nav svg, #toast svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    [data-panel]:focus, #guide-name:focus { outline: none; }
+    #tally { margin: 0.875rem 0 1.25rem; }
+    #tally-bar { display: flex; gap: 2px; border-radius: 4px; overflow: hidden; }
+    #tally-bar .light { flex-basis: 0; height: 6px; border-radius: 0; }
+    .tally-line, #tally-counts { display: flex; align-items: center; gap: 0.25rem 1rem; flex-wrap: wrap; font-size: 0.875rem; color: var(--ink-soft); }
+    .tally-line { justify-content: space-between; margin-top: 0.5rem; }
+    #tally-counts > span { display: inline-flex; align-items: center; gap: 0.3rem; }
+    #tally-counts strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+    #tally-counts .light { width: 0.6rem; height: 0.6rem; }
+    #toggle-records { font-size: inherit; min-height: 1.75rem; }
+    #all-records { margin-top: 0.75rem; padding: 0.75rem 1rem; background: var(--sheet); border-radius: 0.5rem; }
+    #lights { max-height: min(40vh, 22rem); overflow: auto; padding: 0.25rem 0.5rem; }
+    #lights button { min-height: 2.5rem; align-items: center; }
+    #decide-sub:empty, #deck-position:empty { display: none; }
+    #review-rules { margin-top: 1.5rem; }
+    #review-rules > summary { color: var(--you); }
 
     .light {
       display: inline-block; flex: none; width: 13px; height: 13px; border-radius: 2px;
       background: #4a4c55; border: 0; padding: 0;
     }
-    button.light { cursor: pointer; }
     .light.ai { background: var(--ai-light); }
     .light.wait { background: var(--wait-light); }
     .light.you { background: var(--you-light); }
     .light.out { background: var(--out-light); }
     .light.tied { background: transparent; box-shadow: inset 0 0 0 2px var(--wait-light); }
-    .light.current { outline: 2px solid #fff; outline-offset: 2px; }
 
     /* ---------- intro ---------- */
-    #intro { padding: 3rem 0 2.5rem; }
+    #intro { padding: clamp(3rem, 9vh, 7rem) 0; }
     #intro .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 3rem; align-items: center; }
-    #intro h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -0.01em; }
+    #intro h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -0.015em; text-wrap: balance; }
     #intro .lead { font-size: 1.15rem; margin: 1.1rem 0 1.5rem; max-width: 34rem; }
-    #load-demo { font-size: 1.05rem; padding: 0.8rem 1.3rem; }
+    .entry-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .entry-actions button { min-height: 3rem; padding: 0.75rem 1rem; }
     .cta-note { margin-top: 0.7rem; max-width: 30rem; }
     .steps { list-style: none; counter-reset: step; margin: 2.2rem 0 0; padding: 0; display: grid; gap: 0.9rem; max-width: 34rem; }
     .steps li { counter-increment: step; display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.6rem; }
@@ -200,33 +223,30 @@
     .steps strong { display: block; }
 
     /* the specimen: one line of the guide and what became of it */
-    .specimen { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 1.1rem 1.2rem 1.2rem; box-shadow: 0 10px 30px -18px rgba(23, 24, 28, 0.5); }
-    .specimen .passage { margin: 0.4rem 0 1rem; }
-    .specimen ul { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
-    .specimen li { display: grid; grid-template-columns: 13px 1fr; gap: 0.6rem; align-items: baseline; font-size: 0.95rem; }
-    .specimen li .light { transform: translateY(1px); }
-    .specimen li small { display: block; color: var(--ink-soft); }
-
+    .specimen { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 0.875rem; padding: clamp(1rem, 3vw, 1.75rem); }
+    .specimen figcaption { font: 700 1.5rem/1.2 var(--display); }
+    .specimen .passage { margin: 1rem 0; padding: 1rem; font-size: 1rem; }
+    .example-draft { display: flex; gap: 1.25rem; align-items: baseline; flex-wrap: wrap; }
+    .example-draft strong { color: var(--ink-soft); font-size: 0.9rem; }
+    .example-draft span { font: 700 1.4rem var(--display); }
+    .example-check { color: var(--wait); margin-top: 0.5rem; font-size: 0.95rem; }
     .passage {
       font-family: var(--typed); font-size: 0.9rem; line-height: 1.55; white-space: pre-wrap;
-      background: var(--passage-bg); border: 1px solid var(--rule); border-left: 3px solid var(--ink); padding: 0.6rem 0.8rem; margin: 0;
+      background: var(--passage-bg); border: 1px solid var(--rule); border-radius: 0.4rem; padding: 0.6rem 0.8rem; margin: 0;
     }
     .passage mark { background: var(--highlighter); color: inherit; padding: 0.05em 0; border-radius: 2px; }
 
     /* ---------- workspace ---------- */
     #workspace { padding-bottom: 1rem; }
-    .context { padding: 1.3rem 0 0; display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
-    .context h1 { font-size: 1.5rem; }
-    section.block { padding: 2rem 0 0; scroll-margin-top: 4rem; }
+    .context { padding: 1.5rem 0 0.875rem; display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+    .context h1 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.25rem; }
+    section.block { padding: 1.5rem 0 0; scroll-margin-top: 4rem; }
     section.block h2 { scroll-margin-top: 5.5rem; }
     section.block h2:focus { outline: none; }
     section.block > .head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
     section.block > .sub { max-width: 46rem; margin-bottom: 1rem; color: var(--ink-soft); }
 
-    .card { background: var(--sheet); border: 1px solid var(--rule); border-left: 8px solid var(--wait-light); border-radius: 4px; padding: 1.1rem 1.25rem 1.25rem; }
-    .card.ai { border-left-color: var(--ai-light); }
-    .card.you { border-left-color: var(--you-light); }
-    .card.out { border-left-color: var(--out-light); }
+    .card, .done { background: var(--sheet); border: 1px solid var(--rule); border-radius: 0.875rem; padding: 1.25rem 1.5rem; }
     .card-top { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
     .card-kind { color: var(--ink-soft); font-size: 0.9rem; }
     .card-title { font: 700 1.6rem/1.15 var(--display); margin: 0.1rem 0 0.7rem; }
@@ -250,12 +270,14 @@
     .affects { margin-top: 0.9rem; font-size: 0.92rem; }
     .affects ul { margin: 0.25rem 0 0; padding-left: 1.1rem; }
     .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; align-items: center; }
+    .card > .actions { border-top: 1px solid var(--rule); padding-top: 1rem; }
+    .card > .actions button { min-height: 2.75rem; }
+    @media (min-width: 761px) { .card > .actions .quiet { margin-left: auto; } }
     .actions .approve { background: var(--ai); border-color: var(--ai); }
     .actions .fix { background: var(--you); border-color: var(--you); }
     .actions .hold { background: var(--sheet); color: var(--out); border-color: var(--out); }
     .form-error { color: var(--out); font-weight: 600; margin-top: 0.6rem; }
 
-    .done { background: var(--sheet); border: 1px solid var(--rule); border-left: 8px solid var(--ai-light); border-radius: 4px; padding: 1.1rem 1.25rem; }
     .done p + p { margin-top: 0.5rem; }
 
     .status { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
@@ -310,7 +332,7 @@
     .book-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; padding: 0.9rem 1rem; border-bottom: 1px solid var(--rule); }
     .book-row:last-child { border-bottom: 0; }
     .book-head { font: 600 0.85rem var(--body); color: var(--ink-soft); border-bottom: 2px solid var(--ink); }
-    .book-row .passage { border: 0; border-left: 3px solid var(--rule); background: none; padding: 0 0 0 0.8rem; }
+    .book-row .passage { border: 0; border-left: 1px solid var(--rule); background: none; padding: 0 0 0 0.8rem; }
     .book-list { display: grid; gap: 0.2rem; justify-items: start; align-content: start; }
     .chip { font: inherit; display: inline-grid; grid-template-columns: 13px auto; gap: 0.55rem; align-items: baseline; text-align: left; background: none; border: 0; border-radius: 3px; padding: 0.15rem 0.35rem; margin-left: -0.35rem; color: var(--ink); cursor: pointer; }
     .chip:hover { background: var(--paper); }
@@ -324,36 +346,102 @@
     .rules { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1.25rem; display: grid; gap: 0.7rem; }
     .rules label.choice { display: grid; grid-template-columns: 1.3rem 1fr; gap: 0.5rem; align-items: baseline; cursor: pointer; }
     .rules label.choice small { display: block; color: var(--ink-soft); font-size: 0.9rem; }
+    .rules input[type="radio"] { accent-color: var(--ai); }
     .rules input[type="number"] { width: 4.2rem; padding: 0.15rem 0.3rem; }
     details > summary { cursor: pointer; font-weight: 600; }
-    .thresholds-grid { display: grid; grid-template-columns: auto repeat(2, 7.5rem); gap: 0.4rem 0.9rem; align-items: center; font-size: 0.92rem; margin: 0.8rem 0; max-width: 30rem; }
+    .thresholds-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 0.4rem 0.9rem; align-items: center; font-size: 0.92rem; margin: 0.8rem 0; max-width: 30rem; }
     .thresholds-grid .head { font-size: 0.82rem; color: var(--ink-soft); }
     .thresholds-grid input { width: 100%; }
+    .rules > *, .rules label.choice > * { min-width: 0; }
+    .export-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, auto); align-items: center; gap: 0.75rem 2rem; border-bottom: 1px solid var(--rule); padding: 1.5rem 0; }
+    .export-row label { font: 700 1.15rem var(--display); }
+    .export-row p { margin-top: 0.3rem; max-width: 65ch; }
+    .export-row > :last-child { justify-self: end; }
+    .export-row button { min-height: 2.75rem; }
+    #run-panel h3 { margin-bottom: 0.75rem; }
+    #run-panel h3 + .row { border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; padding-bottom: 1.25rem; }
+    #run-panel :where(label, input, select) { max-width: 100%; }
+    #run-panel textarea { margin-top: 0.75rem; }
 
     /* ---------- own guide + footer ---------- */
     .panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1.25rem; margin-top: 0.8rem; }
     .row { display: flex; gap: 0.6rem 0.9rem; align-items: center; flex-wrap: wrap; margin: 0.6rem 0; }
     textarea { width: 100%; height: 11rem; font-family: var(--typed); font-size: 0.85rem; }
-    #more { padding: 2.5rem 0 3rem; display: grid; gap: 0.9rem; }
+    #more { padding-block: 1.5rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr); }
+    #more > details { border-top: 1px solid var(--rule); padding: 1rem 0; }
+    #more > details:last-child { border-bottom: 1px solid var(--rule); }
+    #more summary { font-size: 1rem; }
+    #more .steps { margin: 1rem 0; }
     .hood ul { margin: 0.6rem 0 0; padding-left: 1.2rem; max-width: 46rem; display: grid; gap: 0.35rem; }
-    .issue { border-left: 4px solid var(--out-light); background: var(--out-tint); padding: 0.5rem 0.8rem; margin: 0.4rem 0; font-size: 0.92rem; }
+    #issues-block { margin-top: 0.875rem; color: var(--out); }
+    #issues-list { max-height: 35vh; overflow-y: auto; color: var(--ink); }
+    #resume-status:not(:empty) { color: var(--out); margin-bottom: 1rem; }
+    .issue { border: 1px solid var(--out-light); background: var(--out-tint); padding: 0.5rem 0.8rem; margin: 0.4rem 0; font-size: 0.92rem; }
 
     /* ---------- inspector + toast ---------- */
     dialog { border: 0; border-radius: 6px; padding: 0; width: min(54rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); color: var(--ink); background: var(--sheet); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6); }
     dialog::backdrop { background: rgba(23, 24, 28, 0.55); }
     dialog .card { border-top: 0; border-right: 0; border-bottom: 0; border-radius: 0; }
     .dialog-close { position: sticky; top: 0; display: flex; justify-content: flex-end; padding: 0.5rem 0.6rem 0; background: var(--sheet); z-index: 1; }
-    #toast { position: fixed; left: 50%; bottom: 1.1rem; transform: translateX(-50%); z-index: 20; background: var(--desk); color: #fff; border-radius: 4px; padding: 0.6rem 0.9rem; display: flex; gap: 0.9rem; align-items: center; max-width: calc(100vw - 2rem); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6); font-size: 0.95rem; }
-    #toast button { background: none; border: 1px solid #fff; color: #fff; padding: 0.25rem 0.6rem; font-size: 0.85rem; }
-
+    #toast { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; padding: 0.25rem 0.6rem 0.25rem 1rem; background: var(--sheet); color: var(--ink); border: 1px solid var(--rule); border-radius: 0.5rem; font-size: 0.9rem; }
+    #toast-text { flex: 1; }
+    #toast button { background: none; border: 0; color: var(--you); padding: 0.5rem; min-height: 2.5rem; }
+    #toast-close { display: grid; place-items: center; }
     @media (max-width: 760px) {
-      #intro { padding-top: 2rem; }
-      #intro .wrap, .card-cols, .book-row { grid-template-columns: minmax(0, 1fr); }
+      .wrap { padding-inline: 1rem; }
+      .brand-line, .book-head, kbd { display: none; }
+      .desk .wrap { gap: 0.5rem; justify-content: space-between; padding-block: 0.65rem; }
+      .brand { font-size: 1.15rem; letter-spacing: 0; gap: 0.4rem; }
+      .theme-toggle { padding: 0.5rem; }
+      #intro { padding: 2rem 0 1rem; }
+      #intro .wrap, .card-cols, .book-row, .export-row { grid-template-columns: minmax(0, 1fr); }
       #intro .wrap { gap: 2rem; }
-      .book-head { display: none; }
-      .actions button { flex: 1 1 auto; }
+      .entry-actions button { width: 100%; }
+      .context { padding-block: 1rem 0.5rem; }
+      #start-over { border: 0; color: var(--you); padding: 0.25rem 0; font-size: 0.875rem; }
+      #guide-nav { gap: 0; margin-inline: -1rem; padding-inline: 0.25rem; justify-content: space-around; }
+      #guide-nav button { flex-direction: column; gap: 0.25rem; flex: 1 1 auto; padding: 0.6rem 0.125rem; font-size: clamp(0.75rem, 3.2vw, 0.875rem); }
+      #tally { margin-block: 0.625rem 0.875rem; }
+      .tally-line, #tally-counts { gap: 0.25rem 0.7rem; font-size: 0.8125rem; }
+      .card, .done, .panel, .rules { padding: 1rem; }
+      .card > .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card > .actions button { margin: 0; padding-inline: 0.4rem; }
+      .fields th { width: 32%; }
+      .fields { table-layout: fixed; }
+      .chip { grid-template-columns: 13px minmax(0, 1fr); text-align: left; }
+      .export-row > :last-child { justify-self: start; }
+      .export-row button { width: 100%; }
+      .thresholds-grid { gap: 0.5rem; }
       h2 { font-size: 1.5rem; }
+      /* Keep the time and every person visible without panning the table. */
+      table.ros { display: block; min-width: 0; }
+      .ros thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+      .ros tbody { display: block; }
+      #ros tr { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
+      #ros tr:last-child { border-bottom: 0; }
+      #ros td { grid-column: 2; border-bottom: 0; padding: 0.3rem 0.8rem; }
+      #ros td.time { grid-column: 1; grid-row: 1 / 4; white-space: normal; padding-right: 0; font-size: 1rem; font-variant-numeric: tabular-nums; }
+      #ros td:nth-child(-n+2) { padding-top: 0.85rem; }
+      #ros td:last-child { padding-bottom: 0.85rem; }
+      #ros td[colspan], #ros th[colspan] { grid-column: 1 / -1; }
+      #ros td:nth-child(n+3)::before { display: block; font-size: 0.8rem; color: var(--ink-soft); }
+      #ros td:nth-child(3)::before { content: "Place"; }
+      #ros td:nth-child(4)::before { content: "People"; }
+      .arrivals tr { display: block; padding-block: 0.5rem; border-bottom: 1px solid var(--rule); }
+      .arrivals tr.rowwait { background: var(--wait-row); }
+      .arrivals tr.rowout { background: var(--out-row); }
+      .arrivals td { display: block; padding-block: 0.25rem; border-bottom: 0; }
+      .arrivals td.time, .arrivals .status { white-space: normal; }
+      .arrivals .time .note { display: inline; margin-left: 0.5rem; font-family: var(--body); }
+      .arrivals td:nth-child(3)::before, .arrivals td:nth-child(4)::before { font-size: 0.875rem; color: var(--ink-soft); margin-right: 0.5rem; }
+      #arrivals-table td:nth-child(3)::before { content: "Flight"; }
+      #arrivals-table td:nth-child(4)::before { content: "Pickup"; }
+      #inventory-table td:nth-child(3)::before { content: "From"; }
+      #inventory-table td:nth-child(4)::before { content: "After the event"; }
+      .arrivals .actions button { min-height: 2.75rem; }
+      .arrivals .fixgrid input, .arrivals .fixgrid select { width: 100%; }
     }
+    @media (max-height: 400px) { #guide-nav { position: static; } }
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
     }
@@ -362,48 +450,35 @@
 <body>
   <header class="desk">
     <div class="wrap">
-      <a class="brand" href="./">Party Commander</a>
+      <a class="brand" href="./"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28">
+        <rect x="1" y="14" width="7" height="11" rx="1.5" fill="var(--ai-light)"/>
+        <rect x="10.5" y="4" width="7" height="21" rx="1.5" fill="var(--wait-light)"/>
+        <rect x="20" y="10" width="7" height="15" rx="1.5" fill="var(--you-light)"/>
+      </svg>Party Commander</a>
       <p class="brand-line">AI drafts the run of show. You stay in charge of it.</p>
       <button type="button" class="theme-toggle" id="theme-toggle">Light mode</button>
     </div>
   </header>
-
-  <div id="tally" hidden>
-    <div class="wrap">
-      <span class="tally-label">Every record and link:</span>
-      <div id="lights" role="group" aria-label="Every record in this guide, by who decided it"></div>
-      <div id="tally-counts" aria-live="polite"></div>
-    </div>
-  </div>
 
   <main>
     <section id="intro">
       <div class="wrap">
         <div>
           <h1>Turn a program guide into a run of show you can trust.</h1>
-          <p class="lead">The AI reads your guide and drafts the schedule. It only files what it is sure of
-          and can point to in your document. Anything doubtful waits for you, and you can check, fix or
-          overrule everything it filed.</p>
-          <button id="load-demo">Try it with a sample conference guide</button>
-          <p class="note cta-note">Nothing to install and no account. The sample is a real AI run saved as it came out, mistakes included. It takes about two minutes.</p>
-          <ol class="steps">
-            <li><div><strong>A guide goes in.</strong> Pasted text, a spreadsheet or a PDF.</div></li>
-            <li><div><strong>The AI drafts the records.</strong> Each one keeps the lines of the guide it came from.</div></li>
-            <li><div><strong>You decide the doubtful ones.</strong> Approve, fix or hold back, and take any decision back later.</div></li>
-          </ol>
+          <p class="lead">AI drafts the schedule from your guide. Compare uncertain details with the original, fix mistakes, then take the schedule to the show.</p>
+          <div class="entry-actions">
+            <button id="load-demo">Try it with a sample conference guide</button>
+            <button class="quiet" id="open-own">Open your own guide</button>
+          </div>
+          <p class="note cta-note">The two-minute sample uses a saved AI run, mistakes included. No account or setup needed.</p>
         </div>
-        <figure class="specimen" aria-label="Example: one entry from the sample guide and the records the AI drafted from it">
-          <p class="note">From the guide</p>
-          <p class="passage"><mark>3:00 PM</mark> - <mark>Closing Remarks and Awards</mark>
-<mark>Main Hall</mark>
-Host: <mark>Marcus Webb</mark> (<mark>Stagecraft Co</mark>)</p>
-          <p class="note">What the AI drafted from it</p>
-          <ul>
-            <li><span class="light ai"></span><span>Closing Remarks and Awards <small>Session. Filed by the AI: sure, double-checked, and every word is in the guide.</small></span></li>
-            <li><span class="light ai"></span><span>3:00 PM <small>Time. Filed by the AI.</small></span></li>
-            <li><span class="light wait"></span><span>Marcus Webb <small>Person. Waiting for you: he appears twice in the guide. Same person?</small></span></li>
-            <li><span class="light wait"></span><span>Stagecraft Co <small>Organization. Waiting for you: a second AI check flagged it.</small></span></li>
-          </ul>
+        <figure class="specimen">
+          <figcaption>Inside the sample guide</figcaption>
+          <p class="passage">9:00 AM - Opening Keynote<mark>: The Next Decade of Event Technology</mark>
+Main Hall
+Speaker: Dr. Alicia Fontaine (Brightline Labs)</p>
+          <div class="example-draft"><strong>AI draft</strong><span>Opening Keynote</span></div>
+          <p class="example-check">The AI cut the title short. In the sample, you can restore the highlighted words.</p>
         </figure>
       </div>
     </section>
@@ -412,25 +487,47 @@ Host: <mark>Marcus Webb</mark> (<mark>Stagecraft Co</mark>)</p>
       <div class="wrap">
         <div class="context">
           <div>
-            <h1 id="guide-name"></h1>
+            <h1 id="guide-name" tabindex="-1"></h1>
             <p class="note" id="guide-note"></p>
           </div>
           <button id="start-over" class="quiet" hidden>Start the sample over</button>
         </div>
 
-        <div id="issues-block"></div>
+        <nav id="guide-nav" aria-label="Guide sections">
+          <button type="button" data-view="decide" aria-controls="decide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 9l2 2 5-5 M9 15h6"/></svg>Review</button>
+          <button type="button" data-view="show" aria-controls="show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v15H3z M3 10h18 M7 3v5 M17 3v5 M7 14h3 M14 14h3 M7 17h3"/></svg>Schedule</button>
+          <button type="button" data-view="logistics" aria-controls="logistics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10 M8 5l9 4"/></svg>Logistics</button>
+          <button type="button" data-view="check" aria-controls="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Sources</button>
+          <button type="button" data-view="exports" aria-controls="exports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v5h16v-5"/></svg>Export</button>
+        </nav>
+        <details id="issues-block" hidden>
+          <summary id="issues-title"></summary>
+          <div id="issues-list"></div>
+        </details>
+        <div id="toast" role="status" hidden><span id="toast-text"></span><button id="toast-undo" hidden>Undo</button><button id="toast-close" aria-label="Dismiss message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 
-        <section class="block" id="decide" aria-labelledby="decide-title">
+        <section class="block" data-panel id="decide" aria-labelledby="decide-title">
           <div class="head">
             <h2 id="decide-title" tabindex="-1"></h2>
             <span class="note" id="deck-position"></span>
+          </div>
+          <div id="tally">
+            <div id="tally-bar" aria-hidden="true"></div>
+            <div class="tally-line">
+              <div id="tally-counts" aria-live="polite"></div>
+              <button class="link" id="toggle-records" aria-expanded="false" aria-controls="all-records">All records and links</button>
+            </div>
+            <div id="all-records" hidden>
+              <p id="link-counts" class="note"></p>
+              <div id="lights" class="book-list" role="group" aria-label="Records and links"></div>
+            </div>
           </div>
           <p class="sub" id="decide-sub"></p>
           <div id="deck"></div>
         </section>
 
-        <section class="block" id="show" aria-labelledby="show-title">
-          <div class="head"><h2 id="show-title">Run of show</h2></div>
+        <section class="block" data-panel hidden id="show" aria-labelledby="show-title">
+          <div class="head"><h2 id="show-title">Run of show</h2><button class="primary" data-view="exports">Export schedule</button></div>
           <p class="sub" id="show-sub"></p>
           <div class="legend" aria-hidden="true">
             <span><span class="light ai"></span>Filed by the AI</span>
@@ -440,96 +537,110 @@ Host: <mark>Marcus Webb</mark> (<mark>Stagecraft Co</mark>)</p>
           </div>
           <div class="ros-scroll"><table class="ros" id="ros"></table></div>
           <div class="others" id="ros-others"></div>
-          <div class="ros-foot">
-            <button id="download-ros" class="quiet">Download the run of show (.csv)</button>
-            <span class="note" id="download-note"></span>
-          </div>
-          <div class="ros-foot">
-            <label for="event-date">Event date</label>
-            <input id="event-date" type="date" min="1900-01-01" max="2100-12-31" aria-describedby="event-date-note">
-            <span class="note" id="event-date-note"></span>
-          </div>
-          <div class="ros-foot">
-            <button id="download-phone" class="quiet">Download for the phone app (.json)</button>
-            <span class="note" id="download-phone-note"></span>
-          </div>
         </section>
 
-        <section class="block" id="arrivals" aria-labelledby="arrivals-title">
-          <div class="head"><h2 id="arrivals-title">Arrivals</h2></div>
-          <p class="sub" id="arrivals-sub"></p>
-          <div class="ros-foot" id="arrivals-add">
-            <label class="note">Add a flight manifest (.csv) <input id="manifest-file" type="file" accept=".csv,text/csv"></label>
-            <button id="manifest-sample" class="quiet" type="button">Use the sample manifest</button>
-            <span class="note" id="manifest-status" role="status"></span>
-          </div>
-          <div id="arrivals-body" hidden>
-            <div class="legend" aria-hidden="true">
-              <span><span class="light ai"></span>Filed by rule</span>
-              <span><span class="light wait"></span>Waiting for you</span>
-              <span><span class="light you"></span>Decided by you</span>
-              <span><span class="light out"></span>Held back</span>
+        <div id="logistics" role="region" aria-label="Logistics" data-panel hidden>
+          <section class="block" id="arrivals" aria-labelledby="arrivals-title">
+            <div class="head"><h2 id="arrivals-title">Arrivals</h2><button id="jump-inventory" class="link">Go to inventory</button></div>
+            <p class="sub" id="arrivals-sub"></p>
+            <div class="ros-foot" id="arrivals-add">
+              <label class="note">Add a flight manifest (.csv) <input id="manifest-file" type="file" accept=".csv,text/csv"></label>
+              <button id="manifest-sample" class="quiet" type="button">Use the sample manifest</button>
+              <span class="note" id="manifest-status" role="status"></span>
             </div>
-            <div class="ros-scroll"><table class="ros arrivals" id="arrivals-table"></table></div>
-            <div class="ros-foot">
-              <button id="manifest-remove" class="quiet" type="button">Remove the manifest</button>
-              <span class="note" id="manifest-note"></span>
-            </div>
-          </div>
-        </section>
-
-        <section class="block" id="inventory" aria-labelledby="inventory-title">
-          <div class="head"><h2 id="inventory-title">Inventory</h2></div>
-          <p class="sub" id="inventory-sub"></p>
-          <div class="ros-foot" id="inventory-add">
-            <label class="note">Add an inventory list (.csv) <input id="inventory-file" type="file" accept=".csv,text/csv"></label>
-            <button id="inventory-sample" class="quiet" type="button">Use the sample inventory</button>
-            <span class="note" id="inventory-status" role="status"></span>
-          </div>
-          <div id="inventory-body" hidden>
-            <div class="legend" aria-hidden="true">
-              <span><span class="light ai"></span>Filed by rule</span>
-              <span><span class="light wait"></span>Waiting for you</span>
-              <span><span class="light you"></span>Decided by you</span>
-              <span><span class="light out"></span>Held back</span>
-            </div>
-            <div class="ros-scroll"><table class="ros arrivals" id="inventory-table"></table></div>
-            <div class="ros-foot">
-              <button id="inventory-remove" class="quiet" type="button">Remove the inventory list</button>
-              <span class="note" id="inventory-note"></span>
-            </div>
-          </div>
-        </section>
-
-        <section class="block" id="check" aria-labelledby="check-title">
-          <div class="head"><h2 id="check-title">Check the AI's work</h2></div>
-          <p class="sub">The whole guide, entry by entry, beside what the AI drafted from each one. Select any record to see
-          where it came from, then fix it or hold it back. That includes the records the AI filed on its own.</p>
-          <div class="book" id="book"></div>
-        </section>
-
-        <section class="block" id="rules" aria-labelledby="rules-title">
-          <div class="head"><h2 id="rules-title">What may the AI file on its own?</h2></div>
-          <p class="sub">Your call, and you can change it at any time. Records still waiting are sorted again straight away; decisions you have made stay as they are.</p>
-          <div class="rules">
-            <label class="choice">
-              <input type="radio" name="autonomy" id="autonomy-sure" value="sure">
-              <span>Records it is at least <input type="number" id="sure-percent" min="50" max="100" step="5" aria-label="How sure the AI must be, in percent">% sure of
-                <small>A second AI check must also agree, every value must be found in the guide, and a session title must not stop partway through its line. A record found twice, or with conflicting details, always comes to you. A link between two records is filed when the AI is this sure of it and both records are in.</small></span>
-            </label>
-            <label class="choice">
-              <input type="radio" name="autonomy" id="autonomy-none" value="none">
-              <span>Nothing. I will check every record myself
-                <small>The AI still drafts everything; no record or link is filed until you approve it.</small></span>
-            </label>
-            <details id="thresholds-panel">
-              <summary>Set limits for each kind of record</summary>
-              <div class="thresholds-grid" id="thresholds-grid"></div>
-              <div class="row">
-                <button id="apply-thresholds" class="quiet">Apply these limits</button>
-                <span class="note">Leave a box empty to use the “All kinds” row.</span>
+            <div id="arrivals-body" hidden>
+              <div class="legend" aria-hidden="true">
+                <span><span class="light ai"></span>Filed by rule</span>
+                <span><span class="light wait"></span>Waiting for you</span>
+                <span><span class="light you"></span>Decided by you</span>
+                <span><span class="light out"></span>Held back</span>
               </div>
-            </details>
+              <div class="ros-scroll"><table class="ros arrivals" id="arrivals-table"></table></div>
+              <div class="ros-foot">
+                <button id="manifest-remove" class="quiet" type="button">Remove the manifest</button>
+                <span class="note" id="manifest-note"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="block" id="inventory" aria-labelledby="inventory-title">
+            <div class="head"><h2 id="inventory-title" tabindex="-1">Inventory</h2></div>
+            <p class="sub" id="inventory-sub"></p>
+            <div class="ros-foot" id="inventory-add">
+              <label class="note">Add an inventory list (.csv) <input id="inventory-file" type="file" accept=".csv,text/csv"></label>
+              <button id="inventory-sample" class="quiet" type="button">Use the sample inventory</button>
+              <span class="note" id="inventory-status" role="status"></span>
+            </div>
+            <div id="inventory-body" hidden>
+              <div class="legend" aria-hidden="true">
+                <span><span class="light ai"></span>Filed by rule</span>
+                <span><span class="light wait"></span>Waiting for you</span>
+                <span><span class="light you"></span>Decided by you</span>
+                <span><span class="light out"></span>Held back</span>
+              </div>
+              <div class="ros-scroll"><table class="ros arrivals" id="inventory-table"></table></div>
+              <div class="ros-foot">
+                <button id="inventory-remove" class="quiet" type="button">Remove the inventory list</button>
+                <span class="note" id="inventory-note"></span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="check" role="region" aria-labelledby="check-title" data-panel hidden>
+          <details id="review-rules">
+            <summary>AI review settings</summary>
+            <section class="block" id="rules" aria-labelledby="rules-title">
+              <div class="head"><h2 id="rules-title">What may the AI file on its own?</h2></div>
+              <p class="sub">Your call, and you can change it at any time. Records still waiting are sorted again straight away; decisions you have made stay as they are.</p>
+              <div class="rules">
+                <label class="choice">
+                  <input type="radio" name="autonomy" id="autonomy-sure" value="sure">
+                  <span>Records it is at least <input type="number" id="sure-percent" min="50" max="100" step="5" aria-label="How sure the AI must be, in percent">% sure of
+                    <small>A second AI check must also agree, every value must be found in the guide, and a session title must not stop partway through its line. A record found twice, or with conflicting details, always comes to you. A link between two records is filed when the AI is this sure of it and both records are in.</small></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="autonomy" id="autonomy-none" value="none">
+                  <span>Nothing. I will check every record myself
+                    <small>The AI still drafts everything; no record or link is filed until you approve it.</small></span>
+                </label>
+                <details id="thresholds-panel">
+                  <summary>Set limits for each kind of record</summary>
+                  <div class="thresholds-grid" id="thresholds-grid"></div>
+                  <div class="row">
+                    <button id="apply-thresholds" class="quiet">Apply these limits</button>
+                    <span class="note">Leave a box empty to use the “All kinds” row.</span>
+                  </div>
+                </details>
+              </div>
+            </section>
+          </details>
+          <section class="block" aria-labelledby="check-title">
+            <div class="head"><h2 id="check-title">Check the AI's work</h2></div>
+            <p class="sub">The whole guide, entry by entry, beside what the AI drafted from each one. Select any record to see
+            where it came from, then fix it or hold it back. That includes the records the AI filed on its own.</p>
+            <div class="book" id="book"></div>
+          </section>
+        </div>
+
+        <section class="block" id="exports" data-panel hidden aria-labelledby="export-title">
+          <div class="head"><h2 id="export-title">Export your guide</h2></div>
+          <div class="export-row">
+            <div><label for="event-date">Event date</label><p class="note" id="event-date-note"></p></div>
+            <input id="event-date" type="date" min="1900-01-01" max="2100-12-31" aria-describedby="event-date-note">
+          </div>
+          <div class="export-row">
+            <div><h3>Spreadsheet</h3><p class="note" id="download-note"></p></div>
+            <button id="download-ros" class="primary">Download the run of show (.csv)</button>
+          </div>
+          <div class="export-row">
+            <div><h3>Full guide for iPhone or web</h3><p class="note" id="download-phone-note"></p>
+              <p class="note">Includes the original guide and review history. For staff, share a read-only copy from the app.</p></div>
+            <button id="download-phone" class="quiet">Download for the phone app (.json)</button>
+          </div>
+          <div class="export-row">
+            <div><h3>Save your work</h3><p class="note" id="save-status" role="status">Resume in this browser or reopen the phone download on another computer.</p></div>
+            <button id="save-run" class="quiet" disabled>Save on this computer</button>
           </div>
         </section>
       </div>
@@ -537,9 +648,16 @@ Host: <mark>Marcus Webb</mark> (<mark>Stagecraft Co</mark>)</p>
 
     <div class="wrap" id="more">
       <details id="own-guide">
-        <summary>Run your own guide</summary>
+        <summary>Open a guide or resume saved work</summary>
         <section class="panel" id="run-panel">
-          <p class="note">This needs an AI model: one running on this computer with <a href="https://ollama.com" rel="noopener">Ollama</a> (free), or your own Anthropic API key. The sample above needs neither.</p>
+          <h3>Resume a guide</h3>
+          <div class="row">
+            <label class="note">Open a downloaded run <input id="import-run" type="file" accept=".json"></label>
+            <select id="saved-runs" aria-label="Saved runs"><option value="">Saved runs…</option></select>
+          </div>
+          <p id="resume-status" class="note" role="status"></p>
+          <h3>Read a new guide</h3>
+          <p class="note">This needs an AI model: one running on this computer with <a href="https://ollama.com" rel="noopener">Ollama</a> (free), or your own Anthropic API key. The sample demo needs neither.</p>
           <div class="row">
             <label>Where the AI runs
               <select id="provider">
@@ -562,17 +680,16 @@ Host: <mark>Marcus Webb</mark> (<mark>Stagecraft Co</mark>)</p>
             <button id="run">Read this guide</button>
             <span id="run-status" class="note" role="status"></span>
           </div>
-          <div class="row">
-            <button id="save-run" class="quiet" disabled>Save on this computer</button>
-            <button id="export-run" class="quiet" disabled>Download everything (.json)</button>
-            <label class="note">Open a downloaded run <input id="import-run" type="file" accept=".json"></label>
-            <select id="saved-runs" aria-label="Saved runs"><option value="">Saved runs…</option></select>
-          </div>
         </section>
       </details>
 
-      <details class="hood" open>
+      <details class="hood">
         <summary>How it works, and what keeps it honest</summary>
+          <ol class="steps">
+            <li><div><strong>A guide goes in.</strong> Pasted text, a spreadsheet or a PDF.</div></li>
+            <li><div><strong>The AI drafts the records.</strong> Each one keeps the lines of the guide it came from.</div></li>
+            <li><div><strong>You decide the doubtful ones.</strong> Approve, fix or hold back, and take any decision back later.</div></li>
+          </ol>
         <ul>
           <li>The sample was read by a small open model (llama3.2:3b) running on a laptop. Nothing in it was edited afterwards, so you can see the kind of mistakes a real model makes.</li>
           <li>“Sure” is the model's own estimate of itself, and small models overstate it. That is why it is never the only test: the second AI check, the match against the guide text and the cut-short check all have to pass too.</li>
@@ -586,8 +703,6 @@ Host: <mark>Marcus Webb</mark> (<mark>Stagecraft Co</mark>)</p>
   </main>
 
   <dialog id="inspector" aria-label="Record details"></dialog>
-  <div id="toast" role="status" hidden><span id="toast-text"></span><button id="toast-undo" hidden>Undo</button></div>
-
   <script type="module" src="./src/view/app.js"></script>
   <script>
     (function () {

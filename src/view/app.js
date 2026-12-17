@@ -9,7 +9,7 @@ import { createAnthropicProvider } from '../provider/anthropic.js';
 import { rowsToGuideText } from '../core/csv.js';
 import { ENTITY_TYPES } from '../core/schema.js';
 import { listRuns, saveRun, loadRun } from './storage.js';
-import { createWorkspace, downloadRun } from './workspace.js';
+import { createWorkspace } from './workspace.js';
 import { typeWord } from './words.js';
 
 const controller = createController();
@@ -32,8 +32,13 @@ function showRun({ isSample = false } = {}) {
   workspace.reset();
   renderThresholds();
   el('save-run').disabled = false;
-  el('export-run').disabled = false;
-  window.scrollTo({ top: 0 });
+  el('own-guide').open = false;
+  el('resume-status').textContent = '';
+  el('import-run').value = '';
+  el('saved-runs').value = '';
+  el('save-status').textContent = 'Resume in this browser or reopen the phone download on another computer.';
+  el('guide-name').focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 // ---------- input plumbing ----------
@@ -59,6 +64,13 @@ async function loadSample() {
     }));
   }
 }
+
+el('open-own').addEventListener('click', () => {
+  const panel = el('own-guide');
+  panel.open = true;
+  panel.querySelector('summary').focus({ preventScroll: true });
+  panel.scrollIntoView({ block: 'start' });
+});
 
 el('load-demo').addEventListener('click', loadSample);
 
@@ -203,23 +215,20 @@ function refreshRunList() {
 
 el('save-run').addEventListener('click', () => {
   const result = saveRun(controller.exportRun());
-  el('run-status').textContent = result.ok ? 'Saved in this browser on this computer.' : result.error;
+  el('save-status').textContent = result.ok ? 'Saved in this browser on this computer.' : result.error;
   refreshRunList();
-});
-
-el('export-run').addEventListener('click', () => {
-  downloadRun(controller.exportRun());
 });
 
 el('import-run').addEventListener('change', async () => {
   const file = el('import-run').files[0];
   if (!file) return;
+  el('import-run').value = '';
   try {
     const result = controller.importRun(JSON.parse(await file.text()));
-    el('run-status').textContent = result.ok ? `Opened ${file.name}.` : `That file is ${result.error}.`;
     if (result.ok) showRun();
+    else el('resume-status').textContent = `That file is ${result.error}.`;
   } catch (err) {
-    el('run-status').textContent = `That file could not be opened: ${err.message}`;
+    el('resume-status').textContent = `That file could not be opened: ${err.message}`;
   }
 });
 
@@ -228,12 +237,12 @@ el('saved-runs').addEventListener('change', () => {
   if (!key) return;
   const stored = loadRun(key);
   if (!stored.ok) {
-    el('run-status').textContent = stored.error;
+    el('resume-status').textContent = stored.error;
     return;
   }
   const result = controller.importRun(stored.data);
-  el('run-status').textContent = result.ok ? 'Saved run opened.' : result.error;
   if (result.ok) showRun();
+  else el('resume-status').textContent = result.error;
 });
 
 // ---------- thresholds ----------
